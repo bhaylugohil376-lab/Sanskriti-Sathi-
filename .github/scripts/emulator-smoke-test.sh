@@ -13,7 +13,7 @@ adb wait-for-device
 # restart briefly, which leaves PackageManager unavailable during installation.
 stable_checks=0
 for attempt in $(seq 1 90); do
-  boot_state="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\\r' || true)"
+  boot_state="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
   package_service="$(adb shell service check package 2>&1 || true)"
   package_check="$(adb shell pm list packages 2>&1 || true)"
 
@@ -22,7 +22,7 @@ for attempt in $(seq 1 90); do
   # catches system_server restarts and incomplete storage-service startup.
   install_probe="$(adb shell pm install-create 2>&1 || true)"
   probe_ready=0
-  if [[ "$install_probe" =~ \\[([0-9]+)\\] ]]; then
+  if [[ "$install_probe" =~ \[([0-9]+)\] ]]; then
     session_id="${BASH_REMATCH[1]}"
     if adb shell pm install-abandon "$session_id" >/dev/null 2>&1; then
       probe_ready=1
