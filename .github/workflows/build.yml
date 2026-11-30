@@ -56,17 +56,18 @@ jobs:
           ANDROID_I_WANT_MY_TCG: yes
         uses: reactivecircus/android-emulator-runner@v2.37.0
         with:
-          # Keep emulator setup free of settings-service mutations: the prior run's
-          # system_server pipe broke during animation/timeout configuration. Use software GPU.
-          api-level: 30
+          # API 30 ran without KVM acceleration and Android system_server repeatedly died.
+          # Explicitly enable host acceleration and use API 35 Google APIs image.
+          api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_2
           cores: 2
           emulator-boot-timeout: 900
-          disable-spellchecker: false
+          disable-spellchecker: true
+          disable-linux-hardware-acceleration: false
           disable-animations: false
-          emulator-options: -no-window -gpu off -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 3072
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 3072
           script: |
             bash .github/scripts/emulator-smoke-test.sh
             gradle --no-daemon connectedDebugAndroidTest --stacktrace
