@@ -56,15 +56,17 @@ jobs:
           ANDROID_I_WANT_MY_TCG: yes
         uses: reactivecircus/android-emulator-runner@v2.37.0
         with:
-          api-level: 28
+          # Android 9 repeatedly lost system_server/Package Manager on hosted runners.
+          # Use a current Google APIs image with more CPU/RAM for deterministic boot.
+          api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          cores: 2
+          cores: 4
           emulator-boot-timeout: 900
           disable-spellchecker: true
-          disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 2048
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 4096
           script: |
             bash .github/scripts/emulator-smoke-test.sh
             gradle --no-daemon connectedDebugAndroidTest --stacktrace
