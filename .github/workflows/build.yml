@@ -52,7 +52,7 @@ jobs:
         if: always() && steps.build_apk.outcome == 'success'
         timeout-minutes: 30
         env:
-          ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 5
+          ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 30
           ANDROID_I_WANT_MY_TCG: yes
         uses: reactivecircus/android-emulator-runner@v2.37.0
         with:
@@ -60,11 +60,11 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          cores: 2
+          cores: 4
           emulator-boot-timeout: 900
           disable-spellchecker: true
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 2048
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 4096
           script: gradle --no-daemon connectedDebugAndroidTest --stacktrace && bash .github/scripts/emulator-smoke-test.sh
 
       - name: Get SHA fingerprints
