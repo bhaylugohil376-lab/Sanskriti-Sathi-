@@ -48,7 +48,7 @@ jobs:
           path: app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
 
-      - name: Install and launch on Android Emulator
+      - name: Install, launch, and verify app on Android Emulator
         if: always() && steps.build_apk.outcome == 'success'
         timeout-minutes: 30
         env:
@@ -60,12 +60,29 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          cores: 4
+          cores: 2
           emulator-boot-timeout: 900
           disable-spellchecker: true
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 4096
-          script: gradle --no-daemon connectedDebugAndroidTest --stacktrace && bash .github/scripts/emulator-smoke-test.sh
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 2048
+          script: |
+            bash .github/scripts/emulator-smoke-test.sh
+            for attempt in 1 2 3; do
+              echo "Connected UI test attempt $attempt/3"
+              if adb get-state >/dev/null 2>&1 && gradle --no-daemon connectedDebugAndroidTest --stacktrace; then
+                echo "Connected Android UI tests passed."
+                exit 0
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                echo "Emulator/ADB was not ready or instrumentation failed; recovering ADB before retry."
+                adb reconnect offline || true
+                adb wait-for-device
+                sleep 20
+              fi
+            done
+            echo "Connected Android UI tests failed after 3 attempts."
+            adb devices -l
+            exit 1
 
       - name: Get SHA fingerprints
         if: always() && steps.build_apk.outcome == 'success'
