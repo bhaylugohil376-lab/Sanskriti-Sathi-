@@ -56,9 +56,9 @@ jobs:
           ANDROID_I_WANT_MY_TCG: yes
         uses: reactivecircus/android-emulator-runner@v2.37.0
         with:
-          # API 30 ran without KVM acceleration and Android system_server repeatedly died.
-          # Explicitly enable host acceleration and use API 35 Google APIs image.
-          api-level: 35
+          # API 35 image intermittently crashes system_server/PackageManager during install
+          # on GitHub-hosted runners. API 34 is used for a stable install/launch smoke test.
+          api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_2
@@ -66,7 +66,7 @@ jobs:
           emulator-boot-timeout: 900
           disable-spellchecker: true
           disable-linux-hardware-acceleration: false
-          disable-animations: false
+          disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 3072
           script: |
             bash .github/scripts/emulator-smoke-test.sh
