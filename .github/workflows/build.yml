@@ -63,11 +63,13 @@ jobs:
           arch: x86_64
           profile: pixel_2
           cores: 2
+          ram-size: 2048
+          heap-size: 512
           emulator-boot-timeout: 900
           disable-spellchecker: true
-          disable-linux-hardware-acceleration: false
+          disable-linux-hw-accel: false
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 3072
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
           script: |
             bash .github/scripts/emulator-smoke-test.sh
             gradle --no-daemon connectedDebugAndroidTest --stacktrace
