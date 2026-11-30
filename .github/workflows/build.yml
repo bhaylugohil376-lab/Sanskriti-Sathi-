@@ -56,17 +56,17 @@ jobs:
           ANDROID_I_WANT_MY_TCG: yes
         uses: reactivecircus/android-emulator-runner@v2.37.0
         with:
-          # API 35 emulator booted but its instrumentation process crashed before executing tests.
-          # Use the mature API 30 Google APIs image for CI UI instrumentation stability.
+          # Keep emulator setup free of settings-service mutations: the prior run's
+          # system_server pipe broke during animation/timeout configuration. Use software GPU.
           api-level: 30
           target: google_apis
           arch: x86_64
           profile: pixel_2
           cores: 2
           emulator-boot-timeout: 900
-          disable-spellchecker: true
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 3072
+          disable-spellchecker: false
+          disable-animations: false
+          emulator-options: -no-window -gpu off -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none -memory 3072
           script: |
             bash .github/scripts/emulator-smoke-test.sh
             gradle --no-daemon connectedDebugAndroidTest --stacktrace
