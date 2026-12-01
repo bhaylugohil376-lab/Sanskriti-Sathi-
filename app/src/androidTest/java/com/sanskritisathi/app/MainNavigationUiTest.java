@@ -24,6 +24,15 @@ public class MainNavigationUiTest {
         return By.res(PACKAGE, id);
     }
 
+    private boolean isHomeVisible(long timeoutMs) {
+        // The feed RecyclerView can legitimately have zero height while the
+        // backend returns no posts. UIAutomator excludes zero-sized nodes,
+        // so use stable, always-visible Home chrome instead of the feed list.
+        return device.wait(Until.hasObject(resource("appTitle")), timeoutMs)
+                && device.hasObject(resource("yourStoryButton"))
+                && device.hasObject(resource("homeNavButton"));
+    }
+
     @Before
     public void setUp() throws Exception {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
@@ -32,10 +41,9 @@ public class MainNavigationUiTest {
         Intent intent = new Intent();
         intent.setClassName(PACKAGE, PACKAGE + ".MainActivity");
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        InstrumentationRegistry.getInstrumentation().getTargetContext().startActivity(intent);
+        InstrumentationRegistry.getInstrumentation().startActivitySync(intent);
 
-        assertTrue("Home screen did not open",
-                device.wait(Until.hasObject(resource("homeFeedRecyclerView")), 15000));
+        assertTrue("Home screen did not open", isHomeVisible(15000));
     }
 
     private void tapAndVerify(String sourceId, String destinationId) throws Exception {
@@ -48,7 +56,7 @@ public class MainNavigationUiTest {
         device.pressBack();
 
         assertTrue("Did not return to Home after " + sourceId,
-                device.wait(Until.hasObject(resource("homeFeedRecyclerView")), 5000));
+                isHomeVisible(5000));
     }
 
     @Test
