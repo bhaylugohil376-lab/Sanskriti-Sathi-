@@ -28,15 +28,15 @@ public class MainNavigationUiTest {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         InstrumentationRegistry.getInstrumentation().getTargetContext().startActivity(intent);
         assertTrue("Home screen did not open",
-                device.wait(Until.hasObject(By.res(PACKAGE, "homeFeedRecyclerView")), 15000));
+                device.wait(Until.hasObject(resource("homeFeedRecyclerView")), 15000));
     }
 
-    private void tapAndVerify(String sourceId, String destinationId) throws Exception {
+    private static androidx.test.uiautomator.BySelector resource(String id) {\n        return By.res(PACKAGE, "id/" + id);\n    }\n\n    private void tapAndVerify(String sourceId, String destinationId) throws Exception {
         assertTrue("Missing control: " + sourceId,
-                device.wait(Until.hasObject(By.res(PACKAGE, sourceId)), 5000));
+                device.wait(Until.hasObject(resource(sourceId)), 5000));
         device.findObject(By.res(PACKAGE, sourceId)).click();
         assertTrue("Expected screen did not open: " + destinationId,
-                device.wait(Until.hasObject(By.res(PACKAGE, destinationId)), 8000));
+                device.wait(Until.hasObject(resource(destinationId)), 8000));
         device.pressBack();
         assertTrue("Did not return to Home after " + sourceId,
                 device.wait(Until.hasObject(By.res(PACKAGE, "homeFeedRecyclerView")), 5000));
@@ -62,18 +62,18 @@ public class MainNavigationUiTest {
     @Test
     public void createMenuOpensPostAndStoryFlows() throws Exception {
         assertTrue("Create button missing",
-                device.wait(Until.hasObject(By.res(PACKAGE, "createTopButton")), 5000));
+                device.wait(Until.hasObject(resource("createTopButton")), 5000));
         device.findObject(By.res(PACKAGE, "createTopButton")).click();
         assertTrue("Create Post menu item missing", device.wait(Until.hasObject(By.text("Create Post")), 4000));
         device.findObject(By.text("Create Post")).click();
         assertTrue("Post upload screen did not open",
-                device.wait(Until.hasObject(By.res(PACKAGE, "postCaptionInput")), 8000));
+                device.wait(Until.hasObject(resource("postCaptionInput")), 8000));
         device.pressBack();
 
         device.findObject(By.res(PACKAGE, "createTopButton")).click();
         assertTrue("Create Story menu item missing", device.wait(Until.hasObject(By.text("Create Story")), 4000));
         device.findObject(By.text("Create Story")).click();
         assertTrue("Story upload screen did not open",
-                device.wait(Until.hasObject(By.res(PACKAGE, "galleryButton")), 8000));
+                device.wait(Until.hasObject(resource("galleryButton")), 8000));
     }
 }
