@@ -67,7 +67,8 @@ jobs:
           heap-size: 512
           emulator-boot-timeout: 900
           disable-spellchecker: true
-          disable-linux-hw-accel: false
+          # GitHub-hosted runner has no usable /dev/kvm; force software emulation.
+          disable-linux-hw-accel: true
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
           script: |
