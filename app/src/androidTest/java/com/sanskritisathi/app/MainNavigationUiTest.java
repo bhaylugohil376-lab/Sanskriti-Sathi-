@@ -21,7 +21,7 @@ public class MainNavigationUiTest {
     private UiDevice device;
 
     private static BySelector resource(String id) {
-        return By.res(PACKAGE, "id/" + id);
+        return By.res(PACKAGE, id);
     }
 
     @Before
