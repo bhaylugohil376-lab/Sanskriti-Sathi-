@@ -54,10 +54,7 @@ for attempt in 1 2 3; do
 done
 [[ "$installed" == "1" ]] || { echo "APK installation failed after 3 attempts."; exit 1; }
 
-# Do not use am start -W here. On slow hosted emulators it can report
-# "Status: timeout" even after ActivityManager has accepted and started the
-# launcher activity. Verify the real outcome by checking the app process
-# and crash log instead of treating the wait-for-first-draw timeout as failure.
+# Submit the launcher request, then verify that this app's process appears.
 adb logcat -c
 launch_output="$(adb shell am start -n "$PACKAGE/$LAUNCHER" 2>&1)" || {
   echo "$launch_output"
@@ -72,7 +69,7 @@ grep -Eq "Starting: Intent|Warning: Activity not started" <<<"$launch_output" ||
 
 app_pid=""
 for attempt in $(seq 1 60); do
-  app_pid="$(adb shell pidof "$PACKAGE" 2>/dev/null | tr -d '\r' || true)"
+  app_pid="$(adb shell pidof "$PACKAGE" 2>/dev/null | tr -d '\r' | awk '{print $1}' || true)"
   [[ -n "$app_pid" ]] && break
   sleep 2
 done
@@ -83,9 +80,12 @@ done
 }
 
 sleep 5
-adb logcat -d -t 3000 > /tmp/sanskriti-logcat.txt
-if grep -E 'FATAL EXCEPTION|Process: com[.]sanskritisathi[.]app|Fatal signal' /tmp/sanskriti-logcat.txt; then
-  echo "Fatal app crash detected in logcat."
+
+# IMPORTANT: inspect only the app's PID. Emulator services such as
+# droid.bluetooth can independently emit SIGABRT and must not fail this test.
+app_logcat="$(adb logcat -d -t 3000 --pid="$app_pid" 2>&1 || true)"
+if grep -E 'FATAL EXCEPTION|Fatal signal|Process: com[.]sanskritisathi[.]app' <<<"$app_logcat"; then
+  echo "Fatal crash detected in Sanskriti Sathi process (PID $app_pid)."
   exit 1
 fi
 
