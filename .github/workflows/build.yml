@@ -50,30 +50,49 @@ jobs:
 
       - name: Install, launch, and verify app on Android Emulator
         if: always() && steps.build_apk.outcome == 'success'
-        timeout-minutes: 30
+        timeout-minutes: 15
         env:
           ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 45
           ANDROID_I_WANT_MY_TCG: yes
         uses: reactivecircus/android-emulator-runner@v2.37.0
         with:
-          # API 35 image intermittently crashes system_server/PackageManager during install
-          # on GitHub-hosted runners. API 34 is used for a stable install/launch smoke test.
           api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_2
           cores: 2
-          ram-size: 2048
+          ram-size: 3072
           heap-size: 512
           emulator-boot-timeout: 900
           disable-spellchecker: true
-          # GitHub-hosted runner has no usable /dev/kvm; force software emulation.
           disable-linux-hw-accel: true
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
+          # Use the stable SwiftShader software renderer on hosted Linux runners.
+          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
           script: |
+            set -Eeuo pipefail
             bash .github/scripts/emulator-smoke-test.sh
-            gradle --no-daemon connectedDebugAndroidTest --stacktrace
+            # UIAutomator can hang when the emulator graphics/console service stalls.
+            # Bound the instrumentation run so the job fails with diagnostics, not a 30-minute stall.
+            timeout --signal=TERM --kill-after=30s 8m gradle --no-daemon connectedDebugAndroidTest --stacktrace
+        # Keep the emulator step bounded; instrumentation has its own shorter timeout.
+
+      - name: Capture emulator diagnostics on failure
+        if: failure()
+        run: |
+          mkdir -p emulator-diagnostics
+          adb devices -l > emulator-diagnostics/adb-devices.txt 2>&1 || true
+          adb logcat -d -t 5000 > emulator-diagnostics/logcat.txt 2>&1 || true
+          adb shell dumpsys activity activities > emulator-diagnostics/activities.txt 2>&1 || true
+          adb shell dumpsys window windows > emulator-diagnostics/windows.txt 2>&1 || true
+
+      - name: Upload emulator diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sanskriti-Sathi-Emulator-Diagnostics
+          path: emulator-diagnostics/
+          if-no-files-found: ignore
 
       - name: Get SHA fingerprints
         if: always() && steps.build_apk.outcome == 'success'
