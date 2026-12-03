@@ -66,16 +66,12 @@ jobs:
           emulator-boot-timeout: 900
           disable-spellchecker: true
           disable-linux-hw-accel: true
-          disable-animations: true
-          # Use the stable SwiftShader software renderer on hosted Linux runners.
           emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
+          # The action executes this field with /usr/bin/sh, not Bash.
+          # Keep it POSIX-compatible; the smoke-test file invokes Bash itself.
           script: |
-            set -Eeuo pipefail
             bash .github/scripts/emulator-smoke-test.sh
-            # UIAutomator can hang when the emulator graphics/console service stalls.
-            # Bound the instrumentation run so the job fails with diagnostics, not a 30-minute stall.
             timeout --signal=TERM --kill-after=30s 8m gradle --no-daemon connectedDebugAndroidTest --stacktrace
-        # Keep the emulator step bounded; instrumentation has its own shorter timeout.
 
       - name: Capture emulator diagnostics on failure
         if: failure()
