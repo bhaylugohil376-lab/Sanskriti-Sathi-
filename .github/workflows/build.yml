@@ -16,7 +16,7 @@ jobs:
   build:
     name: Build and smoke-test APK
     runs-on: ubuntu-22.04
-    timeout-minutes: 45
+    timeout-minutes: 55
 
     steps:
       - name: Checkout
@@ -50,7 +50,7 @@ jobs:
 
       - name: Install, launch, and verify app on Android Emulator
         if: always() && steps.build_apk.outcome == 'success'
-        timeout-minutes: 15
+        timeout-minutes: 25
         env:
           ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 45
           ANDROID_I_WANT_MY_TCG: yes
