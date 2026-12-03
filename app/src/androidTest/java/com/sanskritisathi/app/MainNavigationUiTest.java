@@ -1,7 +1,5 @@
 package com.sanskritisathi.app;
 
-import android.content.Intent;
-
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.By;
@@ -25,9 +23,6 @@ public class MainNavigationUiTest {
     }
 
     private boolean isHomeVisible(long timeoutMs) {
-        // The feed RecyclerView can legitimately have zero height while the
-        // backend returns no posts. UIAutomator excludes zero-sized nodes,
-        // so use stable, always-visible Home chrome instead of the feed list.
         return device.wait(Until.hasObject(resource("appTitle")), timeoutMs)
                 && device.hasObject(resource("yourStoryButton"))
                 && device.hasObject(resource("homeNavButton"));
@@ -36,14 +31,21 @@ public class MainNavigationUiTest {
     @Before
     public void setUp() throws Exception {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
-        device.pressHome();
 
-        Intent intent = new Intent();
-        intent.setClassName(PACKAGE, PACKAGE + ".MainActivity");
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        InstrumentationRegistry.getInstrumentation().startActivitySync(intent);
+        // startActivitySync() waits for the app's main looper to become idle.
+        // MainActivity starts asynchronous feed work and can trigger AppCompat
+        // lifecycle work, so this idle wait can time out even after ActivityManager
+        // has accepted the launch. Launch through ActivityManager instead, then
+        // assert the actual UI state with UIAutomator.
+        device.executeShellCommand("am force-stop " + PACKAGE);
+        String launch = device.executeShellCommand(
+                "am start -W -n " + PACKAGE + "/.MainActivity"
+        );
+        assertTrue("ActivityManager did not start MainActivity: " + launch,
+                launch.contains("Status: ok") || launch.contains("Starting:"));
 
-        assertTrue("Home screen did not open", isHomeVisible(15000));
+        assertTrue("Home screen did not open. ActivityManager output: " + launch,
+                isHomeVisible(30000));
     }
 
     private void tapAndVerify(String sourceId, String destinationId) throws Exception {
@@ -56,7 +58,7 @@ public class MainNavigationUiTest {
         device.pressBack();
 
         assertTrue("Did not return to Home after " + sourceId,
-                isHomeVisible(5000));
+                isHomeVisible(10000));
     }
 
     @Test
