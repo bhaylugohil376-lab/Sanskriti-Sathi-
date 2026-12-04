@@ -85,4 +85,28 @@ public class MediaWorkflowUiTest {
         assertTrue("Previously selected filter was not cleared",
                 !device.findObject(By.res(PACKAGE, "filterBright")).isSelected());
     }
+
+    @Test
+    public void reelEditorAudioAndFilterRoutesOpen() throws Exception {
+        device.executeShellCommand("am force-stop " + PACKAGE);
+        String output = device.executeShellCommand("am start -W -n " + PACKAGE
+                + "/.ReelEditorActivity --es video_uri content://media/external/video/media/1");
+        assertTrue("Reel editor failed to launch: " + output,
+                output.contains("Status: ok") || output.contains("Starting:"));
+        assertTrue("Audio tool missing",
+                device.wait(Until.hasObject(By.res(PACKAGE, "toolAudio")), 8000));
+        assertTrue("Filter/edit tool missing",
+                device.hasObject(By.res(PACKAGE, "toolEdits")));
+
+        device.findObject(By.res(PACKAGE, "toolAudio")).click();
+        assertTrue("Audio selection screen did not open",
+                device.wait(Until.hasObject(By.res(PACKAGE, "chooseAudioButton")), 8000));
+        device.pressBack();
+
+        assertTrue("Reel editor did not return",
+                device.wait(Until.hasObject(By.res(PACKAGE, "toolEdits")), 8000));
+        device.findObject(By.res(PACKAGE, "toolEdits")).click();
+        assertTrue("Filter screen did not open from reel editor",
+                device.wait(Until.hasObject(By.res(PACKAGE, "filterNormal")), 8000));
+    }
 }
