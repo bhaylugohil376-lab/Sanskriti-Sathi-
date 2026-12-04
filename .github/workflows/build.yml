@@ -42,8 +42,6 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          # GitHub-hosted runner processes do not inherit newly-added supplementary groups.
-          # Set the device mode directly for this disposable CI runner.
           sudo chmod 0666 /dev/kvm
           if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
             echo "KVM exists but is not readable and writable by the runner."
@@ -86,8 +84,6 @@ jobs:
           disable-linux-hw-accel: false
           disable-spellchecker: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
-          # The action executes this field with /usr/bin/sh, not Bash.
-          # Keep it POSIX-compatible; the smoke-test file invokes Bash itself.
           script: |
             bash .github/scripts/emulator-test-and-diagnostics.sh
 
@@ -95,10 +91,15 @@ jobs:
         if: failure()
         run: |
           mkdir -p emulator-diagnostics
-          adb devices -l > emulator-diagnostics/adb-devices.txt 2>&1 || true
-          adb logcat -d -t 5000 > emulator-diagnostics/logcat.txt 2>&1 || true
-          adb shell dumpsys activity activities > emulator-diagnostics/activities.txt 2>&1 || true
-          adb shell dumpsys window windows > emulator-diagnostics/windows.txt 2>&1 || true
+          capture() {
+            name="$1"
+            shift
+            timeout --signal=TERM --kill-after=5s 15s "$@" > "emulator-diagnostics/$name" 2>&1 || true
+          }
+          capture adb-devices.txt adb devices -l
+          capture logcat.txt adb logcat -d -t 5000
+          capture activities.txt adb shell dumpsys activity activities
+          capture windows.txt adb shell dumpsys window windows
 
       - name: Upload emulator diagnostics
         if: always()
