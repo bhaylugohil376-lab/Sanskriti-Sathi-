@@ -24,7 +24,9 @@ public class WelcomeActivity extends AppCompatActivity {
 
         SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         String savedLanguage = prefs.getString(LANGUAGE_KEY, "");
-        if (!savedLanguage.isEmpty()) {
+        if (!savedLanguage.isEmpty()
+                && !AppCompatDelegate.getApplicationLocales()
+                        .toLanguageTags().equalsIgnoreCase(savedLanguage)) {
             AppCompatDelegate.setApplicationLocales(
                     LocaleListCompat.forLanguageTags(savedLanguage)
             );
