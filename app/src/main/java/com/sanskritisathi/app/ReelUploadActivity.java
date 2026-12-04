@@ -76,18 +76,6 @@ public class ReelUploadActivity extends AppCompatActivity {
         setupVideoPicker();
         setupListeners();
 
-        if (!SupabaseAuthManager.isLoggedIn(this)) {
-
-            Toast.makeText(
-                    this,
-                    "Login required.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            finish();
-            return;
-        }
-
         if (publishButton != null) {
             publishButton.setEnabled(false);
         }
@@ -508,6 +496,12 @@ public class ReelUploadActivity extends AppCompatActivity {
     private void uploadReel() {
 
         if (uploading) {
+            return;
+        }
+
+        if (!SupabaseAuthManager.isLoggedIn(this)) {
+            Toast.makeText(this, "Reel publish karne ke liye sign in karein.", Toast.LENGTH_LONG).show();
+            startActivity(new android.content.Intent(this, LoginActivity.class));
             return;
         }
 
