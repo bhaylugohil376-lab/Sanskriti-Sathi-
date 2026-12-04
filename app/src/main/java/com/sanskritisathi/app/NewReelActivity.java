@@ -40,15 +40,6 @@ public class NewReelActivity extends AppCompatActivity {
         setupVideoPreview();
         setupListeners();
 
-        if (!SupabaseAuthManager.isLoggedIn(this)) {
-            Toast.makeText(
-                    this,
-                    "Login required.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            finish();
-        }
     }
 
     private void bindViews() {
@@ -168,6 +159,12 @@ public class NewReelActivity extends AppCompatActivity {
     private void publishReel() {
 
         if (publishing) {
+            return;
+        }
+
+        if (!SupabaseAuthManager.isLoggedIn(this)) {
+            Toast.makeText(this, "Reel publish karne ke liye sign in karein.", Toast.LENGTH_LONG).show();
+            startActivity(new Intent(this, LoginActivity.class));
             return;
         }
 
