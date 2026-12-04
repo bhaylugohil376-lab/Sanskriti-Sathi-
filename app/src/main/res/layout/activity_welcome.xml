@@ -7,7 +7,7 @@
         android:id="@+id/welcomeBackground"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/ram_mandir"
+        android:src="@drawable/ram_mandir_photo"
         android:scaleType="centerCrop"
         android:contentDescription="भारतीय सांस्कृतिक धरोहर का स्वागत चित्र" />
 

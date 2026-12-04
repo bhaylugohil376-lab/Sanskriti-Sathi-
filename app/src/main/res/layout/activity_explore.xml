@@ -244,7 +244,7 @@
                     android:layout_height="match_parent"
                     android:contentDescription="Indian heritage and history"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/ram_mandir" />
+                    android:src="@drawable/ram_mandir_photo" />
 
                 <TextView
                     android:layout_width="match_parent"
