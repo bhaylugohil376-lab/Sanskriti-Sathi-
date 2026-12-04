@@ -31,14 +31,35 @@ if [[ -d app/build/reports/tests ]]; then
 fi
 
 echo "=== Capturing emulator diagnostics before emulator teardown ==="
-adb devices -l > "$DIAG_DIR/adb-devices.txt" 2>&1 || true
-adb logcat -d -t 12000 > "$DIAG_DIR/logcat.txt" 2>&1 || true
-adb shell dumpsys activity activities > "$DIAG_DIR/activities.txt" 2>&1 || true
-adb shell dumpsys window windows > "$DIAG_DIR/windows.txt" 2>&1 || true
-adb shell dumpsys package com.sanskritisathi.app > "$DIAG_DIR/package.txt" 2>&1 || true
-adb shell uiautomator dump /sdcard/sanskriti-window.xml > "$DIAG_DIR/uiautomator-dump.txt" 2>&1 || true
-adb pull /sdcard/sanskriti-window.xml "$DIAG_DIR/window.xml" > /dev/null 2>&1 || true
-adb exec-out screencap -p > "$DIAG_DIR/screen.png" 2>/dev/null || true
+# A disconnected/hung emulator can leave adb shell blocked indefinitely. Bound
+# every diagnostic call so a failed UI test still reaches artifact upload.
+run_diag() {
+  local name="$1"
+  shift
+  if timeout --signal=TERM --kill-after=5s 20s "$@" > "$DIAG_DIR/$name" 2>&1; then
+    echo "Captured $name"
+  else
+    rc=$?
+    echo "Diagnostic $name unavailable (exit $rc)." >> "$DIAG_DIR/$name"
+  fi
+}
+run_diag adb-devices.txt adb devices -l
+run_diag logcat.txt adb logcat -d -t 12000
+run_diag activities.txt adb shell dumpsys activity activities
+run_diag windows.txt adb shell dumpsys window windows
+run_diag package.txt adb shell dumpsys package com.sanskritisathi.app
+run_diag uiautomator-dump.txt adb shell uiautomator dump /sdcard/sanskriti-window.xml
+if timeout --signal=TERM --kill-after=5s 20s adb pull /sdcard/sanskriti-window.xml "$DIAG_DIR/window.xml" > /dev/null 2>&1; then
+  echo "Captured window.xml"
+else
+  echo "Window hierarchy pull unavailable." > "$DIAG_DIR/window-pull.txt"
+fi
+if timeout --signal=TERM --kill-after=5s 20s adb exec-out screencap -p > "$DIAG_DIR/screen.png" 2> "$DIAG_DIR/screencap-error.txt"; then
+  echo "Captured emulator screenshot"
+else
+  rm -f "$DIAG_DIR/screen.png"
+  echo "Emulator screenshot unavailable." >> "$DIAG_DIR/screencap-error.txt"
+fi
 
 if [[ "$test_status" -ne 0 ]]; then
   echo "Android emulator test pipeline failed with exit code $test_status."
