@@ -75,6 +75,7 @@ jobs:
             # Build/unit tests/lint run above; this script installs, launches,
             # and verifies the real app process on the emulator.
             bash .github/scripts/emulator-smoke-test.sh
+            gradle --no-daemon connectedDebugAndroidTest --stacktrace
 
       - name: Capture emulator diagnostics on failure
         if: failure()
