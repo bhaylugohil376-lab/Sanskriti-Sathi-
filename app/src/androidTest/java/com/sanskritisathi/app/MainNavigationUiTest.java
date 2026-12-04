@@ -110,6 +110,9 @@ public class MainNavigationUiTest {
         if (device.wait(Until.hasObject(resource("hindiButton")), 3000)) {
             device.findObject(resource("hindiButton")).click();
         }
+        assertTrue("Guest option missing",
+                device.wait(Until.hasObject(resource("guestOptionButton")), 5000));
+        device.findObject(resource("guestOptionButton")).click();
         assertTrue("Guest did not reach Home", isHomeVisible(20000));
     }
 
