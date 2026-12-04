@@ -56,7 +56,6 @@ public class AllScreensRenderUiTest {
             String activity = screen[0];
             String controlId = screen[1];
 
-            device.executeShellCommand("am force-stop " + PACKAGE);
             String launch = device.executeShellCommand(
                     "am start -W -n " + PACKAGE + "/" + activity
             );
