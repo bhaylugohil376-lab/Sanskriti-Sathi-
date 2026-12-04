@@ -37,7 +37,6 @@ public class MainNavigationUiTest {
         // lifecycle work, so this idle wait can time out even after ActivityManager
         // has accepted the launch. Launch through ActivityManager instead, then
         // assert the actual UI state with UIAutomator.
-        device.executeShellCommand("am force-stop " + PACKAGE);
         String launch = device.executeShellCommand(
                 "am start -W -n " + PACKAGE + "/.MainActivity"
         );
@@ -138,7 +137,6 @@ public class MainNavigationUiTest {
                 + "/.AudioSelectionActivity");
         assertTrue("Audio screen did not render",
                 device.wait(Until.hasObject(resource("backButton")), 8000));
-        device.executeShellCommand("am force-stop " + PACKAGE);
         device.executeShellCommand("am start -W -n " + PACKAGE
                 + "/.FiltersActivity");
         assertTrue("Filter screen did not render",
