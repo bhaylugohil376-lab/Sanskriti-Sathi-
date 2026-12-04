@@ -49,15 +49,11 @@ public class MainNavigationUiTest {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
         targetContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
-        // startActivitySync() waits for the app's main looper to become idle.
-        // MainActivity starts asynchronous feed work and can trigger AppCompat
-        // lifecycle work, so this idle wait can time out even after ActivityManager
-        // has accepted the launch. Launch through ActivityManager instead, then
-        // assert the actual UI state with UIAutomator.
+        // Launch through ActivityManager instead of startActivitySync(): MainActivity
+        // performs asynchronous feed work and can keep the main looper busy.
         launchActivity(".MainActivity");
 
-        assertTrue("Home screen did not open.",
-                isHomeVisible(30000));
+        assertTrue("Home screen did not open.", isHomeVisible(30000));
     }
 
     private void tapAndVerify(String sourceId, String destinationId) throws Exception {
@@ -116,19 +112,29 @@ public class MainNavigationUiTest {
     @Test
     public void guestCanEnterAppWithoutLogin() throws Exception {
         launchActivity(".WelcomeActivity");
-        // Keep this test focused on guest navigation. Language selection
-        // triggers AppCompat locale recreation and is covered independently.
-        // The welcome layout is taller than a typical emulator viewport.
-        // Scroll to the guest control before querying/clicking it; off-screen
-        // children are not reliably exposed as visible UIAutomator nodes.
-        UiObject guestButton = new UiScrollable(new UiSelector().scrollable(true))
-                .setAsVerticalList()
-                .scrollIntoView(new UiSelector().resourceId(
-                        PACKAGE + ":id/guestOptionButton"));
 
-        assertTrue("Guest option missing after scrolling the welcome screen.",
+        // Guest and login controls are below the four language choices. Selecting
+        // a language is a required step in the real welcome flow and may recreate
+        // this Activity through AppCompat; wait for the recreated language screen
+        // before scrolling to the guest control.
+        UiObject englishButton = device.findObject(resource("englishButton"));
+        assertTrue("English language option missing",
+                englishButton.waitForExists(10000));
+        englishButton.click();
+
+        assertTrue("Welcome screen did not return after language selection.",
+                device.wait(Until.hasObject(resource("hindiButton")), 10000));
+
+        UiScrollable welcomeContent = new UiScrollable(new UiSelector().scrollable(true))
+                .setAsVerticalList()
+                .setMaxSearchSwipes(10);
+        UiObject guestButton = welcomeContent.scrollIntoView(
+                new UiSelector().resourceId(PACKAGE + ":id/guestOptionButton"));
+
+        assertTrue("Guest option missing after selecting a language and scrolling.",
                 guestButton.waitForExists(5000));
         guestButton.click();
+
         assertTrue("Guest did not reach Home", isHomeVisible(20000));
     }
 
