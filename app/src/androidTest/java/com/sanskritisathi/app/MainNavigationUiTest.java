@@ -113,9 +113,8 @@ public class MainNavigationUiTest {
     @Test
     public void guestCanEnterAppWithoutLogin() throws Exception {
         launchActivity(".WelcomeActivity");
-        if (device.wait(Until.hasObject(resource("hindiButton")), 3000)) {
-            device.findObject(resource("hindiButton")).click();
-        }
+        // Keep this test focused on guest navigation. Language selection
+        // triggers AppCompat locale recreation and is covered independently.
         assertTrue("Guest option missing",
                 device.wait(Until.hasObject(resource("guestOptionButton")), 5000));
         device.findObject(resource("guestOptionButton")).click();
