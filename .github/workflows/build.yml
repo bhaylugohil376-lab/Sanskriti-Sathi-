@@ -16,7 +16,7 @@ jobs:
   build:
     name: Build and smoke-test APK
     runs-on: ubuntu-22.04
-    timeout-minutes: 55
+    timeout-minutes: 75
 
     steps:
       - name: Checkout
@@ -50,7 +50,7 @@ jobs:
 
       - name: Install, launch, and verify app on Android Emulator
         if: always() && steps.build_apk.outcome == 'success'
-        timeout-minutes: 25
+        timeout-minutes: 45
         env:
           ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 45
           ANDROID_I_WANT_MY_TCG: yes
@@ -60,12 +60,13 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          cores: 2
-          ram-size: 3072
-          heap-size: 512
+          cores: 4
+          ram-size: 4096
+          heap-size: 1024
           emulator-boot-timeout: 900
           disable-spellchecker: true
-          disable-linux-hw-accel: true
+          # GitHub-hosted Linux runners provide KVM. Keep hardware acceleration enabled;
+          # disabling it makes Android boot extremely slow and causes ADB/offline timeouts.
           emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
           # The action executes this field with /usr/bin/sh, not Bash.
           # Keep it POSIX-compatible; the smoke-test file invokes Bash itself.
