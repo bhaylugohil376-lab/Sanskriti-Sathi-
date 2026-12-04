@@ -62,8 +62,10 @@ public class AudioSelectionActivity extends AppCompatActivity {
         releasePreview();
         selectedAudio = data.getData();
         try {
-            final int takeFlags = data.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION;
-            getContentResolver().takePersistableUriPermission(selectedAudio, takeFlags);
+            if ((data.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0) {
+                getContentResolver().takePersistableUriPermission(
+                        selectedAudio, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            }
         } catch (SecurityException | IllegalArgumentException ignored) {
             // Some document providers grant a temporary read permission only.
         }
