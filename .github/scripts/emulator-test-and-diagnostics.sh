@@ -15,6 +15,21 @@ else
   echo "Smoke test failed; skipping instrumentation tests."
 fi
 
+# Preserve Gradle's exact instrumentation failure details in the uploaded artifact.
+# The previous workflow only uploaded device diagnostics, which omitted the XML/HTML
+# test reports needed to identify the failing test and assertion.
+mkdir -p "$DIAG_DIR/android-test-reports" "$DIAG_DIR/android-test-results"
+if [[ -d app/build/reports/androidTests/connected ]]; then
+  cp -R app/build/reports/androidTests/connected/. "$DIAG_DIR/android-test-reports/" || true
+fi
+if [[ -d app/build/outputs/androidTest-results/connected ]]; then
+  cp -R app/build/outputs/androidTest-results/connected/. "$DIAG_DIR/android-test-results/" || true
+fi
+if [[ -d app/build/reports/tests ]]; then
+  mkdir -p "$DIAG_DIR/unit-test-reports"
+  cp -R app/build/reports/tests/. "$DIAG_DIR/unit-test-reports/" || true
+fi
+
 echo "=== Capturing emulator diagnostics before emulator teardown ==="
 adb devices -l > "$DIAG_DIR/adb-devices.txt" 2>&1 || true
 adb logcat -d -t 12000 > "$DIAG_DIR/logcat.txt" 2>&1 || true
