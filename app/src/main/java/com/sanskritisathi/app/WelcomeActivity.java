@@ -9,6 +9,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
+/**
+ * Language selection followed by guest access.
+ * Authentication remains optional and is requested only by account-backed actions.
+ */
 public class WelcomeActivity extends AppCompatActivity {
 
     private static final String PREFS_NAME = "SanskritiSathiPrefs";
@@ -18,74 +22,28 @@ public class WelcomeActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        SharedPreferences languagePrefs =
-                getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        String savedLanguage = languagePrefs.getString(LANGUAGE_KEY, "");
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        String savedLanguage = prefs.getString(LANGUAGE_KEY, "");
         if (!savedLanguage.isEmpty()) {
             AppCompatDelegate.setApplicationLocales(
                     LocaleListCompat.forLanguageTags(savedLanguage)
             );
-        }
-
-        // =====================================================
-        // SUPABASE SESSION CHECK
-        // =====================================================
-
-        if (SupabaseAuthManager.isLoggedIn(this)) {
             openMain();
             return;
         }
 
-        // =====================================================
-        // LANGUAGE CHECK
-        // =====================================================
-
-        // Language already selected
-        if (!savedLanguage.isEmpty()) {
-            openLogin();
-            return;
-        }
-
-        // =====================================================
-        // FIRST TIME USER
-        // =====================================================
-
         setContentView(R.layout.activity_welcome);
 
-        Button hindiButton =
-                findViewById(R.id.hindiButton);
+        Button hindiButton = findViewById(R.id.hindiButton);
+        Button englishButton = findViewById(R.id.englishButton);
+        Button gujaratiButton = findViewById(R.id.gujaratiButton);
 
-        Button englishButton =
-                findViewById(R.id.englishButton);
-
-        Button gujaratiButton =
-                findViewById(R.id.gujaratiButton);
-
-        if (hindiButton != null) {
-            hindiButton.setOnClickListener(
-                    v -> selectLanguage("hi")
-            );
-        }
-
-        if (englishButton != null) {
-            englishButton.setOnClickListener(
-                    v -> selectLanguage("en")
-            );
-        }
-
-        if (gujaratiButton != null) {
-            gujaratiButton.setOnClickListener(
-                    v -> selectLanguage("gu")
-            );
-        }
+        if (hindiButton != null) hindiButton.setOnClickListener(v -> selectLanguage("hi"));
+        if (englishButton != null) englishButton.setOnClickListener(v -> selectLanguage("en"));
+        if (gujaratiButton != null) gujaratiButton.setOnClickListener(v -> selectLanguage("gu"));
     }
 
-    // =====================================================
-    // LANGUAGE
-    // =====================================================
-
     private void selectLanguage(String language) {
-
         getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
                 .edit()
                 .putString(LANGUAGE_KEY, language)
@@ -94,40 +52,12 @@ public class WelcomeActivity extends AppCompatActivity {
         AppCompatDelegate.setApplicationLocales(
                 LocaleListCompat.forLanguageTags(language)
         );
-        openLogin();
+        openMain();
     }
-
-    // =====================================================
-    // LOGIN
-    // =====================================================
-
-    private void openLogin() {
-
-        Intent intent = new Intent(
-                WelcomeActivity.this,
-                LoginActivity.class
-        );
-
-        startActivity(intent);
-        finish();
-    }
-
-    // =====================================================
-    // MAIN SCREEN
-    // =====================================================
 
     private void openMain() {
-
-        Intent intent = new Intent(
-                WelcomeActivity.this,
-                MainActivity.class
-        );
-
-        intent.addFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK
-                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
-        );
-
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
