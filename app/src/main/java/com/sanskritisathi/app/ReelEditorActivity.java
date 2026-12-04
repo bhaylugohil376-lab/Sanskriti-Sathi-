@@ -33,8 +33,8 @@ public class ReelEditorActivity extends AppCompatActivity {
                         if (result.getResultCode() == RESULT_OK && result.getData() != null
                                 && result.getData().getData() != null) {
                             selectedAudioUri = result.getData().getData();
-                            getContentResolver().takePersistableUriPermission(
-                                    selectedAudioUri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            // AudioSelectionActivity already attempted to persist the document grant.
+                            // The result intent may carry only a temporary read grant on some providers.
                             Toast.makeText(this, "Audio selected. Audio mixing/export is not yet available.",
                                     Toast.LENGTH_LONG).show();
                         }
