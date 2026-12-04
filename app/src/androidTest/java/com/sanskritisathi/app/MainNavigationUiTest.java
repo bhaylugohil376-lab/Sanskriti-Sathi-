@@ -100,4 +100,46 @@ public class MainNavigationUiTest {
         assertTrue("Story upload screen did not open",
                 device.wait(Until.hasObject(resource("galleryButton")), 8000));
     }
+
+    @Test
+    public void guestCanEnterAppWithoutLogin() throws Exception {
+        device.executeShellCommand("pm clear " + PACKAGE);
+        String launch = device.executeShellCommand(
+                "am start -W -n " + PACKAGE + "/.WelcomeActivity");
+        assertTrue("Welcome did not start: " + launch,
+                launch.contains("Status: ok") || launch.contains("Starting:"));
+        assertTrue("Language selection missing",
+                device.wait(Until.hasObject(resource("hindiButton")), 10000));
+        device.findObject(resource("hindiButton")).click();
+        assertTrue("Guest did not reach Home", isHomeVisible(20000));
+    }
+
+    @Test
+    public void guestCanOpenReelPickerAndProfileLoginIsOptional() throws Exception {
+        device.findObject(resource("createTopButton")).click();
+        assertTrue("Create Reel option missing",
+                device.wait(Until.hasObject(By.text("Create Reel")), 4000));
+        device.findObject(By.text("Create Reel")).click();
+        assertTrue("Reel picker blocked for guest",
+                device.wait(Until.hasObject(resource("selectVideoButton")), 8000));
+        device.pressBack();
+        assertTrue("Home not restored", isHomeVisible(10000));
+
+        device.findObject(resource("profileNavButton")).click();
+        assertTrue("Profile did not offer sign-in",
+                device.wait(Until.hasObject(resource("emailInput")), 8000));
+    }
+
+    @Test
+    public void audioAndFilterScreensCanBeOpened() throws Exception {
+        device.executeShellCommand("am start -W -n " + PACKAGE
+                + "/.AudioSelectionActivity");
+        assertTrue("Audio screen did not render",
+                device.wait(Until.hasObject(resource("backButton")), 8000));
+        device.executeShellCommand("am force-stop " + PACKAGE);
+        device.executeShellCommand("am start -W -n " + PACKAGE
+                + "/.FiltersActivity");
+        assertTrue("Filter screen did not render",
+                device.wait(Until.hasObject(resource("filterNormal")), 8000));
+    }
 }
