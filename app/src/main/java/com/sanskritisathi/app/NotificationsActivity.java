@@ -124,8 +124,10 @@ public class NotificationsActivity extends AppCompatActivity {
 
                         adapter.notifyDataSetChanged();
 
+                        // Keep the empty RecyclerView in the accessibility tree.
+                        // Hiding it made the screen appear to have no primary control.
                         notificationsRecyclerView
-                                .setVisibility(View.GONE);
+                                .setVisibility(View.VISIBLE);
 
                         notificationsEmptyText
                                 .setVisibility(View.VISIBLE);
@@ -180,7 +182,7 @@ public class NotificationsActivity extends AppCompatActivity {
         if (loading) {
 
             notificationsRecyclerView
-                    .setVisibility(View.GONE);
+                    .setVisibility(View.VISIBLE);
 
             notificationsEmptyText
                     .setVisibility(View.GONE);
@@ -203,8 +205,9 @@ public class NotificationsActivity extends AppCompatActivity {
         notificationsLoadingText
                 .setVisibility(View.GONE);
 
+        // An empty list is still a valid, visible primary screen control.
         notificationsRecyclerView
-                .setVisibility(View.GONE);
+                .setVisibility(View.VISIBLE);
 
         notificationsEmptyText
                 .setVisibility(View.VISIBLE);
