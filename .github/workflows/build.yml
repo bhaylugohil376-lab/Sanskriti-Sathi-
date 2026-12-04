@@ -33,6 +33,23 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Enable KVM for Android Emulator
+        run: |
+          if [[ ! -e /dev/kvm ]]; then
+            echo "KVM device is unavailable on this GitHub runner."
+            exit 1
+          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            echo "KVM exists but is not readable and writable by the runner."
+            ls -l /dev/kvm
+            exit 1
+          fi
+          ls -l /dev/kvm
+          echo "KVM is ready; Android Emulator will use hardware CPU acceleration."
+
       - name: Build APK
         id: build_apk
         run: gradle --no-daemon assembleDebug --stacktrace
@@ -53,7 +70,6 @@ jobs:
         timeout-minutes: 45
         env:
           ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 45
-          ANDROID_I_WANT_MY_TCG: yes
         uses: reactivecircus/android-emulator-runner@v2.37.0
         with:
           api-level: 34
@@ -64,10 +80,9 @@ jobs:
           ram-size: 4096
           heap-size: 1024
           emulator-boot-timeout: 900
+          disable-linux-hw-accel: false
           disable-spellchecker: true
-          # GitHub-hosted Linux runners provide KVM. Keep hardware acceleration enabled;
-          # disabling it makes Android boot extremely slow and causes ADB/offline timeouts.
-          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
           # The action executes this field with /usr/bin/sh, not Bash.
           # Keep it POSIX-compatible; the smoke-test file invokes Bash itself.
           script: |
