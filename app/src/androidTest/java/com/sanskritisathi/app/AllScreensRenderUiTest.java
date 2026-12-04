@@ -1,6 +1,9 @@
 package com.sanskritisathi.app;
 
 import android.graphics.Rect;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.Context;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -25,6 +28,15 @@ import static org.junit.Assert.assertTrue;
 public class AllScreensRenderUiTest {
     private static final String PACKAGE = "com.sanskritisathi.app";
     private UiDevice device;
+    private Context targetContext;
+
+    private void launchActivity(String activity) {
+        Intent intent = new Intent();
+        intent.setComponent(new ComponentName(PACKAGE, PACKAGE + activity));
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        targetContext.startActivity(intent);
+        device.waitForIdle();
+    }
 
     private static final String[][] SCREENS = {
             {".MainActivity", "appTitle"},
@@ -48,6 +60,7 @@ public class AllScreensRenderUiTest {
     @Before
     public void setUp() {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        targetContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
     }
 
     @Test
@@ -56,11 +69,7 @@ public class AllScreensRenderUiTest {
             String activity = screen[0];
             String controlId = screen[1];
 
-            String launch = device.executeShellCommand(
-                    "am start -W -n " + PACKAGE + "/" + activity
-            );
-            assertTrue("Activity failed to launch: " + activity + " output=" + launch,
-                    launch.contains("Status: ok") || launch.contains("Starting:"));
+            launchActivity(activity);
 
             boolean found = device.wait(
                     Until.hasObject(By.res(PACKAGE, controlId)), 10000
