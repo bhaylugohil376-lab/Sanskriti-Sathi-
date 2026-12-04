@@ -1,19 +1,13 @@
 package com.sanskritisathi.app;
 
-import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.OptIn;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.content.ContextCompat;
 import androidx.media3.common.util.UnstableApi;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,43 +22,6 @@ public class MainActivity extends AppCompatActivity {
 
     private static final String THEME_KEY =
             "dark_mode";
-
-    private final ActivityResultLauncher<String>
-            cameraPermissionLauncher =
-            registerForActivityResult(
-                    new ActivityResultContracts.RequestPermission(),
-                    granted -> {
-                        if (granted) {
-                            openCamera();
-                        } else {
-                            Toast.makeText(
-                                    this,
-                                    "Camera permission is required.",
-                                    Toast.LENGTH_LONG
-                            ).show();
-                        }
-                    }
-            );
-
-    private final ActivityResultLauncher<Intent>
-            cameraLauncher =
-            registerForActivityResult(
-                    new ActivityResultContracts.StartActivityForResult(),
-                    result -> {
-                        if (result.getResultCode() == RESULT_OK) {
-                            Toast.makeText(
-                                    this,
-                                    "Photo captured",
-                                    Toast.LENGTH_SHORT
-                            ).show();
-
-                            /*
-                             * Camera result ko future Post/Story
-                             * editor me connect kiya ja sakta hai.
-                             */
-                        }
-                    }
-            );
 
     @Override
     @OptIn(markerClass = UnstableApi.class)
@@ -180,7 +137,7 @@ public class MainActivity extends AppCompatActivity {
                             switch (which) {
 
                                 case 0:
-                                    requestCameraPermission();
+                                    openCamera();
                                     break;
 
                                 case 1:
@@ -211,44 +168,14 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    private void requestCameraPermission() {
-
-        if (ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.CAMERA
-        ) == PackageManager.PERMISSION_GRANTED) {
-
-            openCamera();
-
-        } else {
-
-            cameraPermissionLauncher.launch(
-                    Manifest.permission.CAMERA
-            );
-        }
-    }
-
+    /**
+     * Opens the Story composer and launches the system camera from there.
+     * The captured image is then previewed and can be published by the user.
+     */
     private void openCamera() {
-
-        Intent cameraIntent =
-                new Intent(
-                        MediaStore.ACTION_IMAGE_CAPTURE
-                );
-
-        if (cameraIntent.resolveActivity(
-                getPackageManager()
-        ) != null) {
-
-            cameraLauncher.launch(cameraIntent);
-
-        } else {
-
-            Toast.makeText(
-                    this,
-                    "Camera is not available.",
-                    Toast.LENGTH_SHORT
-            ).show();
-        }
+        Intent intent = new Intent(this, StoryUploadActivity.class);
+        intent.putExtra("open_camera", true);
+        startActivity(intent);
     }
 
     @UnstableApi
