@@ -9,6 +9,9 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.BySelector;
 import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiScrollable;
+import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
 import org.junit.Before;
@@ -115,9 +118,17 @@ public class MainNavigationUiTest {
         launchActivity(".WelcomeActivity");
         // Keep this test focused on guest navigation. Language selection
         // triggers AppCompat locale recreation and is covered independently.
-        assertTrue("Guest option missing",
-                device.wait(Until.hasObject(resource("guestOptionButton")), 5000));
-        device.findObject(resource("guestOptionButton")).click();
+        // The welcome layout is taller than a typical emulator viewport.
+        // Scroll to the guest control before querying/clicking it; off-screen
+        // children are not reliably exposed as visible UIAutomator nodes.
+        UiObject guestButton = new UiScrollable(new UiSelector().scrollable(true))
+                .setAsVerticalList()
+                .scrollIntoView(new UiSelector().resourceId(
+                        PACKAGE + ":id/guestOptionButton"));
+
+        assertTrue("Guest option missing after scrolling the welcome screen.",
+                guestButton.waitForExists(5000));
+        guestButton.click();
         assertTrue("Guest did not reach Home", isHomeVisible(20000));
     }
 
