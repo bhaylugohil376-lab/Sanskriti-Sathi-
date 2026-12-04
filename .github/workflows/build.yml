@@ -14,9 +14,9 @@ permissions:
 
 jobs:
   build:
-    name: Build and smoke-test APK
+    name: Build, UI regression, media picker and release verification
     runs-on: ubuntu-22.04
-    timeout-minutes: 55
+    timeout-minutes: 75
 
     steps:
       - name: Checkout
@@ -33,9 +33,52 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK
+      - name: Prepare release signing key
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD_SECRET: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS_SECRET: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD_SECRET: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE="$RUNNER_TEMP/sanskriti-release.jks"
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
+            if [ -z "$RELEASE_KEYSTORE_PASSWORD_SECRET" ] || [ -z "$RELEASE_KEY_ALIAS_SECRET" ] || [ -z "$RELEASE_KEY_PASSWORD_SECRET" ]; then
+              echo "Release signing secrets are incomplete." >&2
+              exit 1
+            fi
+            printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+            STORE_PASSWORD="$RELEASE_KEYSTORE_PASSWORD_SECRET"
+            KEY_ALIAS="$RELEASE_KEY_ALIAS_SECRET"
+            KEY_PASSWORD="$RELEASE_KEY_PASSWORD_SECRET"
+            echo "Release signing source: repository-provided persistent keystore."
+            echo "RELEASE_KEY_SOURCE=persistent" >> "$GITHUB_ENV"
+          else
+            STORE_PASSWORD="$(openssl rand -hex 24)"
+            KEY_PASSWORD="$STORE_PASSWORD"
+            KEY_ALIAS="sanskriti-ci"
+            keytool -genkeypair -v -keystore "$KEYSTORE" -storetype JKS -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -alias "$KEY_ALIAS" -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Sanskriti Sathi CI, OU=Android, O=Sanskriti Sathi, L=Ahmedabad, ST=Gujarat, C=IN"
+            echo "Release signing source: temporary CI-only key. This APK is NOT suitable for store updates or distribution."
+            echo "RELEASE_KEY_SOURCE=temporary" >> "$GITHUB_ENV"
+          fi
+          {
+            echo "RELEASE_KEYSTORE_PATH=$KEYSTORE"
+            echo "RELEASE_KEYSTORE_PASSWORD=$STORE_PASSWORD"
+            echo "RELEASE_KEY_ALIAS=$KEY_ALIAS"
+            echo "RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+      - name: Build debug and signed release APKs
         id: build_apk
-        run: gradle --no-daemon assembleDebug --stacktrace
+        run: gradle --no-daemon assembleDebug assembleRelease --stacktrace
+
+      - name: Verify release APK signature
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --verbose --print-certs "$APK"
+          sha256sum "$APK"
 
       - name: Run unit tests and Android lint
         run: gradle --no-daemon testDebugUnitTest lintDebug --stacktrace
@@ -48,9 +91,9 @@ jobs:
           path: app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
 
-      - name: Install, launch, and verify app on Android Emulator
+      - name: Install, launch, UI regression and media workflow tests on Android Emulator
         if: always() && steps.build_apk.outcome == 'success'
-        timeout-minutes: 25
+        timeout-minutes: 35
         env:
           ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 45
           ANDROID_I_WANT_MY_TCG: yes
@@ -66,9 +109,7 @@ jobs:
           emulator-boot-timeout: 900
           disable-spellchecker: true
           disable-linux-hw-accel: true
-          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
-          # The action executes this field with /usr/bin/sh, not Bash.
-          # Keep it POSIX-compatible; the smoke-test file invokes Bash itself.
+          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back emulated -camera-front emulated
           script: |
             bash .github/scripts/emulator-test-and-diagnostics.sh
 
@@ -77,7 +118,7 @@ jobs:
         run: |
           mkdir -p emulator-diagnostics
           adb devices -l > emulator-diagnostics/adb-devices.txt 2>&1 || true
-          adb logcat -d -t 5000 > emulator-diagnostics/logcat.txt 2>&1 || true
+          adb logcat -d -t 8000 > emulator-diagnostics/logcat.txt 2>&1 || true
           adb shell dumpsys activity activities > emulator-diagnostics/activities.txt 2>&1 || true
           adb shell dumpsys window windows > emulator-diagnostics/windows.txt 2>&1 || true
 
@@ -93,9 +134,26 @@ jobs:
         if: always() && steps.build_apk.outcome == 'success'
         run: gradle --no-daemon signingReport
 
-      - name: Upload APK
+      - name: Upload debug APK
         if: always() && steps.build_apk.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: Sanskriti-Sathi-Debug
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload persistent-key signed release APK
+        if: always() && steps.build_apk.outcome == 'success' && env.RELEASE_KEY_SOURCE == 'persistent'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sanskriti-Sathi-Release-Signed
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload temporary-key release verification APK
+        if: always() && steps.build_apk.outcome == 'success' && env.RELEASE_KEY_SOURCE == 'temporary'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sanskriti-Sathi-Release-CI-Verification-ONLY
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
