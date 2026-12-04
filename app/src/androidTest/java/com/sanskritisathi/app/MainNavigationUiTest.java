@@ -1,5 +1,9 @@
 package com.sanskritisathi.app;
 
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.By;
@@ -17,6 +21,15 @@ import static org.junit.Assert.assertTrue;
 public class MainNavigationUiTest {
     private static final String PACKAGE = "com.sanskritisathi.app";
     private UiDevice device;
+    private Context targetContext;
+
+    private void launchActivity(String activity) {
+        Intent intent = new Intent();
+        intent.setComponent(new ComponentName(PACKAGE, PACKAGE + activity));
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        targetContext.startActivity(intent);
+        device.waitForIdle();
+    }
 
     private static BySelector resource(String id) {
         return By.res(PACKAGE, id);
@@ -31,19 +44,16 @@ public class MainNavigationUiTest {
     @Before
     public void setUp() throws Exception {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        targetContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
         // startActivitySync() waits for the app's main looper to become idle.
         // MainActivity starts asynchronous feed work and can trigger AppCompat
         // lifecycle work, so this idle wait can time out even after ActivityManager
         // has accepted the launch. Launch through ActivityManager instead, then
         // assert the actual UI state with UIAutomator.
-        String launch = device.executeShellCommand(
-                "am start -W -n " + PACKAGE + "/.MainActivity"
-        );
-        assertTrue("ActivityManager did not start MainActivity: " + launch,
-                launch.contains("Status: ok") || launch.contains("Starting:"));
+        launchActivity(".MainActivity");
 
-        assertTrue("Home screen did not open. ActivityManager output: " + launch,
+        assertTrue("Home screen did not open.",
                 isHomeVisible(30000));
     }
 
@@ -102,10 +112,7 @@ public class MainNavigationUiTest {
 
     @Test
     public void guestCanEnterAppWithoutLogin() throws Exception {
-        String launch = device.executeShellCommand(
-                "am start -W -n " + PACKAGE + "/.WelcomeActivity");
-        assertTrue("Welcome did not start: " + launch,
-                launch.contains("Status: ok") || launch.contains("Starting:"));
+        launchActivity(".WelcomeActivity");
         if (device.wait(Until.hasObject(resource("hindiButton")), 3000)) {
             device.findObject(resource("hindiButton")).click();
         }
@@ -133,12 +140,10 @@ public class MainNavigationUiTest {
 
     @Test
     public void audioAndFilterScreensCanBeOpened() throws Exception {
-        device.executeShellCommand("am start -W -n " + PACKAGE
-                + "/.AudioSelectionActivity");
+        launchActivity(".AudioSelectionActivity");
         assertTrue("Audio screen did not render",
                 device.wait(Until.hasObject(resource("backButton")), 8000));
-        device.executeShellCommand("am start -W -n " + PACKAGE
-                + "/.FiltersActivity");
+        launchActivity(".FiltersActivity");
         assertTrue("Filter screen did not render",
                 device.wait(Until.hasObject(resource("filterNormal")), 8000));
     }
