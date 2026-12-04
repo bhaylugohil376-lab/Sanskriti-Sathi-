@@ -67,6 +67,10 @@ public class StoryUploadActivity extends AppCompatActivity {
         uploadButton.setOnClickListener(
                 v -> uploadStory()
         );
+
+        if (getIntent().getBooleanExtra("open_camera", false)) {
+            openCamera();
+        }
     }
 
     private void openGallery() {
