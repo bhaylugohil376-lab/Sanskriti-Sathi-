@@ -93,6 +93,30 @@
                 android:text="🪷  ગુજરાતી"
                 android:textSize="18sp" />
 
+            <Button
+                android:id="@+id/sanskritButton"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="12dp"
+                android:text="🕉  संस्कृतम्"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/loginOptionButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="28dp"
+                android:text="Login / Sign Up"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/guestOptionButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:text="Continue as Guest"
+                android:textSize="17sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
