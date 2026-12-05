@@ -18,6 +18,13 @@
             android:textSize="16sp"
             android:textStyle="bold"
             android:padding="6dp"/>
+        <WebView
+            android:id="@+id/readerChapterCover"
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginTop="8dp"
+            android:background="@android:color/transparent"
+            android:overScrollMode="never" />
         <TextView
             android:id="@+id/readerChapterTitle"
             android:layout_width="match_parent"
@@ -45,6 +52,15 @@
             android:textColor="#493526"
             android:textSize="15sp"
             android:lineSpacingExtra="4dp"/>
+        <TextView
+            android:id="@+id/readerTranslationAttribution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="हिंदी और English अनुवाद: Hansi Gita Bhawan Trust\\nस्रोत: https://gitabhawan.org.in/gita/research"
+            android:textColor="#806B57"
+            android:textSize="11sp"
+            android:lineSpacingExtra="2dp" />
         <LinearLayout
             android:id="@+id/gitaVersesContainer"
             android:layout_width="match_parent"
