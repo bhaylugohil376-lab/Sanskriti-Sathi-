@@ -55,6 +55,9 @@ jobs:
         id: build_apk
         run: gradle --no-daemon assembleDebug --stacktrace
 
+      - name: Compile Android instrumentation test sources
+        run: gradle --no-daemon compileDebugAndroidTestJavaWithJavac --stacktrace
+
       - name: Run unit tests and Android lint
         run: gradle --no-daemon testDebugUnitTest lintDebug --stacktrace
 

@@ -217,6 +217,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".GitaReaderActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".GitaDetailActivity"
             android:exported="false" />
 
