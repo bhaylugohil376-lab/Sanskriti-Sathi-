@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1000 562.5">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#594025"/><stop offset="1" stop-color="#140F19"/></linearGradient><radialGradient id="halo"><stop stop-color="#F1D18A" stop-opacity=".28"/><stop offset="1" stop-color="#F1D18A" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1000" height="562.5" fill="url(#bg)"/><circle cx="500" cy="220" r="220" fill="url(#halo)"/>
+ <rect x="24" y="24" width="952" height="514" rx="24" fill="none" stroke="#F1D18A" stroke-opacity=".65" stroke-width="2"/>
+ <rect x="38" y="38" width="924" height="486" rx="18" fill="none" stroke="#F1D18A" stroke-opacity=".22"/>
+ <text x="500" y="78" text-anchor="middle" fill="#F1D18A" font-size="20" letter-spacing="6">॥ श्रीमद्भगवद्गीता ॥</text>
+ <path d="M500 100 C430 190 460 225 500 255 C540 225 570 190 500 100Z" fill="none" stroke="#F1D18A" stroke-width="6"/><path d="M500 185 C470 225 485 245 500 260 C515 245 530 225 500 185Z" fill="#F1D18A"/>
+ <text x="500" y="420" text-anchor="middle" fill="#FFF4DD" font-size="34" font-family="Noto Serif Devanagari, serif">श्रद्धात्रय विभाग योग</text>
+ <text x="500" y="462" text-anchor="middle" fill="#F1D18A" font-size="15" letter-spacing="3">THREE KINDS OF FAITH</text>
+ <text x="500" y="500" text-anchor="middle" fill="#FFF4DD" opacity=".72" font-size="13" letter-spacing="4">अध्याय 17</text></svg>
