@@ -77,6 +77,10 @@ public class GitaReaderActivity extends AppCompatActivity {
                         .setText(verse.optString("sanskrit"));
                 ((TextView) verseView.findViewById(R.id.verseTransliteration))
                         .setText(verse.optString("transliteration"));
+                ((TextView) verseView.findViewById(R.id.verseHindiMeaning))
+                        .setText("हिंदी अर्थ\\n" + verse.optString("translation_hindi"));
+                ((TextView) verseView.findViewById(R.id.verseEnglishMeaning))
+                        .setText("English meaning\\n" + verse.optString("translation_english"));
                 versesContainer.addView(verseView);
             }
         } catch (Exception exception) {
