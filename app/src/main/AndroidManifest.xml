@@ -63,6 +63,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".SectionDirectoryActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".SearchActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
