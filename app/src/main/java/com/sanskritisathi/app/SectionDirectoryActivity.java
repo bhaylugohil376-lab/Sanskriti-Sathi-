@@ -50,8 +50,6 @@ public class SectionDirectoryActivity extends AppCompatActivity {
                 connection.setConnectTimeout(15000);
                 connection.setReadTimeout(15000);
                 connection.setRequestProperty("apikey", SupabaseConfig.PUBLISHABLE_KEY);
-                connection.setRequestProperty("Authorization",
-                    "Bearer " + SupabaseConfig.PUBLISHABLE_KEY);
                 connection.setRequestProperty("Accept", "application/json");
                 int status = connection.getResponseCode();
                 InputStream stream = status >= 200 && status < 300
