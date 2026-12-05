@@ -25,10 +25,18 @@ public class ExploreActivity extends AppCompatActivity {
         setupSearch();
         setupCategories();
         setupMoreSections();
+        setupAllSectionsButton();
     }
 
     private void initializeViews() {
         exploreSearchInput = findViewById(R.id.exploreSearchInput);
+    }
+
+    private void setupAllSectionsButton() {
+        View button = findViewById(R.id.allSectionsButton);
+        if (button != null) {
+            button.setOnClickListener(v -> openActivity(SectionDirectoryActivity.class));
+        }
     }
 
     // BACK
