@@ -66,9 +66,6 @@ public class GitaReaderActivity extends AppCompatActivity {
                         .setText(verse.optString("sanskrit"));
                 ((TextView) verseView.findViewById(R.id.verseTransliteration))
                         .setText(verse.optString("transliteration"));
-                TextView meanings = verseView.findViewById(R.id.verseWordMeanings);
-                String wordMeanings = verse.optString("word_meanings");
-                meanings.setText(wordMeanings.isEmpty() ? "शब्दार्थ उपलब्ध नहीं" : wordMeanings);
                 versesContainer.addView(verseView);
             }
         } catch (Exception exception) {
