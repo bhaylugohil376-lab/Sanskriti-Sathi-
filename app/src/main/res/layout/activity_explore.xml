@@ -70,6 +70,22 @@
             android:textColor="#8B7164"
             android:textSize="14sp" />
 
+        <TextView
+            android:id="@+id/allSectionsButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="16dp"
+            android:background="#D96B27"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="Explore All Sections"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="52dp"
