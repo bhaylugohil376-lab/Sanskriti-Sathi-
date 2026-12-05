@@ -6,6 +6,8 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.webkit.WebView;
+import android.graphics.Color;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -26,6 +28,15 @@ public class GitaReaderActivity extends AppCompatActivity {
         setContentView(R.layout.activity_gita_reader);
 
         int chapterNumber = getIntent().getIntExtra(EXTRA_CHAPTER_NUMBER, 1);
+        WebView chapterCover = findViewById(R.id.readerChapterCover);
+        chapterCover.setBackgroundColor(Color.TRANSPARENT);
+        chapterCover.setVerticalScrollBarEnabled(false);
+        chapterCover.setHorizontalScrollBarEnabled(false);
+        chapterCover.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        chapterCover.setContentDescription("श्रीमद्भगवद्गीता अध्याय " + chapterNumber + " का चित्र");
+        chapterCover.loadUrl(String.format(java.util.Locale.ROOT,
+                "file:///android_asset/gita_covers/chapter_%02d.svg", chapterNumber));
+
         TextView chapterNumberView = findViewById(R.id.readerChapterNumber);
         TextView chapterTitleView = findViewById(R.id.readerChapterTitle);
         TextView chapterSummaryView = findViewById(R.id.readerChapterSummary);
