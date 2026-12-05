@@ -2,7 +2,6 @@ package com.sanskritisathi.app;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -44,7 +43,12 @@ public class GitaReaderDataTest {
             assertEquals(i + 1, chapter.getInt("chapter_number"));
             JSONArray verses = chapter.getJSONArray("verses");
             for (int j = 0; j < verses.length(); j++) {
-                assertEquals(j + 1, verses.getJSONObject(j).getInt("verse_number"));
+                JSONObject verse = verses.getJSONObject(j);
+                assertEquals(j + 1, verse.getInt("verse_number"));
+                assertTrue("Missing Hindi translation for " + (i + 1) + "." + (j + 1),
+                        !verse.optString("translation_hindi").trim().isEmpty());
+                assertTrue("Missing English translation for " + (i + 1) + "." + (j + 1),
+                        !verse.optString("translation_english").trim().isEmpty());
             }
             totalVerses += verses.length();
 
@@ -55,6 +59,9 @@ public class GitaReaderDataTest {
                     svg.contains("<svg") && svg.contains("</svg>"));
         }
         assertEquals(700, totalVerses);
+        JSONObject attribution = book.getJSONObject("translation_attribution");
+        assertEquals("Hansi Gita Bhawan Trust", attribution.getString("publisher"));
+        assertEquals("https://gitabhawan.org.in/gita/research", attribution.getString("url"));
     }
 
     @Test
