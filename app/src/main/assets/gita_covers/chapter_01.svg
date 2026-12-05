@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1000 562.5">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4B1D18"/><stop offset="1" stop-color="#140F19"/></linearGradient><radialGradient id="halo"><stop stop-color="#D89A4B" stop-opacity=".28"/><stop offset="1" stop-color="#D89A4B" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1000" height="562.5" fill="url(#bg)"/><circle cx="500" cy="220" r="220" fill="url(#halo)"/>
+ <rect x="24" y="24" width="952" height="514" rx="24" fill="none" stroke="#D89A4B" stroke-opacity=".65" stroke-width="2"/>
+ <rect x="38" y="38" width="924" height="486" rx="18" fill="none" stroke="#D89A4B" stroke-opacity=".22"/>
+ <text x="500" y="78" text-anchor="middle" fill="#D89A4B" font-size="20" letter-spacing="6">॥ श्रीमद्भगवद्गीता ॥</text>
+ <path d="M500 145 L565 175 L550 250 Q530 290 500 310 Q470 290 450 250 L435 175Z" fill="none" stroke="#D89A4B" stroke-width="5"/><path d="M500 165V285 M460 220H540" stroke="#D89A4B" stroke-width="4"/><path d="M420 300 Q500 260 580 300" fill="none" stroke="#D89A4B" stroke-width="4"/>
+ <text x="500" y="420" text-anchor="middle" fill="#FFF4DD" font-size="34" font-family="Noto Serif Devanagari, serif">अर्जुन विषाद योग</text>
+ <text x="500" y="462" text-anchor="middle" fill="#D89A4B" font-size="15" letter-spacing="3">ARJUNA'S DESPAIR</text>
+ <text x="500" y="500" text-anchor="middle" fill="#FFF4DD" opacity=".72" font-size="13" letter-spacing="4">अध्याय 1</text></svg>
