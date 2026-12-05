@@ -57,7 +57,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="हिंदी और English अनुवाद: Hansi Gita Bhawan Trust\\nस्रोत: https://gitabhawan.org.in/gita/research"
+            android:text="हिंदी और English अनुवाद: Hansi Gita Bhawan Trust&#10;स्रोत: https://gitabhawan.org.in/gita/research"
             android:textColor="#806B57"
             android:textSize="11sp"
             android:lineSpacingExtra="2dp" />
