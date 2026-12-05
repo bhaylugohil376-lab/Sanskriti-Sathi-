@@ -76,6 +76,32 @@ public class AppFunctionalSmokeTest {
     }
 
     @Test
+    public void allWelcomeLanguageButtonsPersistTheirSelection() {
+        String[][] choices = {
+                {"hindiButton", "hi"},
+                {"englishButton", "en"},
+                {"gujaratiButton", "gu"},
+                {"sanskritButton", "sa"}
+        };
+
+        for (String[] choice : choices) {
+            Intent intent = new Intent(targetContext, WelcomeActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            targetContext.startActivity(intent);
+
+            assertNotNull("Language button missing: " + choice[0],
+                    device.wait(Until.findObject(By.res(PACKAGE, choice[0])), UI_TIMEOUT_MS));
+            device.findObject(By.res(PACKAGE, choice[0])).click();
+
+            String saved = targetContext.getSharedPreferences(
+                    "SanskritiSathiPrefs", Context.MODE_PRIVATE)
+                    .getString("selected_language", "");
+            assertTrue("Language selection was not saved for " + choice[0],
+                    choice[1].equals(saved));
+        }
+    }
+
+    @Test
     public void guestEntryAndPrimaryNavigationOpenExpectedScreens() {
         openGuestHome();
 
