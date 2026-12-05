@@ -30,12 +30,4 @@
         android:textColor="#74614D"
         android:textSize="14sp"
         android:lineSpacingExtra="4dp"/>
-    <TextView
-        android:id="@+id/verseWordMeanings"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:textColor="#493526"
-        android:textSize="13sp"
-        android:lineSpacingExtra="3dp"/>
 </LinearLayout>
