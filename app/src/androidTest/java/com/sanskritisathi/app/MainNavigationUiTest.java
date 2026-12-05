@@ -79,6 +79,20 @@ public class MainNavigationUiTest {
     }
 
     @Test
+    public void exploreLoadsEnabledSupabaseSections() throws Exception {
+        tapAndVerify("exploreNavButton", "exploreSearchInput");
+        assertTrue("All sections entry point missing",
+                device.wait(Until.hasObject(resource("allSectionsButton")), 5000));
+        device.findObject(resource("allSectionsButton")).click();
+        assertTrue("Section directory did not open",
+                device.wait(Until.hasObject(resource("sectionList")), 8000));
+        assertTrue("Supabase section data did not load",
+                device.wait(Until.hasObject(By.textContains("Temples")), 15000));
+        assertTrue("Vedas section missing from live catalogue",
+                device.hasObject(By.textContains("Four Vedas")));
+    }
+
+    @Test
     public void createMenuOpensPostAndStoryFlows() throws Exception {
         assertTrue("Create button missing",
                 device.wait(Until.hasObject(resource("createTopButton")), 5000));
