@@ -66,36 +66,8 @@ public class GitaAdapter
 
         holder.itemView.setOnClickListener(v -> {
 
-            Intent intent = new Intent(
-                    context,
-                    GitaDetailActivity.class
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_CHAPTER,
-                    gita.getChapter()
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_TITLE,
-                    gita.getTitle()
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_INTRODUCTION,
-                    gita.getIntroduction()
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_TEACHINGS,
-                    gita.getTeachings()
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_EXPLANATION,
-                    gita.getExplanation()
-            );
-
+            Intent intent = new Intent(context, GitaReaderActivity.class);
+            intent.putExtra(GitaReaderActivity.EXTRA_CHAPTER_NUMBER, position + 1);
             context.startActivity(intent);
         });
     }
