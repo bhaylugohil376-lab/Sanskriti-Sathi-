@@ -1,4 +1,4 @@
-name: Build Sanskriti Sathi APK
+name: Sanskriti Sathi - Full Functional Regression
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: Build and smoke-test APK
+    name: Build, unit, UI, account-recovery and media regression
     runs-on: ubuntu-22.04
     timeout-minutes: 75
 
@@ -51,7 +51,7 @@ jobs:
           ls -l /dev/kvm
           echo "KVM is ready; Android Emulator will use hardware CPU acceleration."
 
-      - name: Build APK
+      - name: Build debug APK
         id: build_apk
         run: gradle --no-daemon assembleDebug --stacktrace
 
@@ -66,7 +66,7 @@ jobs:
           path: app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
 
-      - name: Install, launch, and verify app on Android Emulator
+      - name: Run connected Android functional regression suite
         if: always() && steps.build_apk.outcome == 'success'
         timeout-minutes: 45
         env:
@@ -83,7 +83,7 @@ jobs:
           emulator-boot-timeout: 900
           disable-linux-hw-accel: false
           disable-spellchecker: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back emulated -camera-front emulated
           script: |
             bash .github/scripts/emulator-test-and-diagnostics.sh
 
@@ -101,21 +101,26 @@ jobs:
           capture activities.txt adb shell dumpsys activity activities
           capture windows.txt adb shell dumpsys window windows
 
-      - name: Upload emulator diagnostics
+      - name: Upload emulator, UI and test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Sanskriti-Sathi-Emulator-Diagnostics
-          path: emulator-diagnostics/
+          name: Sanskriti-Sathi-Full-Test-Reports
+          path: |
+            emulator-diagnostics/
+            app/build/reports/androidTests/
+            app/build/outputs/androidTest-results/
+            app/build/reports/tests/
           if-no-files-found: ignore
 
       - name: Get SHA fingerprints
         if: always() && steps.build_apk.outcome == 'success'
         run: gradle --no-daemon signingReport
 
-      - name: Upload APK
+      - name: Upload debug APK
         if: always() && steps.build_apk.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: Sanskriti-Sathi-Debug
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
