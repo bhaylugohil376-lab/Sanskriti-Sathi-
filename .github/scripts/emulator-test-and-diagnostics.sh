@@ -5,14 +5,14 @@ DIAG_DIR="emulator-diagnostics"
 mkdir -p "$DIAG_DIR"
 
 test_status=0
-echo "=== Install/launch smoke test ==="
+echo "=== Emulator install/launch precondition ==="
 bash .github/scripts/emulator-smoke-test.sh || test_status=$?
 
 if [[ "$test_status" -eq 0 ]]; then
   echo "=== Connected Android UI tests (12 minute hard limit) ==="
   timeout --signal=TERM --kill-after=30s 12m gradle --no-daemon connectedDebugAndroidTest --stacktrace || test_status=$?
 else
-  echo "Smoke test failed; skipping instrumentation tests."
+  echo "Emulator install/launch precondition failed; functional tests cannot run."
 fi
 
 # Preserve Gradle's exact instrumentation failure details in the uploaded artifact.
@@ -66,4 +66,4 @@ if [[ "$test_status" -ne 0 ]]; then
   exit "$test_status"
 fi
 
-echo "Smoke test and connected Android UI tests passed."
+echo "Emulator precondition and connected Android functional regression suite passed."
