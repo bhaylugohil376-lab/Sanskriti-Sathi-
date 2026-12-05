@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1000 562.5">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#203C55"/><stop offset="1" stop-color="#140F19"/></linearGradient><radialGradient id="halo"><stop stop-color="#B9D7D0" stop-opacity=".28"/><stop offset="1" stop-color="#B9D7D0" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1000" height="562.5" fill="url(#bg)"/><circle cx="500" cy="220" r="220" fill="url(#halo)"/>
+ <rect x="24" y="24" width="952" height="514" rx="24" fill="none" stroke="#B9D7D0" stroke-opacity=".65" stroke-width="2"/>
+ <rect x="38" y="38" width="924" height="486" rx="18" fill="none" stroke="#B9D7D0" stroke-opacity=".22"/>
+ <text x="500" y="78" text-anchor="middle" fill="#B9D7D0" font-size="20" letter-spacing="6">॥ श्रीमद्भगवद्गीता ॥</text>
+ <circle cx="500" cy="150" r="28" fill="none" stroke="#B9D7D0" stroke-width="5"/><path d="M500 180 L500 260 M440 225 Q500 185 560 225 M430 280 Q500 225 570 280 M450 295 Q500 325 550 295" fill="none" stroke="#B9D7D0" stroke-width="6"/>
+ <text x="500" y="420" text-anchor="middle" fill="#FFF4DD" font-size="34" font-family="Noto Serif Devanagari, serif">ध्यान योग</text>
+ <text x="500" y="462" text-anchor="middle" fill="#B9D7D0" font-size="15" letter-spacing="3">MEDITATION</text>
+ <text x="500" y="500" text-anchor="middle" fill="#FFF4DD" opacity=".72" font-size="13" letter-spacing="4">अध्याय 6</text></svg>
