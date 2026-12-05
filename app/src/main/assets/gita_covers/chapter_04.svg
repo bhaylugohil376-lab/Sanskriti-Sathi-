@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1000 562.5">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3D315D"/><stop offset="1" stop-color="#140F19"/></linearGradient><radialGradient id="halo"><stop stop-color="#E4BE76" stop-opacity=".28"/><stop offset="1" stop-color="#E4BE76" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1000" height="562.5" fill="url(#bg)"/><circle cx="500" cy="220" r="220" fill="url(#halo)"/>
+ <rect x="24" y="24" width="952" height="514" rx="24" fill="none" stroke="#E4BE76" stroke-opacity=".65" stroke-width="2"/>
+ <rect x="38" y="38" width="924" height="486" rx="18" fill="none" stroke="#E4BE76" stroke-opacity=".22"/>
+ <text x="500" y="78" text-anchor="middle" fill="#E4BE76" font-size="20" letter-spacing="6">॥ श्रीमद्भगवद्गीता ॥</text>
+ <path d="M440 260 Q500 295 560 260 L540 295 H460Z" fill="#E4BE76"/><path d="M500 100 C450 155 470 190 500 205 C530 190 550 155 500 100Z" fill="none" stroke="#E4BE76" stroke-width="5"/><path d="M500 210V260" stroke="#E4BE76" stroke-width="5"/>
+ <text x="500" y="420" text-anchor="middle" fill="#FFF4DD" font-size="34" font-family="Noto Serif Devanagari, serif">ज्ञान कर्म संन्यास योग</text>
+ <text x="500" y="462" text-anchor="middle" fill="#E4BE76" font-size="15" letter-spacing="3">KNOWLEDGE & ACTION</text>
+ <text x="500" y="500" text-anchor="middle" fill="#FFF4DD" opacity=".72" font-size="13" letter-spacing="4">अध्याय 4</text></svg>
