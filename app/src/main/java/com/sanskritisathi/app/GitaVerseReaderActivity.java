@@ -1,0 +1,109 @@
+package com.sanskritisathi.app;
+
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Offline verse reader backed by assets/gita/gita_verses.json. */
+public class GitaVerseReaderActivity extends AppCompatActivity {
+    public static final String EXTRA_CHAPTER_NUMBER = "gita_chapter_number";
+    private final List<JSONObject> verses = new ArrayList<>();
+    private int index = 0;
+    private Spinner language;
+    private TextView heading, verseNo, sanskrit, translation, meaning, status;
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        buildUi();
+        load(getIntent().getIntExtra(EXTRA_CHAPTER_NUMBER, 1));
+    }
+
+    private void buildUi() {
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(20), dp(20), dp(20), dp(24));
+        root.setBackgroundColor(0xFFFFFDF7);
+        scroll.addView(root);
+        heading = addText(root, "", 23, true);
+        verseNo = addText(root, "", 16, true);
+        addText(root, "भाषा / Language", 14, true);
+        language = new Spinner(this);
+        language.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
+                new String[]{"हिन्दी", "English", "ગુજરાતી"}));
+        root.addView(language, new LinearLayout.LayoutParams(-1, dp(48)));
+        sanskrit = addText(root, "", 22, true);
+        sanskrit.setGravity(Gravity.CENTER);
+        translation = addText(root, "", 18, false);
+        meaning = addText(root, "", 16, false);
+        status = addText(root, "", 13, false);
+        LinearLayout controls = new LinearLayout(this);
+        Button prev = new Button(this); prev.setText("पिछला");
+        Button next = new Button(this); next.setText("अगला");
+        controls.addView(prev, new LinearLayout.LayoutParams(0, dp(52), 1));
+        controls.addView(next, new LinearLayout.LayoutParams(0, dp(52), 1));
+        root.addView(controls);
+        prev.setOnClickListener(v -> step(-1));
+        next.setOnClickListener(v -> step(1));
+        language.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(android.widget.AdapterView<?> p, View v, int pos, long id) { render(); }
+            @Override public void onNothingSelected(android.widget.AdapterView<?> p) { }
+        });
+        setContentView(scroll);
+    }
+
+    private TextView addText(LinearLayout parent, String value, int size, boolean bold) {
+        TextView t = new TextView(this); t.setText(value); t.setTextSize(size);
+        t.setTextColor(0xFF3B2117); t.setPadding(0, dp(10), 0, dp(10));
+        if (bold) t.setTypeface(null, android.graphics.Typeface.BOLD);
+        parent.addView(t); return t;
+    }
+
+    private void load(int chapter) {
+        try (InputStream in = getAssets().open("gita/gita_verses.json");
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192]; int n;
+            while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+            JSONArray data = new JSONArray(out.toString(StandardCharsets.UTF_8.name()));
+            for (int i = 0; i < data.length(); i++) {
+                JSONObject item = data.getJSONObject(i);
+                if (item.optInt("chapter") == chapter) verses.add(item);
+            }
+            verses.sort((a, b) -> Integer.compare(a.optInt("verse"), b.optInt("verse")));
+            heading.setText("अध्याय " + chapter);
+            if (verses.isEmpty()) status.setText("इस अध्याय का verse dataset अभी assets में उपलब्ध नहीं है।");
+            else render();
+        } catch (Exception e) {
+            status.setText("गीता श्लोक dataset अभी ऐप में जोड़ा नहीं गया है।");
+        }
+    }
+
+    private void step(int delta) {
+        if (verses.isEmpty()) return;
+        index = Math.max(0, Math.min(verses.size() - 1, index + delta));
+        render();
+    }
+
+    private void render() {
+        if (verses.isEmpty()) return;
+        JSONObject v = verses.get(index);
+        int lang = language.getSelectedItemPosition();
+        String key = lang == 0 ? "hi" : lang == 1 ? "en" : "gu";
+        String meaningKey = lang == 0 ? "meaning_hi" : lang == 1 ? "meaning_en" : "meaning_gu";
+        verseNo.setText("श्लोक " + v.optInt("verse") + "  (" + (index + 1) + "/" + verses.size() + ")");
+        sanskrit.setText(v.optString("sa", ""));
+        translation.setText(v.optString(key, "अनुवाद उपलब्ध नहीं"));
+        meaning.setText(v.optString(meaningKey, "सरल व्याख्या उपलब्ध नहीं"));
+        status.setText("मूल संस्कृत • " + (lang == 0 ? "हिन्दी" : lang == 1 ? "English" : "ગુજરાતી"));
+    }
+    private int dp(int x) { return (int)(x * getResources().getDisplayMetrics().density + 0.5f); }
+}
