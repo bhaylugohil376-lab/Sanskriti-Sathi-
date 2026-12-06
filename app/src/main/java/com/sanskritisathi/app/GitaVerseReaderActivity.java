@@ -103,16 +103,24 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         sanskrit.setText(v.optString("sa", ""));
         String translatedText = v.optString(key, "").trim();
         String explanationText = v.optString(meaningKey, "").trim();
-        translation.setText(translatedText.isEmpty()
-                ? "इस श्लोक का इस भाषा में अनुवाद अभी उपलब्ध नहीं है।"
-                : translatedText);
-        meaning.setText(explanationText.isEmpty()
-                ? "इस श्लोक की सरल व्याख्या अभी उपलब्ध नहीं है।"
-                : explanationText);
         String languageName = lang == 0 ? "हिन्दी" : lang == 1 ? "English" : "ગુજરાતી";
+        String missingTranslation = lang == 0
+                ? "इस श्लोक का हिंदी अनुवाद अभी उपलब्ध नहीं है।"
+                : lang == 1
+                ? "The translation for this verse is not available yet."
+                : "આ શ્લોકનો ગુજરાતી અનુવાદ હજી ઉપલબ્ધ નથી.";
+        String missingExplanation = lang == 0
+                ? "इस श्लोक की सरल हिंदी व्याख्या अभी उपलब्ध नहीं है।"
+                : lang == 1
+                ? "A simple explanation for this verse is not available yet."
+                : "આ શ્લોકની સરળ ગુજરાતી સમજૂતી હજી ઉપલબ્ધ નથી.";
+        translation.setText(translatedText.isEmpty() ? missingTranslation : translatedText);
+        meaning.setText(explanationText.isEmpty() ? missingExplanation : explanationText);
+        boolean contentComplete = !translatedText.isEmpty() && !explanationText.isEmpty();
         status.setText("मूल संस्कृत • " + languageName
-                + (translatedText.isEmpty() || explanationText.isEmpty()
-                ? " • सामग्री अधूरी है" : " • अनुवाद और व्याख्या उपलब्ध"));
+                + (contentComplete
+                ? " • Translation and explanation available"
+                : " • Content incomplete"));
     }
     private int dp(int x) { return (int)(x * getResources().getDisplayMetrics().density + 0.5f); }
 }
