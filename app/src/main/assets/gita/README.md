@@ -6,10 +6,10 @@ Canonical content file: `gita_verses.json`
 - `sa`: Sanskrit Devanagari original (700/700).
 - `hi`: Hindi translation (700/700).
 - `en`: English translation (700/700).
-- `gu`: Gujarati translation (204/700).
-- `meaning_hi`: Hindi plain-language explanations (147/700).
-- `meaning_en`: English plain-language explanations (147/700).
-- `meaning_gu`: Gujarati plain-language explanations (204/700).
+- `gu`: Gujarati translation (290/700).
+- `meaning_hi`: Hindi plain-language explanations (233/700).
+- `meaning_en`: English plain-language explanations (233/700).
+- `meaning_gu`: Gujarati plain-language explanations (290/700).
 - `transliteration`: IAST transliteration.
 
 ## Current verified coverage
@@ -19,10 +19,10 @@ Canonical content file: `gita_verses.json`
 | Sanskrit | 700 / 700 |
 | Hindi | 700 / 700 |
 | English | 700 / 700 |
-| Gujarati | 204 / 700 |
-| Hindi explanation | 147 / 700 |
-| English explanation | 147 / 700 |
-| Gujarati explanation | 204 / 700 |
+| Gujarati | 290 / 700 |
+| Hindi explanation | 233 / 700 |
+| English explanation | 233 / 700 |
+| Gujarati explanation | 290 / 700 |
 
 This is not yet a complete four-language edition. The Android reader shows an unavailable message for missing fields rather than inventing content.
 
