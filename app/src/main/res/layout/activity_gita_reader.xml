@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="match_parent"
+ android:orientation="vertical" android:background="#FFFDF7">
+ <TextView android:id="@+id/gitaReaderHeading" android:layout_width="match_parent"
+  android:layout_height="wrap_content" android:padding="18dp" android:gravity="center"
+  android:text="भगवद्गीता" android:textColor="#3B2117" android:textSize="23sp"
+  android:textStyle="bold"/>
+ <ProgressBar android:id="@+id/gitaReaderProgress" android:layout_width="wrap_content"
+  android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+  android:layout_margin="12dp"/>
+ <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+  android:layout_weight="1" android:fillViewport="true">
+  <LinearLayout android:id="@+id/gitaReaderContent" android:layout_width="match_parent"
+   android:layout_height="wrap_content" android:orientation="vertical"
+   android:paddingBottom="20dp"/>
+ </ScrollView>
+</LinearLayout>
