@@ -7,8 +7,8 @@ Canonical content file: `gita_verses.json`
 - `hi`: Hindi translation (700/700).
 - `en`: English translation (700/700).
 - `gu`: Gujarati translation (320/700).
-- `meaning_hi`: Hindi plain-language explanations (263/700).
-- `meaning_en`: English plain-language explanations (263/700).
+- `meaning_hi`: Hindi plain-language explanations (700/700).
+- `meaning_en`: English plain-language explanations (659/700).
 - `meaning_gu`: Gujarati plain-language explanations (320/700).
 - `transliteration`: IAST transliteration.
 
@@ -20,11 +20,11 @@ Canonical content file: `gita_verses.json`
 | Hindi | 700 / 700 |
 | English | 700 / 700 |
 | Gujarati | 320 / 700 |
-| Hindi explanation | 263 / 700 |
-| English explanation | 263 / 700 |
+| Hindi explanation | 700 / 700 |
+| English explanation | 659 / 700 |
 | Gujarati explanation | 320 / 700 |
 
-This is not yet a complete four-language edition. The Android reader shows an unavailable message for missing fields rather than inventing content.
+This is not yet a complete four-language edition. Missing fields remain explicitly blank and must not be treated as complete. The Android reader shows an unavailable message for missing fields rather than inventing content.
 
 ## Attribution and source
 
