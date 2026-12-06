@@ -3,7 +3,6 @@ package com.sanskritisathi.app;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Button;
-import android.view.ViewGroup;
 import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -58,7 +57,7 @@ public class GitaDetailActivity extends AppCompatActivity {
 
         Button readVerses = new Button(this);
         readVerses.setText("इस अध्याय के मूल श्लोक पढ़ें");
-        ((ViewGroup) findViewById(android.R.id.content)).addView(readVerses);
+        readVerses = findViewById(R.id.readGitaVersesButton);
         readVerses.setOnClickListener(v -> {
             int chapterNumber = 1;
             if (chapterText != null) {
