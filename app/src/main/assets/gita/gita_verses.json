@@ -930,10 +930,10 @@
     "transliteration": "swa-dharmam api chāvekṣhya na vikampitum arhasi\ndharmyāddhi yuddhāch chhreyo ’nyat kṣhatriyasya na vidyate",
     "hi": "।।2.31।। और स्वधर्म को भी देखकर तुमको विचलित होना उचित नहीं है,  क्योंकि धर्मयुक्त युद्ध से बढ़कर दूसरा कोई कल्याणकारक कर्त्तव्य क्षत्रिय के लिये नहीं है।।",
     "en": "You must look at your duty. Nothing can be more welcome to a soldier than a righteous war. Therefore, wavering in this resolve is unworthy, O Arjuna!",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "ક્ષત્રિય તરીકે તારા સ્વધર્મને ધ્યાનમાં રાખીને તારે ડગવું નહીં; ધર્મયુદ્ધ કરતાં ક્ષત્રિય માટે બીજું કોઈ શ્રેયસ્કર કર્તવ્ય નથી.",
+    "meaning_hi": "अपने क्षत्रिय स्वधर्म को देखकर तुम्हें विचलित नहीं होना चाहिए; धर्म की रक्षा के युद्ध से बढ़कर क्षत्रिय के लिए कोई श्रेष्ठ कर्तव्य नहीं है।",
+    "meaning_en": "Krishna appeals to Arjuna’s duty as a warrior: defending justice and protecting dharma is central to his role.",
+    "meaning_gu": "અર્જુન ક્ષત્રિય છે, તેથી ન્યાય અને ધર્મની રક્ષા કરવી તેનું કર્તવ્ય છે. કૃષ્ણ તેને વ્યક્તિગત મોહથી ઉપર ઊઠીને જવાબદારી જોવાનું કહે છે."
   },
   {
     "chapter": 2,
@@ -942,10 +942,10 @@
     "transliteration": "yadṛichchhayā chopapannaṁ swarga-dvāram apāvṛitam\nsukhinaḥ kṣhatriyāḥ pārtha labhante yuddham īdṛiśham",
     "hi": "।।2.32।। और हे पार्थ ! अपने आप प्राप्त हुए और स्वर्ग के लिए खुले हुए द्वाररूप इस प्रकार के युद्ध को भाग्यवान क्षत्रिय लोग ही पाते हैं।।",
     "en": "Blessed are the soldiers who find their opportunity; this opportunity has opened for thee the gates of heaven.",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "હે પાર્થ! આપમેળે પ્રાપ્ત થયેલું એવું ધર્મયુદ્ધ સ્વર્ગના દ્વાર સમાન છે; ભાગ્યશાળી ક્ષત્રિયોને જ આવો અવસર મળે છે.",
+    "meaning_hi": "हे पार्थ! अपने आप प्राप्त हुआ ऐसा धर्मयुद्ध स्वर्ग के द्वार के समान है; ऐसा अवसर भाग्यशाली क्षत्रियों को मिलता है।",
+    "meaning_en": "A just struggle that arises in defense of dharma is portrayed as a rare opportunity to uphold responsibility.",
+    "meaning_gu": "કૃષ્ણ કહે છે કે અન્યાય સામે ધર્મની રક્ષા કરવાની તક જવાબદારી છે. તેને માત્ર ભય કે મોહથી છોડવી નહીં."
   },
   {
     "chapter": 2,
@@ -954,10 +954,10 @@
     "transliteration": "atha chet tvam imaṁ dharmyaṁ saṅgrāmaṁ na kariṣhyasi\ntataḥ sva-dharmaṁ kīrtiṁ cha hitvā pāpam avāpsyasi",
     "hi": "।।2.33।। और यदि तुम इस धर्मयुद्ध को स्वीकार नहीं करोगे,  तो स्वधर्म और कीर्ति को खोकर पाप को प्राप्त करोगे।।",
     "en": "Refuse to fight in this righteous cause, and you will be a traitor, losing fame, incurring only sin.",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "પરંતુ જો તું આ ધર્મયુક્ત યુદ્ધ નહીં કરે, તો સ્વધર્મ અને કીર્તિ ગુમાવીશ અને પાપને પ્રાપ્ત થઈશ.",
+    "meaning_hi": "लेकिन यदि तुम इस धर्मयुद्ध को नहीं करोगे, तो स्वधर्म और कीर्ति खोकर पाप के भागी बनोगे।",
+    "meaning_en": "Avoiding a rightful duty out of attachment or fear can itself become a moral failure.",
+    "meaning_gu": "યોગ્ય કર્તવ્યથી જાણપૂર્વક પીછેહઠ કરવાથી નૈતિક જવાબદારીનો ભંગ થાય છે. કૃષ્ણ અર્જુનને તેના પરિણામો સમજાવે છે."
   },
   {
     "chapter": 2,
@@ -966,10 +966,10 @@
     "transliteration": "akīrtiṁ chāpi bhūtāni\nkathayiṣhyanti te ’vyayām\nsambhāvitasya chākīrtir\nmaraṇād atirichyate",
     "hi": "।।2.34।। और सब लोग तुम्हारी बहुत काल तक रहने वाली अपकीर्ति को भी कहते रहेंगे;  और सम्मानित पुरुष के लिए अपकीर्ति मरण से भी अधिक होती है।।",
     "en": "Men will talk forever of thy disgrace; and to the noble, dishonor is worse than death.",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "લોકો તારી અખંડ અપકીર્તિની વાતો કરશે; સન્માનિત વ્યક્તિ માટે અપકીર્તિ મૃત્યુ કરતાં પણ વધુ દુઃખદ છે.",
+    "meaning_hi": "लोग तुम्हारी अपकीर्ति की चर्चा करेंगे; सम्मानित व्यक्ति के लिए अपकीर्ति मृत्यु से भी अधिक दुखद है।",
+    "meaning_en": "Krishna reminds Arjuna that abandoning a publicly recognized duty would damage his honor and moral standing.",
+    "meaning_gu": "અર્જુન માટે પ્રતિષ્ઠા કરતાં પણ મહત્વનું છે કે તે પોતાના નૈતિક કર્તવ્યથી પીછેહઠ ન કરે. કૃષ્ણ તેના સામાજિક જવાબદારીના પાસાને સ્પર્શે છે."
   },
   {
     "chapter": 2,
@@ -978,10 +978,10 @@
     "transliteration": "bhayād raṇād uparataṁ mansyante tvāṁ mahā-rathāḥ\nyeṣhāṁ cha tvaṁ bahu-mato bhūtvā yāsyasi lāghavam",
     "hi": "।।2.35।। और जिनके लिए तुम बहुत माननीय हो उनके लिए अब तुम तुच्छता को प्राप्त होओगे,  वे महारथी लोग तुम्हें भय के कारण युद्ध से निवृत्त हुआ मानेंगे।।",
     "en": "Great generals will think that you have fled from the battlefield out of cowardice; though once honored, you will seem despicable.",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "મહારથીઓ તને ભયથી યુદ્ધમાંથી પાછો હટેલો માનશે; જેમની નજરમાં તું માનનીય છે તેઓ તને તુચ્છ ગણશે.",
+    "meaning_hi": "महारथी तुम्हें भय के कारण युद्ध से पीछे हटा हुआ समझेंगे; जिनकी दृष्टि में तुम सम्मानित हो, वे तुम्हें तुच्छ मानेंगे।",
+    "meaning_en": "Arjuna’s peers may interpret his withdrawal as fear, undermining the respect he has earned.",
+    "meaning_gu": "અયોગ્ય કારણસર પીછેહઠ કરવાથી સાથીઓનો વિશ્વાસ અને સન્માન ગુમાવવાનો ભય છે. આ શ્લોક અર્જુનના સંકોચને પડકારે છે."
   },
   {
     "chapter": 2,
@@ -990,10 +990,10 @@
     "transliteration": "avāchya-vādānśh cha bahūn vadiṣhyanti tavāhitāḥ\nnindantastava sāmarthyaṁ tato duḥkhataraṁ nu kim",
     "hi": "।।2.36।। तुम्हारे शत्रु तुम्हारे सार्मथ्य की निन्दा करते हुए बहुत से अकथनीय वचनों को कहेंगे,  फिर उससे अधिक दु:ख क्या होगा ?",
     "en": "Your enemies will spread scandal and mock your courage. Is there anything more humiliating?",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "તારા શત્રુઓ તારી નિંદા કરશે અને તારી શક્તિ વિશે અપમાનજનક શબ્દો કહેશે. તેનાથી વધુ દુઃખદ શું હોઈ શકે?",
+    "meaning_hi": "तुम्हारे शत्रु तुम्हारी निंदा करेंगे और तुम्हारी शक्ति का अपमान करेंगे। इससे अधिक दुखद क्या होगा?",
+    "meaning_en": "The verse describes the humiliation Arjuna may face from opponents if he abandons his duty.",
+    "meaning_gu": "કૃષ્ણ અર્જુનને યાદ અપાવે છે કે અયોગ્ય પીછેહઠથી વિરોધીઓ તેને અપમાનિત કરશે. મુખ્ય મુદ્દો કર્તવ્યથી ભાગવાનો છે."
   },
   {
     "chapter": 2,
@@ -1002,10 +1002,10 @@
     "transliteration": "hato vā prāpsyasi swargaṁ jitvā vā bhokṣhyase mahīm\ntasmād uttiṣhṭha kaunteya yuddhāya kṛita-niśhchayaḥ",
     "hi": "।।2.37।। युद्ध में मरकर तुम स्वर्ग प्राप्त करोगे या जीतकर पृथ्वी को भोगोगे;  इसलिय, हे कौन्तेय ! युद्ध का निश्चय कर तुम खड़े हो जाओ।।",
     "en": "If you are killed, you will attain Heaven; if you are victorious, you will enjoy the kingdom of earth. Therefore, arise, O Son of Kunti, and fight!",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "હે કૌંતેય! યુદ્ધમાં મૃત્યુ પામે તો સ્વર્ગ પ્રાપ્ત કરશે અને જીતે તો પૃથ્વીનું રાજ્ય ભોગવશે; તેથી ઊભો થા અને યુદ્ધ માટે નિશ્ચય કર.",
+    "meaning_hi": "हे कुन्तीपुत्र! युद्ध में मारे गए तो स्वर्ग प्राप्त करोगे और जीते तो पृथ्वी का राज्य भोगोगे; इसलिए उठो और युद्ध का निश्चय करो।",
+    "meaning_en": "Krishna frames both possible outcomes as compatible with fulfilling duty, urging Arjuna to rise with resolve.",
+    "meaning_gu": "કૃષ્ણ બંને સંભવિત પરિણામોમાં કર્તવ્યનું મહત્વ બતાવે છે: સફળતા મળે તો રાજ્ય, અને મૃત્યુ આવે તો પણ ધર્મપાલનનું ફળ."
   },
   {
     "chapter": 2,
@@ -1014,10 +1014,10 @@
     "transliteration": "sukha-duḥkhe same kṛitvā lābhālābhau jayājayau\ntato yuddhāya yujyasva naivaṁ pāpam avāpsyasi",
     "hi": "।।2.38।। सुख-दु:ख,  लाभ-हानि और जय-पराजय को समान करके युद्ध के लिये तैयार हो जाओ;  इस प्रकार तुमको पाप नहीं होगा।।",
     "en": "Look upon pleasure and pain, victory and defeat, with an equal eye. Be prepared for the combat, and you will commit no sin.",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "સુખ-દુઃખ, લાભ-હાનિ અને જીત-હારને સમાન માનીને યુદ્ધ કર; આમ કરવાથી તને પાપ લાગશે નહીં.",
+    "meaning_hi": "सुख-दुःख, लाभ-हानि और जीत-हार को समान मानकर युद्ध करो; ऐसा करने से तुम्हें पाप नहीं लगेगा।",
+    "meaning_en": "The key is equanimity: act without being attached to pleasure or pain, gain or loss, victory or defeat.",
+    "meaning_gu": "ફળની આસક્તિ છોડીને સમભાવથી કર્તવ્ય કરવું કર્મયોગનો આધાર છે. પરિણામ જેવું પણ હોય, મન સમતોલ રહેવું જોઈએ."
   },
   {
     "chapter": 2,
@@ -1026,10 +1026,10 @@
     "transliteration": "eṣhā te ’bhihitā sānkhye\nbuddhir yoge tvimāṁ śhṛiṇu\nbuddhyā yukto yayā pārtha\nkarma-bandhaṁ prahāsyasi",
     "hi": "।।2.39।। हे पार्थ ! तुम्हें सांख्य विषयक ज्ञान कहा गया और अब इस (कर्म) योग से सम्बन्धित ज्ञान को सुनो जिस ज्ञान से युक्त होकर तुम कर्मबन्ध का नाश कर सकोगे।।",
     "en": "I have told you the philosophy of knowledge. Now, listen, and I will explain the philosophy of action, by means of which, O Arjuna, you will break through the bondage of all action.",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "હે पार्थ! આ बुद्धિ તुझे સાંખ્યના જ્ઞાનથી સમજાવી. હવે કર્મયોગનું જ્ઞાન સાંભળ; તે બુદ્ધિથી કર્મબંધનથી મુક્ત થઈશ.",
+    "meaning_hi": "हे पार्थ! यह बुद्धि तुम्हें सांख्य के ज्ञान से बताई। अब कर्मयोग का ज्ञान सुनो; इस बुद्धि से तुम कर्मबंधन से मुक्त हो जाओगे।",
+    "meaning_en": "Krishna transitions from philosophical discernment to the practice of karma yoga, which frees action from binding attachment.",
+    "meaning_gu": "કૃષ્ણ હવે આત્મજ્ઞાનની ચર્ચાથી નિષ્કામ કર્મ તરફ આગળ વધે છે. યોગ્ય દૃષ્ટિથી કરેલું કર્મ બંધનનું કારણ બનતું નથી."
   },
   {
     "chapter": 2,
@@ -1038,10 +1038,10 @@
     "transliteration": "nehābhikrama-nāśho ’sti pratyavāyo na vidyate\nsvalpam apyasya dharmasya trāyate mahato bhayāt",
     "hi": "।।2.40।। इसमें क्रमनाश और प्रत्यवाय दोष नहीं है। इस धर्म (योग) का अल्प अभ्यास भी महान् भय से रक्षण करता है।।",
     "en": "On this path, endeavour is never wasted nor repressed. Even a little practice of it protects one from great danger.",
-    "gu": "",
-    "meaning_hi": "",
-    "meaning_en": "",
-    "meaning_gu": ""
+    "gu": "આ માર્ગમાં પ્રયત્નનો નાશ થતો નથી અને કોઈ વિપરીત પરિણામ થતું નથી. આ ધર્મનો થોડો અભ્યાસ પણ મોટા ભયથી રક્ષણ આપે છે.",
+    "meaning_hi": "इस मार्ग में किया गया प्रयास नष्ट नहीं होता और इसका विपरीत फल नहीं होता। इस धर्म का थोड़ा अभ्यास भी बड़े भय से बचाता है।",
+    "meaning_en": "No sincere effort in karma yoga is wasted. Even a small practice can reduce fear by shifting the mind away from attachment.",
+    "meaning_gu": "કર્મયોગમાં કરેલો સાચો પ્રયત્ન વ્યર્થ જતો નથી. નાની શરૂઆત પણ મનને ભય અને આસક્તિમાંથી બહાર લાવવાની દિશા આપે છે."
   },
   {
     "chapter": 2,
