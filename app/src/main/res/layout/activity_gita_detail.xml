@@ -33,9 +33,9 @@ android:fillViewport="true"
         android:gravity="center"
         android:layout_marginTop="4dp"
         android:text="Arjuna Vishada Yoga"
-        android:textSize="28sp"
+        android:textSize="26sp"
         android:textStyle="bold"
-        android:textColor="#212121"
+        android:textColor="#3B2117"
         android:padding="8dp" />
 
     <!-- Introduction -->
@@ -73,6 +73,14 @@ android:fillViewport="true"
         android:textColor="#212121"
         android:lineSpacingExtra="6dp"
         android:padding="8dp" />
+
+    <Button
+        android:id="@+id/readGitaVersesButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="इस अध्याय के मूल श्लोक पढ़ें"
+        android:textAllCaps="false" />
 
 </LinearLayout>
 

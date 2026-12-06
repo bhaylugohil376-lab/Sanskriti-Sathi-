@@ -1,6 +1,13 @@
 package com.sanskritisathi.app;
 
 import android.os.Bundle;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -168,7 +175,47 @@ public class GitaActivity extends AppCompatActivity {
                 "अठारहवाँ अध्याय पूरे संवाद को समेटते हुए बताता है कि आध्यात्मिक जीवन में कर्म, ज्ञान और भक्ति एक-दूसरे से जुड़े मार्ग हो सकते हैं। आत्मचिंतन और विवेक के साथ अपने कर्तव्य का पालन जीवन को अधिक अर्थपूर्ण बना सकता है।"
         ));
 
+        loadChapterVerseCounts();
         adapter = new GitaAdapter(this, gitaList);
         recyclerView.setAdapter(adapter);
     }
+
+    /**
+     * Reads the checked-in chapter catalog so chapter metadata stays aligned
+     * with the 700-verse asset used by GitaVerseReaderActivity.
+     */
+    private void loadChapterVerseCounts() {
+        try (InputStream input = getAssets().open("gita/gita_catalog.json");
+             BufferedReader reader = new BufferedReader(
+                     new InputStreamReader(input, StandardCharsets.UTF_8))) {
+            StringBuilder jsonText = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                jsonText.append(line);
+            }
+
+            JSONObject catalog = new JSONObject(jsonText.toString());
+            JSONArray chapters = catalog.optJSONArray("chapters");
+            if (chapters == null || chapters.length() != 18) {
+                return;
+            }
+
+            for (int i = 0; i < chapters.length(); i++) {
+                JSONObject chapterData = chapters.optJSONObject(i);
+                if (chapterData == null) continue;
+
+                int chapterNumber = chapterData.optInt("chapter", -1);
+                int verseCount = chapterData.optInt("verse_count", 0);
+                if (chapterNumber >= 1 && chapterNumber <= gitaList.size()
+                        && verseCount > 0) {
+                    gitaList.get(chapterNumber - 1).setVerseCount(verseCount);
+                }
+            }
+        } catch (Exception exception) {
+            android.util.Log.e("GitaActivity",
+                    "Unable to load Gita chapter catalog; using chapter list fallback",
+                    exception);
+        }
+    }
+
 }
