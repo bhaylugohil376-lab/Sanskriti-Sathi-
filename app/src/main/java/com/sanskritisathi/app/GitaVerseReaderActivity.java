@@ -34,17 +34,26 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         root.setPadding(dp(20), dp(20), dp(20), dp(24));
         root.setBackgroundColor(0xFFFFFDF7);
         scroll.addView(root);
-        heading = addText(root, "", 23, true);
+        heading = addText(root, "श्रीमद्भगवद्गीता", 26, true);
+        heading.setTextColor(0xFFE65100);
+        heading.setGravity(Gravity.CENTER);
         verseNo = addText(root, "", 16, true);
-        addText(root, "भाषा / Language", 14, true);
+        verseNo.setGravity(Gravity.CENTER);
+        addText(root, "भाषा चुनें / Choose language", 14, true);
         language = new Spinner(this);
         language.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
                 new String[]{"हिन्दी", "English", "ગુજરાતી"}));
         root.addView(language, new LinearLayout.LayoutParams(-1, dp(48)));
-        sanskrit = addText(root, "", 22, true);
+        addSectionLabel(root, "मूल संस्कृत श्लोक");
+        sanskrit = addText(root, "", 23, true);
         sanskrit.setGravity(Gravity.CENTER);
+        stylePanel(sanskrit, 0xFFFFF3E0);
+        addSectionLabel(root, "अनुवाद / Translation");
         translation = addText(root, "", 18, false);
-        meaning = addText(root, "", 16, false);
+        stylePanel(translation, 0xFFFFFFFF);
+        addSectionLabel(root, "सरल व्याख्या / Simple explanation");
+        meaning = addText(root, "", 17, false);
+        stylePanel(meaning, 0xFFFFF8E8);
         status = addText(root, "", 13, false);
         LinearLayout controls = new LinearLayout(this);
         Button prev = new Button(this); prev.setText("पिछला");
@@ -63,9 +72,29 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
 
     private TextView addText(LinearLayout parent, String value, int size, boolean bold) {
         TextView t = new TextView(this); t.setText(value); t.setTextSize(size);
-        t.setTextColor(0xFF3B2117); t.setPadding(0, dp(10), 0, dp(10));
+         t.setTextColor(0xFF3B2117);
+        t.setPadding(dp(14), dp(12), dp(14), dp(12));
+        t.setLineSpacing(dp(5), 1.0f);
         if (bold) t.setTypeface(null, android.graphics.Typeface.BOLD);
-        parent.addView(t); return t;
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.bottomMargin = dp(10);
+        parent.addView(t, params);
+        return t;
+    }
+
+    private void addSectionLabel(LinearLayout parent, String label) {
+        TextView text = addText(parent, label, 15, true);
+        text.setTextColor(0xFFE65100);
+        text.setPadding(dp(2), dp(14), dp(2), dp(4));
+    }
+
+    private void stylePanel(TextView view, int color) {
+        android.graphics.drawable.GradientDrawable panel =
+                new android.graphics.drawable.GradientDrawable();
+        panel.setColor(color);
+        panel.setCornerRadius(dp(14));
+        panel.setStroke(dp(1), 0xFFEADCCB);
+        view.setBackground(panel);
     }
 
     private void load(int chapter) {
@@ -79,7 +108,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 if (item.optInt("chapter") == chapter) verses.add(item);
             }
             verses.sort((a, b) -> Integer.compare(a.optInt("verse"), b.optInt("verse")));
-            heading.setText("अध्याय " + chapter);
+            heading.setText("श्रीमद्भगवद्गीता\\nअध्याय " + chapter);
             if (verses.isEmpty()) status.setText("इस अध्याय का verse dataset अभी assets में उपलब्ध नहीं है।");
             else render();
         } catch (Exception e) {
