@@ -74,6 +74,14 @@ android:fillViewport="true"
         android:lineSpacingExtra="6dp"
         android:padding="8dp" />
 
+    <Button
+        android:id="@+id/readGitaVersesButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="इस अध्याय के मूल श्लोक पढ़ें"
+        android:textAllCaps="false" />
+
 </LinearLayout>
 
 </ScrollView>
