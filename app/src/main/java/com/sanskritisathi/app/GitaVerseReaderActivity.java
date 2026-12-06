@@ -108,7 +108,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 if (item.optInt("chapter") == chapter) verses.add(item);
             }
             verses.sort((a, b) -> Integer.compare(a.optInt("verse"), b.optInt("verse")));
-            heading.setText("श्रीमद्भगवद्गीता\\nअध्याय " + chapter);
+            heading.setText("श्रीमद्भगवद्गीता\nअध्याय " + chapter);
             if (verses.isEmpty()) status.setText("इस अध्याय का verse dataset अभी assets में उपलब्ध नहीं है।");
             else render();
         } catch (Exception e) {
