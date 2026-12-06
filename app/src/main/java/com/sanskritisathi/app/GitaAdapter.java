@@ -32,7 +32,11 @@ public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder
     @Override
     public void onBindViewHolder(@NonNull GitaViewHolder holder, int position) {
         Gita gita = gitaList.get(position);
-        holder.chapter.setText(gita.getChapter());
+        String chapterLabel = gita.getChapter();
+        if (gita.getVerseCount() > 0) {
+            chapterLabel += "  •  " + gita.getVerseCount() + " श्लोक";
+        }
+        holder.chapter.setText(chapterLabel);
         holder.title.setText(gita.getTitle());
         holder.introduction.setText("परिचय\n" + gita.getIntroduction());
         holder.teachings.setText("मुख्य शिक्षाएँ\n" + gita.getTeachings());
