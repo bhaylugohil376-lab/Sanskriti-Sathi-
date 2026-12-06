@@ -6,138 +6,29 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import java.util.ArrayList;
 
-public class GitaAdapter
-        extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder> {
-
-    private final Context context;
-    private final ArrayList<Gita> gitaList;
-
-    public GitaAdapter(
-            Context context,
-            ArrayList<Gita> gitaList) {
-
-        this.context = context;
-        this.gitaList = gitaList;
-    }
-
-    @NonNull
-    @Override
-    public GitaViewHolder onCreateViewHolder(
-            @NonNull ViewGroup parent,
-            int viewType) {
-
-        View view = LayoutInflater.from(context)
-                .inflate(
-                        R.layout.item_gita,
-                        parent,
-                        false
-                );
-
-        return new GitaViewHolder(view);
-    }
-
-    @Override
-    public void onBindViewHolder(
-            @NonNull GitaViewHolder holder,
-            int position) {
-
-        Gita gita = gitaList.get(position);
-
-        holder.chapter.setText(gita.getChapter());
-        holder.title.setText(gita.getTitle());
-
-        holder.introduction.setText(
-                "परिचय\n" + gita.getIntroduction()
-        );
-
-        holder.teachings.setText(
-                "मुख्य शिक्षाएँ\n" + gita.getTeachings()
-        );
-
-        holder.explanation.setText(
-                "सरल व्याख्या\n" + gita.getExplanation()
-        );
-
-        holder.itemView.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    context,
-                    GitaDetailActivity.class
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_CHAPTER,
-                    gita.getChapter()
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_TITLE,
-                    gita.getTitle()
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_INTRODUCTION,
-                    gita.getIntroduction()
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_TEACHINGS,
-                    gita.getTeachings()
-            );
-
-            intent.putExtra(
-                    GitaDetailActivity.EXTRA_EXPLANATION,
-                    gita.getExplanation()
-            );
-
-            context.startActivity(intent);
-        });
-    }
-
-    @Override
-    public int getItemCount() {
-        return gitaList.size();
-    }
-
-    public static class GitaViewHolder
-            extends RecyclerView.ViewHolder {
-
-        TextView chapter;
-        TextView title;
-        TextView introduction;
-        TextView teachings;
-        TextView explanation;
-
-        public GitaViewHolder(
-                @NonNull View itemView) {
-
-            super(itemView);
-
-            chapter = itemView.findViewById(
-                    R.id.gitaChapter
-            );
-
-            title = itemView.findViewById(
-                    R.id.gitaTitle
-            );
-
-            introduction = itemView.findViewById(
-                    R.id.gitaIntroduction
-            );
-
-            teachings = itemView.findViewById(
-                    R.id.gitaTeachings
-            );
-
-            explanation = itemView.findViewById(
-                    R.id.gitaExplanation
-            );
-        }
-    }
+public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder> {
+ private final Context context; private final ArrayList<Gita> gitaList;
+ public GitaAdapter(Context context,ArrayList<Gita> gitaList){this.context=context;this.gitaList=gitaList;}
+ @NonNull @Override public GitaViewHolder onCreateViewHolder(@NonNull ViewGroup parent,int type){
+  return new GitaViewHolder(LayoutInflater.from(context).inflate(R.layout.item_gita,parent,false));
+ }
+ @Override public void onBindViewHolder(@NonNull GitaViewHolder h,int position){
+  Gita g=gitaList.get(position);h.chapter.setText(g.getChapter());h.title.setText(g.getTitle());
+  h.introduction.setText("परिचय\n"+g.getIntroduction());h.teachings.setText("मुख्य शिक्षाएँ\n"+g.getTeachings());
+  h.explanation.setText("सरल व्याख्या\n"+g.getExplanation());
+  h.itemView.setOnClickListener(v->{String n=g.getChapter().replaceAll("[^0-9]","");
+   if(n.isEmpty())return;Intent i=new Intent(context,GitaReaderActivity.class);
+   i.putExtra(GitaReaderActivity.EXTRA_CHAPTER_NUMBER,Integer.parseInt(n));context.startActivity(i);
+  });
+ }
+ @Override public int getItemCount(){return gitaList.size();}
+ static class GitaViewHolder extends RecyclerView.ViewHolder{
+  final TextView chapter,title,introduction,teachings,explanation;
+  GitaViewHolder(@NonNull View v){super(v);chapter=v.findViewById(R.id.gitaChapter);title=v.findViewById(R.id.gitaTitle);
+   introduction=v.findViewById(R.id.gitaIntroduction);teachings=v.findViewById(R.id.gitaTeachings);explanation=v.findViewById(R.id.gitaExplanation);}
+ }
 }
