@@ -2,6 +2,9 @@ package com.sanskritisathi.app;
 
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Button;
+import android.view.ViewGroup;
+import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -52,5 +55,19 @@ public class GitaDetailActivity extends AppCompatActivity {
         explanation.setText(
                 "सरल व्याख्या\n\n" + explanationText
         );
+
+        Button readVerses = new Button(this);
+        readVerses.setText("इस अध्याय के मूल श्लोक पढ़ें");
+        ((ViewGroup) findViewById(android.R.id.content)).addView(readVerses);
+        readVerses.setOnClickListener(v -> {
+            int chapterNumber = 1;
+            if (chapterText != null) {
+                java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("(\\d+)").matcher(chapterText);
+                if (matcher.find()) chapterNumber = Integer.parseInt(matcher.group(1));
+            }
+            Intent intent = new Intent(this, GitaVerseReaderActivity.class);
+            intent.putExtra(GitaVerseReaderActivity.EXTRA_CHAPTER_NUMBER, chapterNumber);
+            startActivity(intent);
+        });
     }
 }
