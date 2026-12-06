@@ -17,7 +17,8 @@
         android:layout_marginTop="12dp"
         android:layout_marginEnd="12dp"
         android:contentDescription="Bhagavad Gita"
-        android:scaleType="centerCrop"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
         android:src="@drawable/gita" />
 
     <TextView
@@ -25,8 +26,8 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:padding="14dp"
-        android:text="Bhagavad Gita"
-        android:textColor="#3B2117"
+        android:text="श्रीमद्भगवद्गीता"
+        android:textColor="#E65100"
         android:textSize="28sp"
         android:textStyle="bold" />
 
