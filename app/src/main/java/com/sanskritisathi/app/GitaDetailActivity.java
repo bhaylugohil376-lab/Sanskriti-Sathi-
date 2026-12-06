@@ -55,9 +55,7 @@ public class GitaDetailActivity extends AppCompatActivity {
                 "सरल व्याख्या\n\n" + explanationText
         );
 
-        Button readVerses = new Button(this);
-        readVerses.setText("इस अध्याय के मूल श्लोक पढ़ें");
-        readVerses = findViewById(R.id.readGitaVersesButton);
+        Button readVerses = findViewById(R.id.readGitaVersesButton);
         readVerses.setOnClickListener(v -> {
             int chapterNumber = 1;
             if (chapterText != null) {
