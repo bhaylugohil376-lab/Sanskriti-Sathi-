@@ -1,12 +1,34 @@
-# Bhagavad Gita content data
+# Bhagavad Gita offline corpus
 
-This directory is the canonical, offline-first source for the Gita reader.
+Canonical content file: `gita_verses.json`
 
-- `gita_catalog.json` defines the 18 chapter names and canonical verse counts (700 total).
-- Each verse record must include the original Sanskrit (`sa`), a complete translation (`hi`, `en`, `gu`), and clear explanatory meanings (`meaning_hi`, `meaning_en`, `meaning_gu`).
-- Verse numbering is chapter-local and must be contiguous from 1 through the chapter's declared count.
-- Do not mark the Gita complete until every required field for all 700 records is present and validated.
-- Translation text must be reviewed against a consistent source/edition. Avoid silently mixing translations from incompatible editions.
-- Keep source/edition and translator attribution in the dataset metadata before shipping.
+- 18 chapters, canonical 700-verse numbering.
+- `sa`: Sanskrit Devanagari original.
+- `hi`: Hindi translation.
+- `en`: English translation.
+- `gu`: Gujarati translation (not yet populated).
+- `meaning_hi`, `meaning_en`, `meaning_gu`: verse-level plain-language explanations (not yet populated).
+- `transliteration`: IAST transliteration.
 
-**Current status:** catalog only. The 700 verse texts and translations have not yet been populated. This prevents the app from presenting chapter summaries as if they were the complete scripture.
+## Current verified coverage
+
+| Field | Records populated |
+|---|---:|
+| Sanskrit | 700 / 700 |
+| Hindi | 700 / 700 |
+| English | 700 / 700 |
+| Gujarati | 0 / 700 |
+| Hindi explanation | 0 / 700 |
+| English explanation | 0 / 700 |
+| Gujarati explanation | 0 / 700 |
+
+Do not describe this as a complete four-language edition until Gujarati and all three explanation fields are reviewed and populated. The Android reader deliberately shows an unavailable message for missing fields instead of inventing content.
+
+## Attribution and source
+
+Sanskrit verses and selected Hindi/English translation records are sourced from the public-domain-dedicated Gita Initiative dataset:
+https://github.com/gita/gita
+
+The English records use Shri Purohit Swami's translation; the Hindi records use Swami Tejomayananda's translation. The upstream repository is distributed under The Unlicense. Retain attribution and verify individual translator rights/edition details before commercial distribution.
+
+The chapter/verse selection uses the 700-verse chapter counts in the app catalog; the extra 13.1 variant found in some 701-record datasets is excluded to preserve the requested 700-verse numbering.
