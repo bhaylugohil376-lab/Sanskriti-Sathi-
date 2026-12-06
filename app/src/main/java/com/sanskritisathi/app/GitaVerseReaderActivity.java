@@ -101,9 +101,18 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         String meaningKey = lang == 0 ? "meaning_hi" : lang == 1 ? "meaning_en" : "meaning_gu";
         verseNo.setText("श्लोक " + v.optInt("verse") + "  (" + (index + 1) + "/" + verses.size() + ")");
         sanskrit.setText(v.optString("sa", ""));
-        translation.setText(v.optString(key, "अनुवाद उपलब्ध नहीं"));
-        meaning.setText(v.optString(meaningKey, "सरल व्याख्या उपलब्ध नहीं"));
-        status.setText("मूल संस्कृत • " + (lang == 0 ? "हिन्दी" : lang == 1 ? "English" : "ગુજરાતી"));
+        String translatedText = v.optString(key, "").trim();
+        String explanationText = v.optString(meaningKey, "").trim();
+        translation.setText(translatedText.isEmpty()
+                ? "इस श्लोक का इस भाषा में अनुवाद अभी उपलब्ध नहीं है।"
+                : translatedText);
+        meaning.setText(explanationText.isEmpty()
+                ? "इस श्लोक की सरल व्याख्या अभी उपलब्ध नहीं है।"
+                : explanationText);
+        String languageName = lang == 0 ? "हिन्दी" : lang == 1 ? "English" : "ગુજરાતી";
+        status.setText("मूल संस्कृत • " + languageName
+                + (translatedText.isEmpty() || explanationText.isEmpty()
+                ? " • सामग्री अधूरी है" : " • अनुवाद और व्याख्या उपलब्ध"));
     }
     private int dp(int x) { return (int)(x * getResources().getDisplayMetrics().density + 0.5f); }
 }
