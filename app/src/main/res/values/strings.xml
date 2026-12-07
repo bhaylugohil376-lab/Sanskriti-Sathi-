@@ -24,4 +24,6 @@
     <string name="gita_introduction">Introduction</string>
     <string name="gita_teachings">Key teachings</string>
     <string name="gita_explanation">Simple explanation</string>
+    <string name="gita_screen_title">Bhagavad Gita</string>
+    <string name="gita_screen_subtitle">18 Chapters • Knowledge • Dharma • Devotion</string>
 </resources>
