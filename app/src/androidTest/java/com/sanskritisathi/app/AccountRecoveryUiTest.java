@@ -24,7 +24,6 @@ public class AccountRecoveryUiTest {
     }
 
     private void launch(String activity) throws Exception {
-        device.executeShellCommand("am force-stop " + PACKAGE);
         String output = device.executeShellCommand(
                 "am start -W -n " + PACKAGE + "/" + activity);
         assertTrue("Could not launch " + activity + ": " + output,
