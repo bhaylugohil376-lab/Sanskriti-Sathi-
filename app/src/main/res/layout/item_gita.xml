@@ -41,7 +41,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="परिचय"
+            android:text="@string/gita_introduction"
             android:textSize="16sp"
             android:lineSpacingExtra="4dp" />
 
@@ -50,7 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="मुख्य शिक्षाएँ"
+            android:text="@string/gita_teachings"
             android:textSize="16sp"
             android:lineSpacingExtra="4dp" />
 
@@ -59,7 +59,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="सरल व्याख्या"
+            android:text="@string/gita_explanation"
             android:textSize="16sp"
             android:lineSpacingExtra="4dp" />
 
