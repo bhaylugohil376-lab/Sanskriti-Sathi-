@@ -36,6 +36,10 @@ public class MainActivity extends AppCompatActivity {
         setupStories();
         setupCreateButton();
         setupBottomNavigation();
+        android.view.View languageButton = findViewById(R.id.languageButton);
+        if (languageButton != null) {
+            languageButton.setOnClickListener(v -> LanguageManager.showLanguageDialog(this));
+        }
     }
 
     private void setupHomeFeed() {

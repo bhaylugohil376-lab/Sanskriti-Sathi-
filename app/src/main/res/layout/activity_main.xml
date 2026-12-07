@@ -61,6 +61,20 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/languageButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_toStartOf="@id/notificationButton"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="🌐"
+            android:textSize="22sp"
+            android:contentDescription="@string/select_language" />
+
         <!-- NOTIFICATION -->
 
         <TextView

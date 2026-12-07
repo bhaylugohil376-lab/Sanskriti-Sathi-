@@ -37,14 +37,12 @@ public class WelcomeActivity extends AppCompatActivity {
         Button hindiButton = findViewById(R.id.hindiButton);
         Button englishButton = findViewById(R.id.englishButton);
         Button gujaratiButton = findViewById(R.id.gujaratiButton);
-        Button sanskritButton = findViewById(R.id.sanskritButton);
         Button loginOptionButton = findViewById(R.id.loginOptionButton);
         Button guestOptionButton = findViewById(R.id.guestOptionButton);
 
         if (hindiButton != null) hindiButton.setOnClickListener(v -> selectLanguage("hi"));
         if (englishButton != null) englishButton.setOnClickListener(v -> selectLanguage("en"));
         if (gujaratiButton != null) gujaratiButton.setOnClickListener(v -> selectLanguage("gu"));
-        if (sanskritButton != null) sanskritButton.setOnClickListener(v -> selectLanguage("sa"));
 
         if (loginOptionButton != null) {
             loginOptionButton.setOnClickListener(v ->
@@ -56,14 +54,7 @@ public class WelcomeActivity extends AppCompatActivity {
     }
 
     private void selectLanguage(String language) {
-        getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
-                .edit()
-                .putString(LANGUAGE_KEY, language)
-                .apply();
-
-        AppCompatDelegate.setApplicationLocales(
-                LocaleListCompat.forLanguageTags(language)
-        );
+        LanguageManager.setLanguage(this, language);
     }
 
     private void openMain() {

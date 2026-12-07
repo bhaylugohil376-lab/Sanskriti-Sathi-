@@ -221,6 +221,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".GitaVerseActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".DeviDevtaActivity"
             android:exported="false" />
 

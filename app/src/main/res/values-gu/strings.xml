@@ -15,4 +15,15 @@
     <string name="google_continue">Google સાથે ચાલુ રાખો</string>
     <string name="no_account">ખાતું નથી? </string>
     <string name="register">રજિસ્ટર કરો</string>
+    <string name="select_language">એપની ભાષા પસંદ કરો</string>
+    <string name="language_hindi">હિન્દી</string>
+    <string name="language_english">અંગ્રેજી</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="cancel">રદ કરો</string>
+    <string name="language_settings_row">🌐  એપની ભાષા</string>
+    <string name="gita_introduction">પરિચય</string>
+    <string name="gita_teachings">મુખ્ય શિખામણો</string>
+    <string name="gita_explanation">સરળ સમજૂતી</string>
+    <string name="gita_screen_title">શ્રીમદ ભગવદ્ ગીતા</string>
+    <string name="gita_screen_subtitle">18 અધ્યાય • જ્ઞાન • ધર્મ • ભક્તિ</string>
 </resources>
