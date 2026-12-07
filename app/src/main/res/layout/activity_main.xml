@@ -166,7 +166,7 @@
 
                         <FrameLayout
                             android:layout_width="@dimen/story_avatar_size"
-                            android:layout_height="66dp"
+                            android:layout_height="@dimen/story_avatar_size"
                             android:background="@drawable/bg_story_circle">
 
                             <TextView
@@ -205,7 +205,7 @@
 
                         <FrameLayout
                             android:layout_width="@dimen/story_avatar_size"
-                            android:layout_height="66dp"
+                            android:layout_height="@dimen/story_avatar_size"
                             android:background="@drawable/bg_story_circle">
 
                             <TextView
@@ -242,7 +242,7 @@
 
                         <FrameLayout
                             android:layout_width="@dimen/story_avatar_size"
-                            android:layout_height="66dp"
+                            android:layout_height="@dimen/story_avatar_size"
                             android:background="@drawable/bg_story_circle">
 
                             <TextView
@@ -279,7 +279,7 @@
 
                         <FrameLayout
                             android:layout_width="@dimen/story_avatar_size"
-                            android:layout_height="66dp"
+                            android:layout_height="@dimen/story_avatar_size"
                             android:background="@drawable/bg_story_circle">
 
                             <TextView
