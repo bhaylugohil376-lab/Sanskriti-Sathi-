@@ -99,13 +99,7 @@ public class MainActivity extends AppCompatActivity {
         setOnClick(
                 R.id.deviStoryButton,
                 DeviDevtaActivity.class
-        );
-
-        setOnClick(
-                R.id.gitaStoryButton,
-                GitaActivity.class
-        );
-    }
+        );}
 
     private void setupCreateButton() {
 
