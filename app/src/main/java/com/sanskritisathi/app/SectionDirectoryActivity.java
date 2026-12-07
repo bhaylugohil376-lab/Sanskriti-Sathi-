@@ -109,7 +109,7 @@ public class SectionDirectoryActivity extends AppCompatActivity {
         setTitle("All Sections (" + data.length() + ")");
     }
 
-    @UnstableApi
+    @androidx.annotation.OptIn(markerClass = UnstableApi.class)
     private void openSection(String key, String title) {
         Class<?> target;
         switch (key) {
