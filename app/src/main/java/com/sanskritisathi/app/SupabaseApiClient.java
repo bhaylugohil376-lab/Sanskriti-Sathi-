@@ -1,5 +1,6 @@
 package com.sanskritisathi.app;
 
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -59,6 +60,7 @@ public final class SupabaseApiClient {
      * Pass only a relative PostgREST path; do not pass a full URL.
      */
     public static Call request(
+            @NonNull Context context,
             @NonNull String method,
             @NonNull String path,
             JSONObject body,
@@ -109,9 +111,7 @@ public final class SupabaseApiClient {
                 .header("apikey", SupabaseConfig.PUBLISHABLE_KEY)
                 .header("Accept", "application/json");
 
-        String accessToken = SupabaseAuthManager.getAccessToken(
-                AppContextProvider.getApplicationContext()
-        );
+        String accessToken = SupabaseAuthManager.getAccessToken(context.getApplicationContext());
         if (accessToken != null && !accessToken.trim().isEmpty()) {
             builder.header("Authorization", "Bearer " + accessToken);
         }
