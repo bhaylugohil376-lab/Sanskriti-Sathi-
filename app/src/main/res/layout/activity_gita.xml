@@ -37,6 +37,15 @@
         android:textColor="#78665A"
         android:textSize="15sp" />
 
+    <Spinner
+        android:id="@+id/gitaLanguageSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="18dp"
+        android:contentDescription="Gita language selection" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/gitaRecyclerView"
         android:layout_width="match_parent"
