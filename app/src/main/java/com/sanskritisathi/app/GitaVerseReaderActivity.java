@@ -321,8 +321,10 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
             int pageHeight = 842;
             int contentTop = 76;
             int contentBottom = 795;
+            int measuredLineHeight = layout.getLineCount() == 0
+                    ? 1 : Math.max(1, layout.getLineBottom(0) - layout.getLineTop(0));
             int linesPerPage = Math.max(1,
-                    (contentBottom - contentTop) / Math.max(1, layout.getLineHeight()));
+                    (contentBottom - contentTop) / measuredLineHeight);
             int pageNumber = 1;
 
             for (int firstLine = 0; firstLine < layout.getLineCount();
