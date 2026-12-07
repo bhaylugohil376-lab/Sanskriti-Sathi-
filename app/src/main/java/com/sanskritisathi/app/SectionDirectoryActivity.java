@@ -23,7 +23,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@UnstableApi
 public class SectionDirectoryActivity extends AppCompatActivity {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -110,6 +109,7 @@ public class SectionDirectoryActivity extends AppCompatActivity {
         setTitle("All Sections (" + data.length() + ")");
     }
 
+    @UnstableApi
     private void openSection(String key, String title) {
         Class<?> target;
         switch (key) {
