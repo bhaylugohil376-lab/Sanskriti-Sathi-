@@ -1,5 +1,8 @@
 package com.sanskritisathi.app;
 
+import android.content.ComponentName;
+import android.content.Intent;
+
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.By;
@@ -17,18 +20,20 @@ import static org.junit.Assert.assertTrue;
 public class AccountRecoveryUiTest {
     private static final String PACKAGE = "com.sanskritisathi.app";
     private UiDevice device;
+    private android.content.Context targetContext;
 
     @Before
     public void setUp() {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        targetContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
     }
 
     private void launch(String activity) throws Exception {
-        device.executeShellCommand("am force-stop " + PACKAGE);
-        String output = device.executeShellCommand(
-                "am start -W -n " + PACKAGE + "/" + activity);
-        assertTrue("Could not launch " + activity + ": " + output,
-                output.contains("Status: ok") || output.contains("Starting:"));
+        Intent intent = new Intent();
+        intent.setComponent(new ComponentName(PACKAGE, PACKAGE + activity));
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        InstrumentationRegistry.getInstrumentation().startActivitySync(intent);
+        device.waitForIdle();
     }
 
     @Test
