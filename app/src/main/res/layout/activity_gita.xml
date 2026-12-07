@@ -13,7 +13,7 @@
         android:layout_marginTop="12dp"
         android:layout_marginEnd="12dp"
         android:adjustViewBounds="true"
-        android:maxHeight="220dp"
+        android:maxHeight="@dimen/gita_hero_height"
         android:contentDescription="भगवद्गीता चित्र"
         android:scaleType="fitCenter"
         android:src="@drawable/gita" />
