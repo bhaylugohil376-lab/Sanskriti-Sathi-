@@ -58,7 +58,7 @@ jobs:
       - name: Run unit tests and Android lint
         run: gradle --no-daemon testDebugUnitTest lintDebug --stacktrace
 
-      - name: Upload Android lint report
+      - name: Validate Bhagavad Gita offline corpus\n        run: python3 tools/validate_gita.py\n\n      - name: Upload Android lint report
         if: always()
         uses: actions/upload-artifact@v4
         with:
