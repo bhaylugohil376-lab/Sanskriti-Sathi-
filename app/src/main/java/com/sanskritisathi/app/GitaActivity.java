@@ -51,6 +51,10 @@ public class GitaActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) { }
         });
 
+        android.widget.Button favoritesButton = findViewById(R.id.gitaFavoritesButton);
+        favoritesButton.setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, GitaFavoritesActivity.class)));
+
         recyclerView = findViewById(R.id.gitaRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
