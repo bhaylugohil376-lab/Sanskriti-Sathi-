@@ -257,39 +257,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
-
-            <FrameLayout
-                android:id="@+id/categoryKnowledge"
-                android:layout_width="0dp"
-                android:layout_height="154dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="6dp"
-                android:background="@drawable/bg_explore_card"
-                android:clipToOutline="true"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Bhagavad Gita wisdom"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/gita" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="bottom"
-                    android:background="#CC24160F"
-                    android:padding="11dp"
-                    android:text="Gita\nLife wisdom"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </FrameLayout>
-
-            <FrameLayout
+<FrameLayout
                 android:id="@+id/categoryFestivals"
                 android:layout_width="0dp"
                 android:layout_height="154dp"
