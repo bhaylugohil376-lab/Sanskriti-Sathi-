@@ -12,7 +12,7 @@
     <RelativeLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="@dimen/messages_header_height"
         android:layout_alignParentTop="true"
         android:paddingStart="16dp"
         android:paddingEnd="16dp">
@@ -55,7 +55,7 @@
             <EditText
                 android:id="@+id/searchBar"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="@dimen/messages_search_height"
                 android:background="#3B2117"
                 android:drawableStart="@drawable/ic_explore"
                 android:drawablePadding="10dp"
@@ -103,14 +103,14 @@
 
                     <!-- STORY 1: Add Story -->
                     <LinearLayout
-                        android:layout_width="72dp"
+                        android:layout_width="@dimen/messages_story_width"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:orientation="vertical">
 
                         <com.google.android.material.imageview.ShapeableImageView
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
+                            android:layout_width="@dimen/messages_story_avatar"
+                            android:layout_height="@dimen/messages_story_avatar"
                             android:background="#FCE8D8"
                             android:padding="16dp"
                             android:src="@drawable/ic_add_circle"
@@ -127,15 +127,15 @@
 
                     <!-- STORY 2: Shiv -->
                     <LinearLayout
-                        android:layout_width="72dp"
+                        android:layout_width="@dimen/messages_story_width"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:orientation="vertical">
 
                         <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/storyShiv"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
+                            android:layout_width="@dimen/messages_story_avatar"
+                            android:layout_height="@dimen/messages_story_avatar"
                             android:background="#FCE8D8"
                             android:padding="2dp"
                             app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView"
@@ -153,15 +153,15 @@
 
                     <!-- STORY 3: Temple -->
                     <LinearLayout
-                        android:layout_width="72dp"
+                        android:layout_width="@dimen/messages_story_width"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:orientation="vertical">
 
                         <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/storyTemple"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
+                            android:layout_width="@dimen/messages_story_avatar"
+                            android:layout_height="@dimen/messages_story_avatar"
                             android:background="#FFF1E6"
                             android:padding="2dp"
                             app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView"

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="app_bar_height">62dp</dimen>
+    <dimen name="header_watermark_width">104dp</dimen>
+    <dimen name="app_title_text_size">18sp</dimen>
+    <dimen name="story_strip_height">108dp</dimen>
+    <dimen name="story_item_width">76dp</dimen>
+    <dimen name="story_avatar_size">64dp</dimen>
+    <dimen name="bottom_nav_height">64dp</dimen>
+    <dimen name="bottom_nav_icon_padding">14dp</dimen>
+    <dimen name="explore_app_bar_height">62dp</dimen>
+    <dimen name="explore_card_height">168dp</dimen>
+    <dimen name="messages_header_height">58dp</dimen>
+    <dimen name="messages_search_height">50dp</dimen>
+    <dimen name="messages_story_width">76dp</dimen>
+    <dimen name="messages_story_avatar">60dp</dimen>
+    <dimen name="gita_hero_height">128dp</dimen>
+    <dimen name="profile_header_height">62dp</dimen>
+</resources>

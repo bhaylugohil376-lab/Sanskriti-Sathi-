@@ -11,6 +11,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.media3.common.util.UnstableApi;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.BufferedReader;
@@ -108,6 +109,7 @@ public class SectionDirectoryActivity extends AppCompatActivity {
         setTitle("All Sections (" + data.length() + ")");
     }
 
+    @androidx.annotation.OptIn(markerClass = UnstableApi.class)
     private void openSection(String key, String title) {
         Class<?> target;
         switch (key) {
