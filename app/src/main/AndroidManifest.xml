@@ -211,16 +211,7 @@
         <activity
             android:name=".TempleActivity"
             android:exported="false" />
-
-        <activity
-            android:name=".GitaActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".GitaDetailActivity"
-            android:exported="false" />
-
-        <activity
+<activity
             android:name=".DeviDevtaActivity"
             android:exported="false" />
 
