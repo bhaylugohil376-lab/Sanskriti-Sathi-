@@ -108,6 +108,11 @@ public class ExploreActivity extends AppCompatActivity {
         setupCategory(
                 R.id.categoryHistory,
                 RajaActivity.class
+        );
+
+        setupCategory(
+                R.id.categoryKnowledge,
+                GitaActivity.class
         );setupCategory(
                 R.id.categoryFestivals,
                 DeviDevtaActivity.class
@@ -142,6 +147,11 @@ public class ExploreActivity extends AppCompatActivity {
         setupOptionalClick(
                 R.id.moreKings,
                 RajaActivity.class
+        );
+
+        setupOptionalClick(
+                R.id.moreGita,
+                GitaActivity.class
         );}
 
     private void setupOptionalClick(
