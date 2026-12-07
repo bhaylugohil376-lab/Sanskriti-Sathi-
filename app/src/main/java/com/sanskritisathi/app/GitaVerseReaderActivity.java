@@ -31,6 +31,7 @@ import java.util.List;
 /** Offline verse reader backed by assets/gita/gita_verses.json. */
 public class GitaVerseReaderActivity extends AppCompatActivity {
     public static final String EXTRA_CHAPTER_NUMBER = "gita_chapter_number";
+    public static final String EXTRA_VERSE_NUMBER = "gita_verse_number";
     private final List<JSONObject> verses = new ArrayList<>();
     private int index = 0;
     private Spinner language;
@@ -54,7 +55,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
             textToSpeechReady = status == TextToSpeech.SUCCESS;
         });
         buildUi();
-        load(getIntent().getIntExtra(EXTRA_CHAPTER_NUMBER, 1));
+        load(getIntent().getIntExtra(EXTRA_CHAPTER_NUMBER, 1),
+                getIntent().getIntExtra(EXTRA_VERSE_NUMBER, 1));
     }
 
     private void buildUi() {
@@ -154,7 +156,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         view.setBackground(panel);
     }
 
-    private void load(int chapter) {
+    private void load(int chapter, int requestedVerse) {
         try (InputStream in = getAssets().open("gita/gita_verses.json");
              ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192]; int n;
@@ -165,6 +167,12 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 if (item.optInt("chapter") == chapter) verses.add(item);
             }
             verses.sort((a, b) -> Integer.compare(a.optInt("verse"), b.optInt("verse")));
+            for (int i = 0; i < verses.size(); i++) {
+                if (verses.get(i).optInt("verse") == requestedVerse) {
+                    index = i;
+                    break;
+                }
+            }
             heading.setText("श्रीमद्भगवद्गीता\nअध्याय " + chapter);
             if (verses.isEmpty()) status.setText("इस अध्याय का verse dataset अभी assets में उपलब्ध नहीं है।");
             else render();
