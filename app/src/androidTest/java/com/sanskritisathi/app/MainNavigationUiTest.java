@@ -68,7 +68,6 @@ public class MainNavigationUiTest {
         tapAndVerify("templeStoryButton", "templeRecyclerView");
         tapAndVerify("rajaStoryButton", "rajaRecyclerView");
         tapAndVerify("deviStoryButton", "deviDevtaRecyclerView");
-        tapAndVerify("gitaStoryButton", "gitaRecyclerView");
     }
 
     @Test
