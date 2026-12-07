@@ -161,7 +161,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     }
 
     private void load(int chapter, int requestedVerse) {
-        heading.setText("श्रीमद्भगवद्गीता\\nअध्याय " + chapter);
+        heading.setText("श्रीमद्भगवद्गीता\nअध्याय " + chapter);
         status.setText("श्लोक लोड हो रहे हैं…");
 
         dataLoader.execute(() -> {
