@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="app_bar_height">64dp</dimen>
+    <dimen name="header_watermark_width">116dp</dimen>
+    <dimen name="app_title_text_size">20sp</dimen>
+    <dimen name="story_strip_height">112dp</dimen>
+    <dimen name="story_item_width">80dp</dimen>
+    <dimen name="story_avatar_size">66dp</dimen>
+    <dimen name="bottom_nav_height">66dp</dimen>
+    <dimen name="bottom_nav_icon_padding">16dp</dimen>
+</resources>
