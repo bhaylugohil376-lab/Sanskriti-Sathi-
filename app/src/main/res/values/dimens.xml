@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compact phones: baseline dimensions for available widths below 360dp. -->
+    <dimen name="app_bar_height">60dp</dimen>
+    <dimen name="header_watermark_width">88dp</dimen>
+    <dimen name="app_title_text_size">17sp</dimen>
+    <dimen name="story_strip_height">104dp</dimen>
+    <dimen name="story_item_width">70dp</dimen>
+    <dimen name="story_avatar_size">60dp</dimen>
+    <dimen name="bottom_nav_height">60dp</dimen>
+    <dimen name="bottom_nav_icon_padding">12dp</dimen>
+</resources>
