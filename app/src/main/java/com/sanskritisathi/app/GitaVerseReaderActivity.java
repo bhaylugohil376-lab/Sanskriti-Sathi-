@@ -73,6 +73,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         verseNo.setGravity(Gravity.CENTER);
         addText(root, "भाषा चुनें / Choose language", 14, true);
         language = new Spinner(this);
+        language.setId(R.id.gitaLanguageSpinner);
         language.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
                 new String[]{"संस्कृत", "हिन्दी", "English", "ગુજરાતી"}));
         int savedLanguage = getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE)
