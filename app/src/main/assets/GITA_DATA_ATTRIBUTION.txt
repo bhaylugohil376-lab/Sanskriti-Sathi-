@@ -1,8 +1,0 @@
-Bhagavad Gita Sanskrit verse source
-
-Source repository: https://github.com/ravisiyer/gita-data
-Source file: data/v1/verse.json
-License: The Unlicense (public domain dedication)
-License text: https://github.com/ravisiyer/gita-data/blob/main/LICENSE
-
-This asset contains the Sanskrit verse text, transliteration, and English word meanings from the source corpus. The source contains 701 records because one Chapter 13 verse variant is included. That record is retained and marked canonical_700=false; the app's traditional 700-verse mode must exclude it. Hindi, English, Gujarati translations and explanations in this asset are intentionally blank and must be populated from licensed or independently authored material. Do not treat blank fields as completed content.
