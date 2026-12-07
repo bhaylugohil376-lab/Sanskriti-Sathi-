@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - work/adaptive-responsive-layout
   pull_request:
     branches:
       - main
