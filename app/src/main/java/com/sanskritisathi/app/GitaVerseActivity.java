@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -53,6 +54,13 @@ public class GitaVerseActivity extends AppCompatActivity {
         heading.setTypeface(null, Typeface.BOLD);
         heading.setTextColor(Color.rgb(180, 75, 20));
         root.addView(heading);
+
+        Button languageButton = new Button(this);
+        languageButton.setText("hi".equals(language) ? "भाषा बदलें"
+                : "gu".equals(language) ? "ભાષા બદલો" : "Change language");
+        languageButton.setAllCaps(false);
+        languageButton.setOnClickListener(v -> LanguageManager.showLanguageDialog(this));
+        root.addView(languageButton);
 
         chapterSpinner = new Spinner(this);
         String[] chapters = new String[18];
