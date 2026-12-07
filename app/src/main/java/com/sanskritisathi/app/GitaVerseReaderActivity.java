@@ -16,6 +16,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import java.io.OutputStream;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
@@ -40,6 +42,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     private TextToSpeech textToSpeech;
     private boolean textToSpeechReady;
     private ActivityResultLauncher<Intent> pdfCreator;
+    private final ExecutorService dataLoader = Executors.newSingleThreadExecutor();
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -158,28 +161,49 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     }
 
     private void load(int chapter, int requestedVerse) {
-        try (InputStream in = getAssets().open("gita/gita_verses.json");
-             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192]; int n;
-            while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
-            JSONArray data = new JSONArray(out.toString(StandardCharsets.UTF_8.name()));
-            for (int i = 0; i < data.length(); i++) {
-                JSONObject item = data.getJSONObject(i);
-                if (item.optInt("chapter") == chapter) verses.add(item);
-            }
-            verses.sort((a, b) -> Integer.compare(a.optInt("verse"), b.optInt("verse")));
-            for (int i = 0; i < verses.size(); i++) {
-                if (verses.get(i).optInt("verse") == requestedVerse) {
-                    index = i;
-                    break;
+        heading.setText("श्रीमद्भगवद्गीता\\nअध्याय " + chapter);
+        status.setText("श्लोक लोड हो रहे हैं…");
+
+        dataLoader.execute(() -> {
+            ArrayList<JSONObject> chapterVerses = new ArrayList<>();
+            String loadError = null;
+            try (InputStream in = getAssets().open("gita/gita_verses.json");
+                 ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+                JSONArray data = new JSONArray(out.toString(StandardCharsets.UTF_8.name()));
+                for (int i = 0; i < data.length(); i++) {
+                    JSONObject item = data.getJSONObject(i);
+                    if (item.optInt("chapter") == chapter) chapterVerses.add(item);
                 }
+                chapterVerses.sort((a, b) ->
+                        Integer.compare(a.optInt("verse"), b.optInt("verse")));
+            } catch (Exception exception) {
+                loadError = exception.getMessage();
             }
-            heading.setText("श्रीमद्भगवद्गीता\nअध्याय " + chapter);
-            if (verses.isEmpty()) status.setText("इस अध्याय का verse dataset अभी assets में उपलब्ध नहीं है।");
-            else render();
-        } catch (Exception e) {
-            status.setText("गीता श्लोक dataset अभी ऐप में जोड़ा नहीं गया है।");
-        }
+
+            final String error = loadError;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                verses.clear();
+                verses.addAll(chapterVerses);
+                index = 0;
+                for (int i = 0; i < verses.size(); i++) {
+                    if (verses.get(i).optInt("verse") == requestedVerse) {
+                        index = i;
+                        break;
+                    }
+                }
+                if (error != null) {
+                    status.setText("गीता dataset लोड नहीं हुआ: " + error);
+                } else if (verses.isEmpty()) {
+                    status.setText("इस अध्याय के श्लोक assets में उपलब्ध नहीं हैं।");
+                } else {
+                    render();
+                }
+            });
+        });
     }
 
     private void step(int delta) {
@@ -375,6 +399,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        dataLoader.shutdownNow();
         if (textToSpeech != null) {
             textToSpeech.stop();
             textToSpeech.shutdown();
