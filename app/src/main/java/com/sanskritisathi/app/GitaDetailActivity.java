@@ -2,6 +2,8 @@ package com.sanskritisathi.app;
 
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Button;
+import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -23,6 +25,7 @@ public class GitaDetailActivity extends AppCompatActivity {
         TextView introduction = findViewById(R.id.detailIntroduction);
         TextView teachings = findViewById(R.id.detailTeachings);
         TextView explanation = findViewById(R.id.detailExplanation);
+        Button readVerses = findViewById(R.id.readChapterVerses);
 
         String chapterText =
                 getIntent().getStringExtra(EXTRA_CHAPTER);
@@ -40,6 +43,19 @@ public class GitaDetailActivity extends AppCompatActivity {
                 getIntent().getStringExtra(EXTRA_EXPLANATION);
 
         chapter.setText(chapterText);
+        String language = LanguageManager.getSavedLanguage(this);
+        readVerses.setText("hi".equals(language) ? "सभी श्लोक पढ़ें"
+                : "gu".equals(language) ? "બધા શ્લોક વાંચો" : "Read all shlokas");
+        readVerses.setOnClickListener(v -> {
+            int chapterNumber = 1;
+            if (chapterText != null) {
+                java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("(\\d+)").matcher(chapterText);
+                if (matcher.find()) chapterNumber = Integer.parseInt(matcher.group(1));
+            }
+            Intent reader = new Intent(this, GitaVerseActivity.class);
+            reader.putExtra(GitaVerseActivity.EXTRA_CHAPTER, chapterNumber);
+            startActivity(reader);
+        });
         title.setText(titleText);
         introduction.setText(
                 "परिचय\n\n" + introductionText
