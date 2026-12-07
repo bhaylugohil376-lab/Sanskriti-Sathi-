@@ -3,6 +3,19 @@ package com.sanskritisathi.app;
 import android.os.Bundle;
 import android.content.Intent;
 import android.widget.Toast;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.pdf.PdfDocument;
+import android.net.Uri;
+import android.speech.tts.TextToSpeech;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import java.io.OutputStream;
+import java.util.Locale;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
@@ -23,9 +36,23 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     private Spinner language;
     private TextView heading, verseNo, sanskrit, translation, meaning, status;
     private Button favoriteButton;
+    private TextToSpeech textToSpeech;
+    private boolean textToSpeechReady;
+    private ActivityResultLauncher<Intent> pdfCreator;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        pdfCreator = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null
+                            && result.getData().getData() != null) {
+                        exportCurrentVersePdf(result.getData().getData());
+                    }
+                });
+        textToSpeech = new TextToSpeech(this, status -> {
+            textToSpeechReady = status == TextToSpeech.SUCCESS;
+        });
         buildUi();
         load(getIntent().getIntExtra(EXTRA_CHAPTER_NUMBER, 1));
     }
@@ -70,11 +97,19 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         favoriteButton.setText("☆ Save");
         Button share = new Button(this);
         share.setText("Share");
+        Button listen = new Button(this);
+        listen.setText("Listen");
+        Button pdf = new Button(this);
+        pdf.setText("PDF");
         actions.addView(favoriteButton, new LinearLayout.LayoutParams(0, dp(48), 1));
         actions.addView(share, new LinearLayout.LayoutParams(0, dp(48), 1));
+        actions.addView(listen, new LinearLayout.LayoutParams(0, dp(48), 1));
+        actions.addView(pdf, new LinearLayout.LayoutParams(0, dp(48), 1));
         root.addView(actions);
         favoriteButton.setOnClickListener(v -> toggleFavorite());
         share.setOnClickListener(v -> shareCurrentVerse());
+        listen.setOnClickListener(v -> speakCurrentVerse());
+        pdf.setOnClickListener(v -> requestPdfExport());
 
         prev.setOnClickListener(v -> step(-1));
         next.setOnClickListener(v -> step(1));
@@ -211,6 +246,122 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, shareText);
         startActivity(Intent.createChooser(intent, "Share Gita verse"));
+    }
+
+    private void speakCurrentVerse() {
+        if (verses.isEmpty()) return;
+        if (!textToSpeechReady || textToSpeech == null) {
+            Toast.makeText(this, "Device speech engine is not ready", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        JSONObject verse = verses.get(index);
+        int selected = language.getSelectedItemPosition();
+        String key = selected == 0 ? "sa" : selected == 1 ? "hi" : selected == 2 ? "en" : "gu";
+        String speech = verse.optString(key, "").trim();
+        if (speech.isEmpty()) {
+            Toast.makeText(this, "इस भाषा का पाठ उपलब्ध नहीं है", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Locale locale = selected == 0 ? new Locale("sa")
+                : selected == 1 ? new Locale("hi", "IN")
+                : selected == 2 ? new Locale("en", "IN")
+                : new Locale("gu", "IN");
+        int languageStatus = textToSpeech.setLanguage(locale);
+        if (languageStatus == TextToSpeech.LANG_MISSING_DATA
+                || languageStatus == TextToSpeech.LANG_NOT_SUPPORTED) {
+            Toast.makeText(this, "इस भाषा के लिए device TTS voice उपलब्ध नहीं है",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+        textToSpeech.speak(speech, TextToSpeech.QUEUE_FLUSH, null,
+                "gita_" + verse.optInt("chapter") + "_" + verse.optInt("verse"));
+    }
+
+    private void requestPdfExport() {
+        if (verses.isEmpty()) return;
+        JSONObject verse = verses.get(index);
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/pdf");
+        intent.putExtra(Intent.EXTRA_TITLE, "Bhagavad_Gita_"
+                + verse.optInt("chapter") + "_" + verse.optInt("verse") + ".pdf");
+        pdfCreator.launch(intent);
+    }
+
+    private void exportCurrentVersePdf(Uri destination) {
+        if (verses.isEmpty()) return;
+        PdfDocument document = new PdfDocument();
+        try (OutputStream output = getContentResolver().openOutputStream(destination)) {
+            if (output == null) throw new IllegalStateException("Unable to open selected PDF destination");
+            JSONObject verse = verses.get(index);
+            String chapterVerse = verse.optInt("chapter") + "." + verse.optInt("verse");
+            String selectedText = translation.getText().toString();
+            String explanationText = meaning.getText().toString();
+            String content = "श्रीमद्भगवद्गीता\\nअध्याय-श्लोक: " + chapterVerse
+                    + "\\n\\nमूल संस्कृत श्लोक\\n" + verse.optString("sa", "")
+                    + "\\n\\nचयनित भाषा का अनुवाद\\n" + selectedText
+                    + "\\n\\nसरल व्याख्या\\n" + explanationText;
+            TextPaint bodyPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            bodyPaint.setColor(Color.BLACK);
+            bodyPaint.setTextSize(15f);
+            StaticLayout layout = StaticLayout.Builder.obtain(
+                    content, 0, content.length(), bodyPaint, 515)
+                    .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                    .setLineSpacing(5f, 1f)
+                    .build();
+
+            int pageWidth = 595;
+            int pageHeight = 842;
+            int contentTop = 76;
+            int contentBottom = 795;
+            int linesPerPage = Math.max(1,
+                    (contentBottom - contentTop) / Math.max(1, layout.getLineHeight()));
+            int pageNumber = 1;
+
+            for (int firstLine = 0; firstLine < layout.getLineCount();
+                 firstLine += linesPerPage, pageNumber++) {
+                PdfDocument.PageInfo pageInfo = new PdfDocument.PageInfo.Builder(
+                        pageWidth, pageHeight, pageNumber).create();
+                PdfDocument.Page page = document.startPage(pageInfo);
+                Canvas canvas = page.getCanvas();
+
+                Paint header = new Paint(Paint.ANTI_ALIAS_FLAG);
+                header.setColor(Color.rgb(105, 55, 25));
+                header.setTextSize(16f);
+                header.setTypeface(android.graphics.Typeface.create(
+                        "sans-serif-medium", android.graphics.Typeface.BOLD));
+                canvas.drawText("Sanskriti Sathi • Bhagavad Gita", 40, 42, header);
+
+                canvas.save();
+                canvas.clipRect(40, contentTop, pageWidth - 40, contentBottom);
+                canvas.translate(40, contentTop - layout.getLineTop(firstLine));
+                layout.draw(canvas);
+                canvas.restore();
+
+                Paint footer = new Paint(Paint.ANTI_ALIAS_FLAG);
+                footer.setColor(Color.DKGRAY);
+                footer.setTextSize(10f);
+                canvas.drawText("Page " + pageNumber, pageWidth - 80, 822, footer);
+                document.finishPage(page);
+            }
+
+            document.writeTo(output);
+            Toast.makeText(this, "PDF saved", Toast.LENGTH_LONG).show();
+        } catch (Exception exception) {
+            Toast.makeText(this, "PDF export failed: " + exception.getMessage(),
+                    Toast.LENGTH_LONG).show();
+        } finally {
+            document.close();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (textToSpeech != null) {
+            textToSpeech.stop();
+            textToSpeech.shutdown();
+        }
+        super.onDestroy();
     }
 
     private int dp(int x) { return (int)(x * getResources().getDisplayMetrics().density + 0.5f); }
