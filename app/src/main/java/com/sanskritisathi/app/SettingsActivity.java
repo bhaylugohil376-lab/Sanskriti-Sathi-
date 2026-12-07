@@ -18,9 +18,11 @@ public class SettingsActivity extends AppCompatActivity {
 
         TextView backButton = findViewById(R.id.backButton);
         TextView logoutButton = findViewById(R.id.logoutButton);
+        LinearLayout languageRow = findViewById(R.id.languageRow);
 
         if (backButton != null) backButton.setOnClickListener(v -> finish());
         if (logoutButton != null) logoutButton.setOnClickListener(v -> logout());
+        if (languageRow != null) languageRow.setOnClickListener(v -> LanguageManager.showLanguageDialog(this));
 
         setRowClick(R.id.accountRow, "Account");
         setRowClick(R.id.notificationsRow, "Notifications");
