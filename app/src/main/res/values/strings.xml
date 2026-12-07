@@ -15,4 +15,10 @@
     <string name="google_continue">Continue with Google</string>
     <string name="no_account">Don\'t have an account? </string>
     <string name="register">Register</string>
+    <string name="select_language">Select app language</string>
+    <string name="language_hindi">हिंदी</string>
+    <string name="language_english">English</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="cancel">Cancel</string>
+    <string name="language_settings_row">🌐  App Language</string>
 </resources>
