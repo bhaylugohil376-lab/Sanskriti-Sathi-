@@ -297,10 +297,10 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
             String chapterVerse = verse.optInt("chapter") + "." + verse.optInt("verse");
             String selectedText = translation.getText().toString();
             String explanationText = meaning.getText().toString();
-            String content = "श्रीमद्भगवद्गीता\\nअध्याय-श्लोक: " + chapterVerse
-                    + "\\n\\nमूल संस्कृत श्लोक\\n" + verse.optString("sa", "")
-                    + "\\n\\nचयनित भाषा का अनुवाद\\n" + selectedText
-                    + "\\n\\nसरल व्याख्या\\n" + explanationText;
+            String content = "श्रीमद्भगवद्गीता\nअध्याय-श्लोक: " + chapterVerse
+                    + "\n\nमूल संस्कृत श्लोक\n" + verse.optString("sa", "")
+                    + "\n\nचयनित भाषा का अनुवाद\n" + selectedText
+                    + "\n\nसरल व्याख्या\n" + explanationText;
             TextPaint bodyPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
             bodyPaint.setColor(Color.BLACK);
             bodyPaint.setTextSize(15f);
