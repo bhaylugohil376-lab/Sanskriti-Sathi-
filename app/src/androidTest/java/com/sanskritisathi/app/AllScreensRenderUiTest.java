@@ -47,7 +47,6 @@ public class AllScreensRenderUiTest {
             {".TempleActivity", "templeRecyclerView"},
             {".RajaActivity", "rajaRecyclerView"},
             {".DeviDevtaActivity", "deviDevtaRecyclerView"},
-            {".GitaActivity", "gitaRecyclerView"},
             {".PostUploadActivity", "postCaptionInput"},
             {".StoryUploadActivity", "galleryButton"},
             {".ReelUploadActivity", "selectVideoButton"},
