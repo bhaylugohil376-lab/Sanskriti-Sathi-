@@ -110,7 +110,7 @@
 
                         <com.google.android.material.imageview.ShapeableImageView
                             android:layout_width="@dimen/messages_story_avatar"
-                            android:layout_height="@dimen/messages_header_height"
+                            android:layout_height="@dimen/messages_story_avatar"
                             android:background="#FCE8D8"
                             android:padding="16dp"
                             android:src="@drawable/ic_add_circle"
@@ -135,7 +135,7 @@
                         <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/storyShiv"
                             android:layout_width="@dimen/messages_story_avatar"
-                            android:layout_height="@dimen/messages_header_height"
+                            android:layout_height="@dimen/messages_story_avatar"
                             android:background="#FCE8D8"
                             android:padding="2dp"
                             app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView"
@@ -161,7 +161,7 @@
                         <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/storyTemple"
                             android:layout_width="@dimen/messages_story_avatar"
-                            android:layout_height="@dimen/messages_header_height"
+                            android:layout_height="@dimen/messages_story_avatar"
                             android:background="#FFF1E6"
                             android:padding="2dp"
                             app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView"
