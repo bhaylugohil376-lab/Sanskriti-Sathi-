@@ -47,6 +47,7 @@ public class GitaFavoritesActivity extends AppCompatActivity {
         root.addView(back);
 
         TextView title = new TextView(this);
+        title.setId(R.id.gitaFavoritesTitle);
         title.setText("★ आपके पसंदीदा श्लोक");
         title.setTextSize(23);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
