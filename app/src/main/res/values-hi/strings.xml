@@ -24,4 +24,6 @@
     <string name="gita_introduction">परिचय</string>
     <string name="gita_teachings">मुख्य शिक्षाएँ</string>
     <string name="gita_explanation">सरल व्याख्या</string>
+    <string name="gita_screen_title">श्रीमद्भगवद्गीता</string>
+    <string name="gita_screen_subtitle">18 अध्याय • ज्ञान • धर्म • भक्ति</string>
 </resources>
