@@ -58,15 +58,15 @@ public class GitaDetailActivity extends AppCompatActivity {
         });
         title.setText(titleText);
         introduction.setText(
-                "परिचय\n\n" + introductionText
+                getString(R.string.gita_introduction) + "\n\n" + introductionText
         );
 
         teachings.setText(
-                "मुख्य शिक्षाएँ\n\n" + teachingsText
+                getString(R.string.gita_teachings) + "\n\n" + teachingsText
         );
 
         explanation.setText(
-                "सरल व्याख्या\n\n" + explanationText
+                getString(R.string.gita_explanation) + "\n\n" + explanationText
         );
     }
 }
