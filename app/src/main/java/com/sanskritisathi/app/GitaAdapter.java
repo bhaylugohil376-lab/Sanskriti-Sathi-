@@ -53,15 +53,15 @@ public class GitaAdapter
         holder.title.setText(gita.getTitle());
 
         holder.introduction.setText(
-                "परिचय\n" + gita.getIntroduction()
+                context.getString(R.string.gita_introduction) + "\n" + gita.getIntroduction()
         );
 
         holder.teachings.setText(
-                "मुख्य शिक्षाएँ\n" + gita.getTeachings()
+                context.getString(R.string.gita_teachings) + "\n" + gita.getTeachings()
         );
 
         holder.explanation.setText(
-                "सरल व्याख्या\n" + gita.getExplanation()
+                context.getString(R.string.gita_explanation) + "\n" + gita.getExplanation()
         );
 
         holder.itemView.setOnClickListener(v -> {
