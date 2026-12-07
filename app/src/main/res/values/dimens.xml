@@ -9,4 +9,12 @@
     <dimen name="story_avatar_size">60dp</dimen>
     <dimen name="bottom_nav_height">60dp</dimen>
     <dimen name="bottom_nav_icon_padding">12dp</dimen>
+    <dimen name="explore_app_bar_height">60dp</dimen>
+    <dimen name="explore_card_height">160dp</dimen>
+    <dimen name="messages_header_height">56dp</dimen>
+    <dimen name="messages_search_height">48dp</dimen>
+    <dimen name="messages_story_width">72dp</dimen>
+    <dimen name="messages_story_avatar">56dp</dimen>
+    <dimen name="gita_hero_height">116dp</dimen>
+    <dimen name="profile_header_height">60dp</dimen>
 </resources>
