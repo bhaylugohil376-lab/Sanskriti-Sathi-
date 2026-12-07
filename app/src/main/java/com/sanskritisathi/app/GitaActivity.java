@@ -12,6 +12,9 @@ import java.nio.charset.StandardCharsets;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import android.widget.ArrayAdapter;
+import android.widget.AdapterView;
+import android.widget.Spinner;
 
 import java.util.ArrayList;
 
@@ -25,6 +28,28 @@ public class GitaActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gita);
+
+        Spinner languageSpinner = findViewById(R.id.gitaLanguageSpinner);
+        String[] languages = {"संस्कृत", "हिन्दी", "English", "ગુજરાતી"};
+        ArrayAdapter<String> languageAdapter = new ArrayAdapter<>(
+                this, android.R.layout.simple_spinner_item, languages);
+        languageAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item);
+        languageSpinner.setAdapter(languageAdapter);
+        int savedLanguage = getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE)
+                .getInt("language_position", 0);
+        languageSpinner.setSelection(Math.max(0, Math.min(3, savedLanguage)), false);
+        languageSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, android.view.View view,
+                                       int position, long id) {
+                getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE).edit()
+                        .putInt("language_position", position).apply();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) { }
+        });
 
         recyclerView = findViewById(R.id.gitaRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
