@@ -337,19 +337,7 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/moreGita"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:background="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:paddingStart="18dp"
-                android:text="📖   Bhagavad Gita"
-                android:textColor="#3B2117"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+            
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
