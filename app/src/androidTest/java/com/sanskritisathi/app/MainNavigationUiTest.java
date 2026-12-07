@@ -62,6 +62,39 @@ public class MainNavigationUiTest {
         assertTrue("Did not return to Home after " + sourceId, isHomeVisible(10000));
     }
 
+
+    @Test
+    public void gitaLanguageSelectionReaderAndFavoritesWork() throws Exception {
+        device.findObject(resource("exploreNavButton")).click();
+        assertTrue("Explore did not open",
+                device.wait(Until.hasObject(resource("categoryKnowledge")), 8000));
+        device.findObject(resource("categoryKnowledge")).click();
+        assertTrue("Gita home did not open",
+                device.wait(Until.hasObject(resource("gitaRecyclerView")), 8000));
+
+        device.findObject(resource("gitaLanguageSpinner")).click();
+        assertTrue("Gujarati language option missing",
+                device.wait(Until.hasObject(By.text("ગુજરાતી")), 4000));
+        device.findObject(By.text("ગુજરાતી")).click();
+
+        device.findObject(resource("gitaFavoritesButton")).click();
+        assertTrue("Gita favorites screen did not open",
+                device.wait(Until.hasObject(resource("gitaFavoritesTitle")), 8000));
+        device.pressBack();
+
+        assertTrue("Gita chapter list was not restored",
+                device.wait(Until.hasObject(resource("gitaChapter")), 8000));
+        device.findObject(resource("gitaChapter")).click();
+        assertTrue("Gita chapter details did not open",
+                device.wait(Until.hasObject(resource("readGitaVersesButton")), 8000));
+        device.findObject(resource("readGitaVersesButton")).click();
+
+        assertTrue("Gita verse reader did not open",
+                device.wait(Until.hasObject(resource("gitaVerseNumberText")), 10000));
+        assertTrue("Selected Gujarati language was not preserved in reader",
+                device.wait(Until.hasObject(By.text("ગુજરાતી")), 5000));
+    }
+
     @Test
     public void storyAndKnowledgeSectionsOpen() throws Exception {
         tapAndVerify("yourStoryButton", "galleryButton");
