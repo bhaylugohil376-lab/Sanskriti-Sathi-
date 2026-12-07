@@ -21,12 +21,10 @@ import static org.junit.Assert.assertTrue;
 public class MediaWorkflowUiTest {
     private static final String PACKAGE = "com.sanskritisathi.app";
     private UiDevice device;
-    private android.content.Context targetContext;
 
     @Before
     public void setUp() {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
-        targetContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
     }
 
     private void launch(String activity) throws Exception {
