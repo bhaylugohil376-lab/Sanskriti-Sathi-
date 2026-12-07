@@ -34,3 +34,9 @@ https://github.com/gita/gita
 The English records use Shri Purohit Swami's translation; the Hindi records use Swami Tejomayananda's translation. The upstream repository is distributed under The Unlicense. Retain attribution and verify individual translator rights/edition details before commercial distribution.
 
 The chapter/verse selection uses the 700-verse chapter counts in the app catalog; the extra 13.1 variant found in some 701-record datasets is excluded to preserve the requested 700-verse numbering.
+
+## Provenance and commercial-release gate
+
+The repository records the upstream source for the Sanskrit text and the selected Hindi/English translation fields, but it does **not** currently record a verifiable source and redistribution license for the 320 populated Gujarati translations, the verse-level explanation fields, or all translator-specific text. The upstream repository's Unlicense must not be assumed to grant rights to third-party translations or commentary.
+
+Keep the populated Gujarati and explanation fields marked as provenance-unverified until their exact source, translator/publisher, and redistribution permission are documented. Do not represent this corpus as a complete four-language edition, and do not include unverified text in a commercial release until rights are cleared. Missing fields are intentionally blank.
