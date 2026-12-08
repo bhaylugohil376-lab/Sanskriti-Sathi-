@@ -255,8 +255,7 @@ public final class StorySupabaseHelper {
                                 + ".jpg";
 
                 String storagePath =
-                        "stories/"
-                                + fileName;
+                        uid + "/" + fileName;
 
                 // -------------------------------------------------
                 // SUPABASE STORAGE UPLOAD
