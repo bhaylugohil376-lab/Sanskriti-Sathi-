@@ -53,7 +53,7 @@ public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder
                 : language == 3 ? "અધ્યાય " + chapter.getChapterNumber()
                 : "अध्याय " + chapter.getChapterNumber();
         holder.chapter.setText(chapterLabel + "  •  " + chapter.getVerseCount()
-                + (language == 2 ? " verses" : " श्लोक"));
+                + (language == 2 ? " verses" : language == 3 ? " શ્લોક" : " श्लोक"));
         holder.title.setText(chapter.getDisplayName(language));
         holder.introduction.setText(chapter.getSummary(language));
         holder.teachings.setVisibility(View.GONE);
