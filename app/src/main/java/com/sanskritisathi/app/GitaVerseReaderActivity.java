@@ -172,18 +172,16 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         dataLoader.execute(() -> {
             ArrayList<JSONObject> chapterVerses = new ArrayList<>();
             String loadError = null;
-            try (InputStream in = getAssets().open("gita/gita_verses.json");
+            String assetName = String.format(Locale.ROOT, "gita/chapter_%02d.json", chapter);
+            try (InputStream in = getAssets().open(assetName);
                  ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                 byte[] buffer = new byte[8192];
                 int count;
                 while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
                 JSONArray data = new JSONArray(out.toString(StandardCharsets.UTF_8.name()));
-                String validation = GitaContentValidator.validate(data);
+                String validation = GitaContentValidator.validateChapter(data, chapter);
                 if (validation != null) throw new IllegalStateException(validation);
-                for (int i = 0; i < data.length(); i++) {
-                    JSONObject item = data.getJSONObject(i);
-                    if (item.optInt("chapter") == chapter) chapterVerses.add(item);
-                }
+                for (int i = 0; i < data.length(); i++) chapterVerses.add(data.getJSONObject(i));
                 chapterVerses.sort((a, b) ->
                         Integer.compare(a.optInt("verse"), b.optInt("verse")));
             } catch (Exception exception) {
