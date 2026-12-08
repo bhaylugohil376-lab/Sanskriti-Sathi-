@@ -12,6 +12,7 @@ public class Gita {
     private final String explanation;
     private final int verseCount;
     private final String sanskritName;
+    private final String gujaratiName;
     private final String englishName;
     private final String summaryHi;
     private final String summaryEn;
@@ -31,6 +32,7 @@ public class Gita {
         this.explanation = safe(explanation);
         this.verseCount = Math.max(0, verseCount);
         this.sanskritName = "";
+        this.gujaratiName = "";
         this.englishName = this.title;
         this.summaryHi = this.introduction;
         this.summaryEn = "";
@@ -46,6 +48,7 @@ public class Gita {
         this.explanation = "";
         this.verseCount = chapter.verseCount;
         this.sanskritName = chapter.sanskritName;
+        this.gujaratiName = chapter.gujaratiName;
         this.englishName = chapter.name;
         this.summaryHi = chapter.summaryHi;
         this.summaryEn = chapter.summaryEn;
@@ -78,7 +81,9 @@ public class Gita {
         return summaryGu;
     }
     public String getDisplayName(int language) {
-        return language == 2 ? englishName : sanskritName;
+        if (language == 2) return englishName;
+        if (language == 3) return gujaratiName;
+        return sanskritName;
     }
     public void setVerseCount(int ignored) { /* Catalog verse counts are immutable. */ }
 }
