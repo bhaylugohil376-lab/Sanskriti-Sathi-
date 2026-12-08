@@ -225,6 +225,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".GitaVerseReaderActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".GitaDetailActivity"
             android:exported="false" />
 
