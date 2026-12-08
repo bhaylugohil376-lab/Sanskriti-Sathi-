@@ -67,6 +67,8 @@ def main():
     artwork_contents = [path.read_text(encoding="utf-8") for path in artwork]
     if len(set(artwork_contents)) != 18:
         fail("each chapter must have a distinct illustration asset")
+    if any("undefined" in content for content in artwork_contents):
+        fail("chapter illustration contains an invalid path definition")
 
     search_screen = ROOT / "app/src/main/java/com/sanskritisathi/app/GitaSearchActivity.java"
     if not search_screen.is_file():
