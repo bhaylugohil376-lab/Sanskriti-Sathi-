@@ -15,6 +15,37 @@ public final class GitaContentValidator {
 
     private GitaContentValidator() { }
 
+    public static String validateChapter(JSONArray verses, int chapter) {
+        if (chapter < 1 || chapter > 18) return "Invalid chapter " + chapter;
+        if (verses == null || verses.length() != EXPECTED[chapter - 1]) {
+            return "Chapter " + chapter + " expected " + EXPECTED[chapter - 1]
+                    + " verses; found " + (verses == null ? 0 : verses.length());
+        }
+        boolean[] seen = new boolean[EXPECTED[chapter - 1] + 1];
+        for (int i = 0; i < verses.length(); i++) {
+            JSONObject verse = verses.optJSONObject(i);
+            if (verse == null || verse.optInt("chapter", -1) != chapter) {
+                return "Invalid record in chapter " + chapter + " at index " + i;
+            }
+            int number = verse.optInt("verse", -1);
+            if (number < 1 || number >= seen.length || seen[number]) {
+                return "Invalid or duplicate verse in chapter " + chapter + ": " + number;
+            }
+            seen[number] = true;
+            if (verse.optString("sa").trim().isEmpty()
+                    || verse.optString("hi").trim().isEmpty()
+                    || verse.optString("meaning_hi").trim().isEmpty()
+                    || verse.optString("en").trim().isEmpty()
+                    || verse.optString("meaning_en").trim().isEmpty()) {
+                return "Required content missing at " + chapter + "." + number;
+            }
+        }
+        for (int number = 1; number < seen.length; number++) {
+            if (!seen[number]) return "Missing verse " + chapter + "." + number;
+        }
+        return null;
+    }
+
     public static String validate(JSONArray verses) {
         if (verses == null || verses.length() != 700) {
             return "Expected 700 canonical verses; found "
