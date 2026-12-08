@@ -521,6 +521,7 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
                         public void onPlayerError(
                                 @NonNull PlaybackException error
                         ) {
+                            reelThumbnail.setVisibility(View.VISIBLE);
 
                             playbackProgress.setVisibility(
                                     View.GONE
