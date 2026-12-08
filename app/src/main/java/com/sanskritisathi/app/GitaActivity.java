@@ -71,6 +71,15 @@ public class GitaActivity extends AppCompatActivity {
                 new String[]{"संस्कृत", "हिन्दी", "English", "ગુજરાતી"}));
         selector.setSelection(Math.max(0, Math.min(3, language)), false);
         root.addView(selector, new LinearLayout.LayoutParams(-1, dp(48)));
+
+        TextView saved = text("☆  Saved verses & personal notes", 15, true, 0xFFD96B27);
+        saved.setGravity(android.view.Gravity.CENTER);
+        saved.setPadding(dp(12), dp(12), dp(12), dp(12));
+        saved.setBackground(roundRect(0xFFFFF3E0, 0xFFE8C8A8, 14));
+        saved.setOnClickListener(v -> startActivity(new Intent(this, GitaSavedActivity.class)));
+        LinearLayout.LayoutParams savedParams = new LinearLayout.LayoutParams(-1, -2);
+        savedParams.topMargin = dp(10);
+        root.addView(saved, savedParams);
         selector.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
                 language = position;
@@ -158,6 +167,13 @@ public class GitaActivity extends AppCompatActivity {
         if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         view.setLineSpacing(dp(3), 1f);
         return view;
+    }
+    private GradientDrawable roundRect(int fill, int stroke, int radius) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(fill);
+        d.setCornerRadius(dp(radius));
+        d.setStroke(dp(1), stroke);
+        return d;
     }
     private int dp(int value) { return (int)(value * getResources().getDisplayMetrics().density + 0.5f); }
 }
