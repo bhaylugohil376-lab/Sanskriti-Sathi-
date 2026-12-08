@@ -2,6 +2,7 @@ package com.sanskritisathi.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.annotation.SuppressLint;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
@@ -37,6 +38,7 @@ public class AudioSelectionActivity extends AppCompatActivity {
         }
     }
 
+    @SuppressLint("WrongConstant")
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
