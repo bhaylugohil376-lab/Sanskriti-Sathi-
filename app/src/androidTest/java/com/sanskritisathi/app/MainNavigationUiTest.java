@@ -3,6 +3,7 @@ package com.sanskritisathi.app;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.provider.MediaStore;
 import android.widget.EditText;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -63,7 +64,6 @@ public class MainNavigationUiTest {
         assertTrue("Did not return to Home after " + sourceId, isHomeVisible(10000));
     }
 
-
     @Test
     public void gitaLanguageSelectionReaderAndFavoritesWork() throws Exception {
         device.findObject(resource("exploreNavButton")).click();
@@ -86,7 +86,7 @@ public class MainNavigationUiTest {
         assertTrue("Gita chapter list was not restored",
                 device.wait(Until.hasObject(resource("gitaChapter")), 8000));
         device.findObject(resource("gitaChapter")).click();
-        assertTrue("Gita chapter details did not open",
+        assertTrue("Gita chapter detail did not open",
                 device.wait(Until.hasObject(resource("readGitaVersesButton")), 8000));
         device.findObject(resource("readGitaVersesButton")).click();
 
@@ -114,6 +114,8 @@ public class MainNavigationUiTest {
         assertTrue("Gita home was not restored",
                 device.wait(Until.hasObject(resource("gitaRecyclerView")), 8000));
         device.findObject(resource("gitaChapter")).click();
+        assertTrue("Chapter detail did not open after search",
+                device.wait(Until.hasObject(resource("readGitaVersesButton")), 8000));
         device.findObject(resource("readGitaVersesButton")).click();
         assertTrue("Reader did not open",
                 device.wait(Until.hasObject(resource("gitaNoteButton")), 8000));
