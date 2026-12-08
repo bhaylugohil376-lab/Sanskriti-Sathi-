@@ -38,7 +38,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     private int index = 0;
     private Spinner language;
     private TextView heading, verseNo, sanskrit, translation, meaning, status;
-    private Button favoriteButton;
+    private TextView originalLabel, translationLabel, meaningLabel;
+    private Button favoriteButton, previousButton, nextButton, shareButton, listenButton, pdfButton;
     private TextToSpeech textToSpeech;
     private boolean textToSpeechReady;
     private ActivityResultLauncher<Intent> pdfCreator;
@@ -84,46 +85,57 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 .getInt("language_position", 0);
         language.setSelection(Math.max(0, Math.min(3, savedLanguage)), false);
         root.addView(language, new LinearLayout.LayoutParams(-1, dp(48)));
-        addSectionLabel(root, "मूल संस्कृत श्लोक");
+        originalLabel = addText(root, "मूल संस्कृत श्लोक", 15, true);
+        originalLabel.setTextColor(0xFFE65100);
         sanskrit = addText(root, "", 23, true);
         sanskrit.setGravity(Gravity.CENTER);
         stylePanel(sanskrit, 0xFFFFF3E0);
-        addSectionLabel(root, "अनुवाद / Translation");
+        translationLabel = addText(root, "अनुवाद / Translation", 15, true);
+        translationLabel.setTextColor(0xFFE65100);
         translation = addText(root, "", 18, false);
         translation.setId(R.id.gitaTranslationText);
         stylePanel(translation, 0xFFFFFFFF);
-        addSectionLabel(root, "सरल व्याख्या / Simple explanation");
+        meaningLabel = addText(root, "सरल व्याख्या / Simple explanation", 15, true);
+        meaningLabel.setTextColor(0xFFE65100);
         meaning = addText(root, "", 17, false);
         stylePanel(meaning, 0xFFFFF8E8);
         status = addText(root, "", 13, false);
         LinearLayout controls = new LinearLayout(this);
-        Button prev = new Button(this); prev.setText("पिछला");
-        Button next = new Button(this); next.setText("अगला");
-        controls.addView(prev, new LinearLayout.LayoutParams(0, dp(52), 1));
-        controls.addView(next, new LinearLayout.LayoutParams(0, dp(52), 1));
+        controls.setOrientation(LinearLayout.HORIZONTAL);
+        previousButton = new Button(this);
+        nextButton = new Button(this);
+        previousButton.setAllCaps(false);
+        nextButton.setAllCaps(false);
+        controls.addView(previousButton, new LinearLayout.LayoutParams(0, dp(52), 1));
+        controls.addView(nextButton, new LinearLayout.LayoutParams(0, dp(52), 1));
         root.addView(controls);
 
         LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout actionRowOne = new LinearLayout(this);
+        LinearLayout actionRowTwo = new LinearLayout(this);
         favoriteButton = new Button(this);
-        favoriteButton.setText("☆ Save");
-        Button share = new Button(this);
-        share.setText("Share");
-        Button listen = new Button(this);
-        listen.setText("Listen");
-        Button pdf = new Button(this);
-        pdf.setText("PDF");
-        actions.addView(favoriteButton, new LinearLayout.LayoutParams(0, dp(48), 1));
-        actions.addView(share, new LinearLayout.LayoutParams(0, dp(48), 1));
-        actions.addView(listen, new LinearLayout.LayoutParams(0, dp(48), 1));
-        actions.addView(pdf, new LinearLayout.LayoutParams(0, dp(48), 1));
+        shareButton = new Button(this);
+        listenButton = new Button(this);
+        pdfButton = new Button(this);
+        favoriteButton.setAllCaps(false);
+        shareButton.setAllCaps(false);
+        listenButton.setAllCaps(false);
+        pdfButton.setAllCaps(false);
+        actionRowOne.addView(favoriteButton, new LinearLayout.LayoutParams(0, dp(48), 1));
+        actionRowOne.addView(shareButton, new LinearLayout.LayoutParams(0, dp(48), 1));
+        actionRowTwo.addView(listenButton, new LinearLayout.LayoutParams(0, dp(48), 1));
+        actionRowTwo.addView(pdfButton, new LinearLayout.LayoutParams(0, dp(48), 1));
+        actions.addView(actionRowOne);
+        actions.addView(actionRowTwo);
         root.addView(actions);
         favoriteButton.setOnClickListener(v -> toggleFavorite());
-        share.setOnClickListener(v -> shareCurrentVerse());
-        listen.setOnClickListener(v -> speakCurrentVerse());
-        pdf.setOnClickListener(v -> requestPdfExport());
+        shareButton.setOnClickListener(v -> shareCurrentVerse());
+        listenButton.setOnClickListener(v -> speakCurrentVerse());
+        pdfButton.setOnClickListener(v -> requestPdfExport());
 
-        prev.setOnClickListener(v -> step(-1));
-        next.setOnClickListener(v -> step(1));
+        previousButton.setOnClickListener(v -> step(-1));
+        nextButton.setOnClickListener(v -> step(1));
         language.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(android.widget.AdapterView<?> p, View v, int pos, long id) {
                 getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE).edit()
@@ -220,7 +232,22 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         int lang = language.getSelectedItemPosition();
         String key = lang == 0 ? "sa" : lang == 1 ? "hi" : lang == 2 ? "en" : "gu";
         String meaningKey = lang == 0 ? "" : lang == 1 ? "meaning_hi" : lang == 2 ? "meaning_en" : "meaning_gu";
-        verseNo.setText("श्लोक " + v.optInt("verse") + "  (" + (index + 1) + "/" + verses.size() + ")");
+        String chapterHeading = lang == 2 ? "Chapter " : lang == 3 ? "અધ્યાય " : "अध्याय ";
+        heading.setText(lang == 2 ? "The Bhagavad Gita" : lang == 3 ? "શ્રીમદ્ ભગવદ્ ગીતા" : "श्रीमद्भगवद्गीता");
+        verseNo.setText(chapterHeading + v.optInt("chapter") + "  •  "
+                + (lang == 2 ? "Verse " : lang == 3 ? "શ્લોક " : "श्लोक ")
+                + v.optInt("verse") + "  (" + (index + 1) + "/" + verses.size() + ")");
+        originalLabel.setText(lang == 2 ? "Original Sanskrit verse" : lang == 3
+                ? "મૂળ સંસ્કૃત શ્લોક" : "मूल संस्कृत श्लोक");
+        translationLabel.setText(lang == 2 ? "Translation" : lang == 3 ? "અનુવાદ" : lang == 0
+                ? "संस्कृत मूल पाठ" : "अनुवाद");
+        meaningLabel.setText(lang == 2 ? "Simple explanation" : lang == 3
+                ? "સરળ સમજૂતી" : lang == 0 ? "मूल पाठ" : "सरल व्याख्या");
+        previousButton.setText(lang == 2 ? "Previous" : lang == 3 ? "પાછળ" : "पिछला");
+        nextButton.setText(lang == 2 ? "Next" : lang == 3 ? "આગળ" : "अगला");
+        shareButton.setText(lang == 2 ? "Share" : lang == 3 ? "શેર" : "साझा करें");
+        listenButton.setText(lang == 2 ? "Listen" : lang == 3 ? "સાંભળો" : "सुनें");
+        pdfButton.setText("PDF");
         sanskrit.setText(v.optString("sa", ""));
         String translatedText = v.optString(key, "").trim();
         String explanationText = v.optString(meaningKey, "").trim();
