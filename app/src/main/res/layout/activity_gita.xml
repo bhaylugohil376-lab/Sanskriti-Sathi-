@@ -68,6 +68,16 @@
             android:text="★ Favorites"
             android:textAllCaps="false" />
 
+        <Button
+            android:id="@+id/gitaSearchButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="18dp"
+            android:text="श्लोक खोजें"
+            android:textAllCaps="false" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/gitaRecyclerView"
             android:layout_width="match_parent"
