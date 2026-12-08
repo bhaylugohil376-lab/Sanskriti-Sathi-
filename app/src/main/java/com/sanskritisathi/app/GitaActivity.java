@@ -91,7 +91,9 @@ public class GitaActivity extends AppCompatActivity {
             card.addView(name);
             String summary = language == 1 ? chapter.summaryEn
                     : language == 2 ? chapter.summaryGu : chapter.summaryHi;
-            card.addView(text(summary, 14, false, 0xFF59483F));
+            if (language != 3) {
+                card.addView(text(summary, 14, false, 0xFF59483F));
+            }
             card.addView(text(chapter.verseCount + (language == 1 ? " verses" : " श्लोक"),
                     13, true, 0xFF8A6B58));
             card.setClickable(true);
