@@ -38,7 +38,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     private int index = 0;
     private Spinner language;
     private TextView heading, verseNo, sanskrit, translation, meaning, status;
-    private TextView originalLabel, translationLabel, meaningLabel;
+    private TextView originalLabel, translationLabel, meaningLabel, notePreview;
+    private Button noteButton;
     private Button favoriteButton, previousButton, nextButton, shareButton, listenButton, pdfButton;
     private TextToSpeech textToSpeech;
     private boolean textToSpeechReady;
@@ -129,6 +130,13 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         actions.addView(actionRowOne);
         actions.addView(actionRowTwo);
         root.addView(actions);
+        noteButton = new Button(this);
+        noteButton.setAllCaps(false);
+        noteButton.setText("Add / edit personal note");
+        root.addView(noteButton, new LinearLayout.LayoutParams(-1, dp(48)));
+        notePreview = addText(root, "No personal note saved for this verse.", 14, false);
+        stylePanel(notePreview, 0xFFFFF8E8);
+        noteButton.setOnClickListener(v -> editCurrentNote());
         favoriteButton.setOnClickListener(v -> toggleFavorite());
         shareButton.setOnClickListener(v -> shareCurrentVerse());
         listenButton.setOnClickListener(v -> speakCurrentVerse());
@@ -274,11 +282,51 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 ? " • Translation and explanation available"
                 : " • Content incomplete"));
         updateFavoriteButton();
+        updateNotePreview();
+        if (noteButton != null) noteButton.setText(lang == 2 ? "Add / edit note" : lang == 3 ? "નોંધ ઉમેરો / બદલો" : "नोट जोड़ें / बदलें");
     }
     private String favoriteKey() {
         if (verses.isEmpty()) return "";
         JSONObject verse = verses.get(index);
         return "verse_" + verse.optInt("chapter") + "_" + verse.optInt("verse");
+    }
+
+    private String noteKey() {
+        if (verses.isEmpty()) return "";
+        JSONObject verse = verses.get(index);
+        return "note_" + verse.optInt("chapter") + "_" + verse.optInt("verse");
+    }
+
+    private void updateNotePreview() {
+        if (notePreview == null || verses.isEmpty()) return;
+        String saved = getSharedPreferences("GitaNotes", MODE_PRIVATE)
+                .getString(noteKey(), "").trim();
+        notePreview.setText(saved.isEmpty()
+                ? "No personal note saved for this verse."
+                : "Your personal note\n" + saved);
+    }
+
+    private void editCurrentNote() {
+        if (verses.isEmpty()) return;
+        EditText editor = new EditText(this);
+        editor.setGravity(Gravity.TOP | Gravity.START);
+        editor.setMinLines(3);
+        editor.setMaxLines(8);
+        editor.setText(getSharedPreferences("GitaNotes", MODE_PRIVATE)
+                .getString(noteKey(), ""));
+        int padding = dp(12);
+        editor.setPadding(padding, padding, padding, padding);
+        JSONObject verse = verses.get(index);
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Personal note • " + verse.optInt("chapter") + "." + verse.optInt("verse"))
+                .setView(editor)
+                .setPositiveButton("Save", (dialog, which) -> {
+                    getSharedPreferences("GitaNotes", MODE_PRIVATE).edit()
+                            .putString(noteKey(), editor.getText().toString().trim()).apply();
+                    updateNotePreview();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private boolean isFavorite() {
