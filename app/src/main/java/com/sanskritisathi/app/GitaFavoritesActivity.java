@@ -126,8 +126,11 @@ public class GitaFavoritesActivity extends AppCompatActivity {
                 ? "આ શ્લોકનો ગુજરાતી અનુવાદ હજી ઉપલબ્ધ નથી."
                 : "इस भाषा का अनुवाद उपलब्ध नहीं है।";
         StringBuilder content = new StringBuilder();
-        content.append(favorite ? "★  " : "").append("अध्याय ").append(chapter)
-                .append(" • श्लोक ").append(number).append("\n\n")
+        content.append(favorite ? "★  " : "")
+                .append(languagePosition == 2 ? "Chapter " : languagePosition == 3 ? "અધ્યાય " : "अध्याय ")
+                .append(chapter).append(" • ")
+                .append(languagePosition == 2 ? "Verse " : languagePosition == 3 ? "શ્લોક " : "श्लोक ")
+                .append(number).append("\n\n")
                 .append(verse.optString("sa", "")).append("\n\n").append(translation);
         if (!note.isEmpty()) content.append("\n\n").append("📝 ").append(note);
 
