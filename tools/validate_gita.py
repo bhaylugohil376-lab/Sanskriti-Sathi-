@@ -59,7 +59,23 @@ def main():
     if coverage != EXPECTED_COVERAGE:
         fail(f"coverage changed; expected {EXPECTED_COVERAGE}, found {coverage}")
 
-    print("PASS: 18 chapters and all 700 canonical verse keys validated.")
+    artwork = [ASSET_DIR.parent.parent / "res" / "drawable" / f"gita_chapter_{chapter:02d}.xml"
+               for chapter in range(1, 19)]
+    missing_artwork = [path.name for path in artwork if not path.is_file()]
+    if missing_artwork:
+        fail(f"missing chapter artwork: {missing_artwork}")
+    artwork_contents = [path.read_text(encoding="utf-8") for path in artwork]
+    if len(set(artwork_contents)) != 18:
+        fail("each chapter must have a distinct illustration asset")
+
+    search_screen = ROOT / "app/src/main/java/com/sanskritisathi/app/GitaSearchActivity.java"
+    if not search_screen.is_file():
+        fail("offline Gita search activity is missing")
+    reader_source = (ROOT / "app/src/main/java/com/sanskritisathi/app/GitaVerseReaderActivity.java").read_text(encoding="utf-8")
+    if "GitaNotes" not in reader_source or "editCurrentNote" not in reader_source:
+        fail("verse-level personal notes are not wired into the reader")
+
+    print("PASS: 18 chapters, 700 canonical verse keys, and 18 distinct chapter illustrations validated.")
     print("Verified populated fields:", coverage)
     print("Missing translations/explanations remain blank and are rendered as unavailable.")
 
