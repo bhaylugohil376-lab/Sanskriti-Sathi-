@@ -18,7 +18,7 @@ public class GitaActivity extends AppCompatActivity {
     private GitaAdapter adapter;
     private ArrayList<Gita> chapters;
     private TextView headerTitle, headerSubtitle;
-    private Button favoritesButton;
+    private Button favoritesButton, searchButton;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,6 +39,9 @@ public class GitaActivity extends AppCompatActivity {
         headerTitle = findViewById(R.id.gitaHeaderTitle);
         headerSubtitle = findViewById(R.id.gitaHeaderSubtitle);
         favoritesButton = findViewById(R.id.gitaFavoritesButton);
+        searchButton = findViewById(R.id.gitaSearchButton);
+        searchButton.setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, GitaSearchActivity.class)));
         favoritesButton.setOnClickListener(v ->
                 startActivity(new android.content.Intent(this, GitaFavoritesActivity.class)));
         renderHeader(savedLanguage);
@@ -65,18 +68,22 @@ public class GitaActivity extends AppCompatActivity {
     private void renderHeader(int language) {
         if (headerTitle == null || headerSubtitle == null || favoritesButton == null) return;
         if (language == 2) {
+            searchButton.setText("Search all verses");
             headerTitle.setText("The Bhagavad Gita");
             headerSubtitle.setText("18 chapters • 700 verses");
             favoritesButton.setText("★ Favorites");
         } else if (language == 3) {
+            searchButton.setText("બધા શ્લોક શોધો");
             headerTitle.setText("શ્રીમદ્ ભગવદ્ ગીતા");
             headerSubtitle.setText("18 અધ્યાય • 700 શ્લોક");
             favoritesButton.setText("★ મનપસંદ શ્લોક");
         } else if (language == 0) {
+            searchButton.setText("श्लोक खोजें");
             headerTitle.setText("श्रीमद्भगवद्गीता");
             headerSubtitle.setText("अष्टादश अध्याय • ७०० श्लोक");
             favoritesButton.setText("★ प्रिय श्लोक");
         } else {
+            searchButton.setText("श्लोक खोजें");
             headerTitle.setText("श्रीमद्भगवद्गीता");
             headerSubtitle.setText("१८ अध्याय • ७०० श्लोक");
             favoritesButton.setText("★ पसंदीदा श्लोक");
