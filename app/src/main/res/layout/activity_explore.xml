@@ -99,9 +99,14 @@
             android:elevation="2dp">
 
             <TextView
-                android:layout_width="30dp"
+                android:id="@+id/exploreSearchAction"
+                android:layout_width="36dp"
                 android:layout_height="match_parent"
                 android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Search Explore sections"
                 android:text="⌕"
                 android:textColor="#8B7164"
                 android:textSize="25sp" />
@@ -193,6 +198,19 @@
                     android:textColor="#3B2117" />
             </LinearLayout>
         </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/exploreNoResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="20dp"
+            android:gravity="center"
+            android:text="No matching sections found"
+            android:textColor="#8B7164"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="match_parent"
