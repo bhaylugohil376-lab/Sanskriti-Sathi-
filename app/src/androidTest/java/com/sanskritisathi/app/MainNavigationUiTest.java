@@ -117,6 +117,8 @@ public class MainNavigationUiTest {
         device.findObject(resource("readGitaVersesButton")).click();
         assertTrue("Reader did not open",
                 device.wait(Until.hasObject(resource("gitaNoteButton")), 8000));
+        new UiScrollable(new UiSelector().scrollable(true))
+                .scrollIntoView(new UiSelector().resourceId(PACKAGE + ":id/gitaNoteButton"));
         device.findObject(resource("gitaNoteButton")).click();
         assertTrue("Note editor did not open",
                 device.wait(Until.hasObject(By.text("Save")), 4000));
