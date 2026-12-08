@@ -75,7 +75,7 @@ public class Gita {
     public String getSanskritName() { return sanskritName; }
     public String getEnglishName() { return englishName; }
     public String getSummary(int language) {
-        if (language == 0) return "मूल संस्कृत श्लोक इस अध्याय के पाठ में उपलब्ध हैं।";
+        if (language == 0) return "अस्य अध्यायस्य मूलसंस्कृतश्लोकाः पाठे उपलभ्यन्ते।";
         if (language == 1) return summaryHi;
         if (language == 2) return summaryEn;
         return summaryGu;
