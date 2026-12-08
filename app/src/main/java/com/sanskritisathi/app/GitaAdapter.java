@@ -34,11 +34,19 @@ public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder
 
     @Override public void onBindViewHolder(@NonNull GitaViewHolder holder, int position) {
         Gita chapter = chapters.get(position);
-        String chapterLabel = language == 2 ? "Chapter " + chapter.getChapterNumber()
-                : language == 3 ? "અધ્યાય " + chapter.getChapterNumber()
-                : "अध्याय " + chapter.getChapterNumber();
-        holder.chapter.setText(chapterLabel + "  •  " + chapter.getVerseCount()
-                + (language == 2 ? " verses" : " श्लोक"));
+        String chapterLabel;
+        String verseLabel;
+        if (language == 2) {
+            chapterLabel = "Chapter " + chapter.getChapterNumber();
+            verseLabel = "verses";
+        } else if (language == 3) {
+            chapterLabel = "અધ્યાય " + chapter.getChapterNumber();
+            verseLabel = "શ્લોક";
+        } else {
+            chapterLabel = "अध्याय " + chapter.getChapterNumber();
+            verseLabel = "श्लोक";
+        }
+        holder.chapter.setText(chapterLabel + "  •  " + chapter.getVerseCount() + " " + verseLabel);
         holder.title.setText(chapter.getDisplayName(language));
         holder.introduction.setText(chapter.getSummary(language));
         holder.teachings.setVisibility(View.GONE);
