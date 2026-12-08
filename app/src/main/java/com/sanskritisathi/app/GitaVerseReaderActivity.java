@@ -287,9 +287,14 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     }
 
     private void updateFavoriteButton() {
-        if (favoriteButton != null && !verses.isEmpty()) {
-            favoriteButton.setText(isFavorite() ? "★ Saved" : "☆ Save");
-        }
+        if (favoriteButton == null || verses.isEmpty()) return;
+        boolean saved = isFavorite();
+        int lang = language == null ? 0 : language.getSelectedItemPosition();
+        String label;
+        if (lang == 2) label = saved ? "★ Saved" : "☆ Save";
+        else if (lang == 3) label = saved ? "★ સાચવ્યું" : "☆ સાચવો";
+        else label = saved ? "★ सहेजा गया" : "☆ सहेजें";
+        favoriteButton.setText(label);
     }
 
     private void toggleFavorite() {
@@ -298,7 +303,11 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         getSharedPreferences("GitaFavorites", MODE_PRIVATE).edit()
                 .putBoolean(favoriteKey(), saved).apply();
         updateFavoriteButton();
-        Toast.makeText(this, saved ? "Favorite saved" : "Favorite removed",
+        int lang = language.getSelectedItemPosition();
+        String message = lang == 2 ? (saved ? "Favorite saved" : "Favorite removed")
+                : lang == 3 ? (saved ? "મનપસંદમાં સાચવ્યું" : "મનપસંદમાંથી દૂર કર્યું")
+                : (saved ? "पसंदीदा में सहेजा गया" : "पसंदीदा से हटाया गया");
+        Toast.makeText(this, message,
                 Toast.LENGTH_SHORT).show();
     }
 
@@ -314,7 +323,9 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, shareText);
-        startActivity(Intent.createChooser(intent, "Share Gita verse"));
+        String chooserTitle = lang == 2 ? "Share Gita verse"
+                : lang == 3 ? "ગીતા શ્લોક શેર કરો" : "गीता श्लोक साझा करें";
+        startActivity(Intent.createChooser(intent, chooserTitle));
     }
 
     private void speakCurrentVerse() {
