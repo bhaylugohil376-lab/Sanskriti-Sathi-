@@ -13,60 +13,53 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder> {
-
     private final Context context;
-    private final ArrayList<Gita> gitaList;
+    private final ArrayList<Gita> chapters;
+    private int language = 0;
 
-    public GitaAdapter(Context context, ArrayList<Gita> gitaList) {
+    public GitaAdapter(Context context, ArrayList<Gita> chapters) {
         this.context = context;
-        this.gitaList = gitaList;
+        this.chapters = chapters;
     }
 
-    @NonNull
-    @Override
+    public void setLanguage(int selectedLanguage) {
+        language = Math.max(0, Math.min(3, selectedLanguage));
+        notifyDataSetChanged();
+    }
+
+    @NonNull @Override
     public GitaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.item_gita, parent, false);
-        return new GitaViewHolder(view);
+        return new GitaViewHolder(LayoutInflater.from(context).inflate(R.layout.item_gita, parent, false));
     }
 
-    @Override
-    public void onBindViewHolder(@NonNull GitaViewHolder holder, int position) {
-        Gita gita = gitaList.get(position);
-        String chapterLabel = gita.getChapter();
-        if (gita.getVerseCount() > 0) {
-            chapterLabel += "  •  " + gita.getVerseCount() + " श्लोक";
-        }
-        holder.chapter.setText(chapterLabel);
-        holder.title.setText(gita.getTitle());
-        holder.introduction.setText("परिचय\n" + gita.getIntroduction());
-        holder.teachings.setText("मुख्य शिक्षाएँ\n" + gita.getTeachings());
-        holder.explanation.setText("सरल व्याख्या\n" + gita.getExplanation());
+    @Override public void onBindViewHolder(@NonNull GitaViewHolder holder, int position) {
+        Gita chapter = chapters.get(position);
+        String chapterLabel = language == 2 ? "Chapter " + chapter.getChapterNumber()
+                : language == 3 ? "અધ્યાય " + chapter.getChapterNumber()
+                : "अध्याय " + chapter.getChapterNumber();
+        holder.chapter.setText(chapterLabel + "  •  " + chapter.getVerseCount()
+                + (language == 2 ? " verses" : " श्लोक"));
+        holder.title.setText(chapter.getDisplayName(language));
+        holder.introduction.setText(chapter.getSummary(language));
+        holder.teachings.setVisibility(View.GONE);
+        holder.explanation.setVisibility(View.GONE);
 
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(context, GitaDetailActivity.class);
-            intent.putExtra(GitaDetailActivity.EXTRA_CHAPTER_NUMBER, gita.getChapterNumber());
-            intent.putExtra(GitaDetailActivity.EXTRA_CHAPTER, gita.getChapter());
-            intent.putExtra(GitaDetailActivity.EXTRA_TITLE, gita.getTitle());
-            intent.putExtra(GitaDetailActivity.EXTRA_INTRODUCTION, gita.getIntroduction());
-            intent.putExtra(GitaDetailActivity.EXTRA_TEACHINGS, gita.getTeachings());
-            intent.putExtra(GitaDetailActivity.EXTRA_EXPLANATION, gita.getExplanation());
+            intent.putExtra(GitaDetailActivity.EXTRA_CHAPTER_NUMBER, chapter.getChapterNumber());
+            intent.putExtra(GitaDetailActivity.EXTRA_CHAPTER, chapterLabel);
+            intent.putExtra(GitaDetailActivity.EXTRA_TITLE, chapter.getDisplayName(language));
+            intent.putExtra(GitaDetailActivity.EXTRA_INTRODUCTION, chapter.getSummary(language));
+            intent.putExtra(GitaDetailActivity.EXTRA_LANGUAGE, language);
             context.startActivity(intent);
         });
     }
 
-    @Override
-    public int getItemCount() {
-        return gitaList == null ? 0 : gitaList.size();
-    }
+    @Override public int getItemCount() { return chapters == null ? 0 : chapters.size(); }
 
-    public static class GitaViewHolder extends RecyclerView.ViewHolder {
-        TextView chapter;
-        TextView title;
-        TextView introduction;
-        TextView teachings;
-        TextView explanation;
-
-        public GitaViewHolder(@NonNull View itemView) {
+    static class GitaViewHolder extends RecyclerView.ViewHolder {
+        final TextView chapter, title, introduction, teachings, explanation;
+        GitaViewHolder(@NonNull View itemView) {
             super(itemView);
             chapter = itemView.findViewById(R.id.gitaChapter);
             title = itemView.findViewById(R.id.gitaTitle);
