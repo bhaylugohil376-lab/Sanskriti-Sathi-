@@ -96,6 +96,32 @@ public class MainNavigationUiTest {
     }
 
     @Test
+    public void gitaSearchAndVerseNotesOpen() throws Exception {
+        device.findObject(resource("exploreNavButton")).click();
+        assertTrue("Explore did not open",
+                device.wait(Until.hasObject(resource("categoryKnowledge")), 8000));
+        device.findObject(resource("categoryKnowledge")).click();
+        assertTrue("Gita home did not open",
+                device.wait(Until.hasObject(resource("gitaSearchButton")), 8000));
+        device.findObject(resource("gitaSearchButton")).click();
+        assertTrue("Gita search screen did not open",
+                device.wait(Until.hasObject(resource("gitaSearchInput")), 8000));
+        device.findObject(resource("gitaSearchInput")).setText("2.47");
+        assertTrue("Search result was not rendered",
+                device.wait(Until.hasObject(By.textContains("2.47")), 8000));
+        device.pressBack();
+        assertTrue("Gita home was not restored",
+                device.wait(Until.hasObject(resource("gitaRecyclerView")), 8000));
+        device.findObject(resource("gitaChapter")).click();
+        device.findObject(resource("readGitaVersesButton")).click();
+        assertTrue("Reader did not open",
+                device.wait(Until.hasObject(resource("gitaNoteButton")), 8000));
+        device.findObject(resource("gitaNoteButton")).click();
+        assertTrue("Note editor did not open",
+                device.wait(Until.hasObject(By.text("Save")), 4000));
+    }
+
+    @Test
     public void storyAndKnowledgeSectionsOpen() throws Exception {
         tapAndVerify("yourStoryButton", "galleryButton");
         tapAndVerify("templeStoryButton", "templeRecyclerView");
