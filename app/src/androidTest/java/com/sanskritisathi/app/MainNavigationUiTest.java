@@ -109,7 +109,7 @@ public class MainNavigationUiTest {
                 device.wait(Until.hasObject(resource("gitaSearchInput")), 8000));
         device.findObject(resource("gitaSearchInput")).setText("47");
         assertTrue("Search result was not rendered",
-                device.wait(Until.hasObject(By.textContains("श्लोक 47")), 8000));
+                device.wait(Until.hasObject(By.textContains("कर्मण्येवाधिकारस्ते")), 8000));
         device.pressBack();
         assertTrue("Gita home was not restored",
                 device.wait(Until.hasObject(resource("gitaRecyclerView")), 8000));
