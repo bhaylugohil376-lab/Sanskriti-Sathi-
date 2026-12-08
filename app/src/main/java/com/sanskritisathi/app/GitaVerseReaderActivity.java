@@ -79,8 +79,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         language.setId(R.id.gitaLanguageSpinner);
         language.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
                 new String[]{"संस्कृत", "हिन्दी", "English", "ગુજરાતી"}));
-        int savedLanguage = getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE)
-                .getInt("language_position", 0);
+        int savedLanguage = getSharedPreferences("SanskritiSathiPrefs", MODE_PRIVATE)
+                .getInt("gita_language", 0);
         language.setSelection(Math.max(0, Math.min(3, savedLanguage)), false);
         root.addView(language, new LinearLayout.LayoutParams(-1, dp(48)));
         addSectionLabel(root, "मूल संस्कृत श्लोक");
@@ -124,8 +124,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         next.setOnClickListener(v -> step(1));
         language.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(android.widget.AdapterView<?> p, View v, int pos, long id) {
-                getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE).edit()
-                        .putInt("language_position", pos).apply();
+                getSharedPreferences("SanskritiSathiPrefs", MODE_PRIVATE).edit()
+                        .putInt("gita_language", pos).apply();
                 render();
             }
             @Override public void onNothingSelected(android.widget.AdapterView<?> p) { }
