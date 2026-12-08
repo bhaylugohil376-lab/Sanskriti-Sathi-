@@ -56,12 +56,23 @@ public class GitaSavedActivity extends AppCompatActivity {
         worker.execute(() -> {
             JSONArray all = new JSONArray();
             String error = null;
-            try (InputStream in = getAssets().open("gita/gita_verses.json");
-                 ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-                byte[] buffer = new byte[16384];
-                int count;
-                while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
-                all = new JSONArray(out.toString(StandardCharsets.UTF_8.name()));
+            try {
+                for (int chapter = 1; chapter <= 18; chapter++) {
+                    String assetName = String.format(java.util.Locale.ROOT,
+                            "gita/chapter_%02d.json", chapter);
+                    try (InputStream in = getAssets().open(assetName);
+                         ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                        byte[] buffer = new byte[8192];
+                        int count;
+                        while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+                        JSONArray chapterData = new JSONArray(out.toString(StandardCharsets.UTF_8.name()));
+                        String validation = GitaContentValidator.validateChapter(chapterData, chapter);
+                        if (validation != null) throw new IllegalStateException(validation);
+                        for (int i = 0; i < chapterData.length(); i++) all.put(chapterData.getJSONObject(i));
+                    }
+                }
+                String validation = GitaContentValidator.validate(all);
+                if (validation != null) throw new IllegalStateException(validation);
             } catch (Exception e) { error = e.getMessage(); }
             JSONArray data = all;
             String failure = error;
