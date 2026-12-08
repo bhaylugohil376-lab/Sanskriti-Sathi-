@@ -559,73 +559,7 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
                     View.GONE
             );
 
-            if (url.startsWith("b2://")) {
-
-                final String fileName =
-                        url.substring("b2://".length());
-
-                B2MediaHelper.resolveUrl(
-                        itemView.getContext(),
-                        fileName,
-                        new B2MediaHelper.UrlCallback() {
-
-                            @Override
-                            public void onSuccess(
-                                    String resolvedUrl
-                            ) {
-
-                                if (currentReel == null
-                                        || !url.equals(
-                                        currentReel.getVideoUrl()
-                                )) {
-
-                                    return;
-                                }
-
-                                prepareResolvedUrl(
-                                        resolvedUrl == null
-                                                ? ""
-                                                : resolvedUrl.trim()
-                                );
-                            }
-
-                            @Override
-                            public void onError(
-                                    String message
-                            ) {
-
-                                playbackProgress.setVisibility(
-                                        View.GONE
-                                );
-
-                                showError(message);
-                            }
-                        }
-                );
-
-                return;
-            }
-
-            String playbackUrl = url;
-
-            String token =
-                    SupabaseAuthManager.getAccessToken(
-                            itemView.getContext()
-                    );
-
-            if (!TextUtils.isEmpty(token)
-                    && playbackUrl.contains(
-                    "/storage/v1/object/public/"
-            )) {
-
-                playbackUrl =
-                        playbackUrl.replace(
-                                "/storage/v1/object/public/",
-                                "/storage/v1/object/"
-                        );
-            }
-
-            prepareResolvedUrl(playbackUrl);
+            prepareResolvedUrl(url);
         }
 
         @OptIn(markerClass = UnstableApi.class)

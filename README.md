@@ -33,8 +33,7 @@ About / App Info
 Backend
 Supabase authentication/database remains configured through SupabaseConfig.
 Firebase dependencies and Firebase-backed Java code are not present in this project snapshot.
-Existing Backblaze B2 media flow is retained through the existing Supabase Edge Function bright-action for profile media.
-Reels currently use the existing reels Supabase Storage path in ReelSupabaseHelper. To make reel video storage B2-only, the deployed bright-action Edge Function must expose a B2 video upload/download contract; this project does not contain that server-side function source.
+All app media is stored in Supabase Storage. Reels use the public `reels` bucket, profile photos use `avatars`, and Posts/Stories use their dedicated Supabase Storage buckets. No Backblaze B2 integration is used.
 Reels
 Vertical RecyclerView + PagerSnapHelper.
 Media3 / ExoPlayer.
@@ -44,9 +43,9 @@ Detailed playback errors in Logcat.
 Like, comment, share and delete actions.
 Build note
 The supplied project does not include the Gradle wrapper executable/JAR. Open it in Android Studio and let Android Studio regenerate/sync the Gradle wrapper before building.
-Final Reel/B2 build notes
+Media storage notes
 Reel.java uses Gson @SerializedName; Gson is included in app/build.gradle.
-Reel video records use b2://... references and are resolved through the Supabase b2-media Edge Function before ExoPlayer playback.
-The APK must have the b2-media Edge Function deployed with B2_APPLICATION_KEY_ID, B2_APPLICATION_KEY, B2_BUCKET_ID, and B2_BUCKET_NAME configured.
+Reel videos are uploaded directly to Supabase Storage and public Storage URLs are stored in `public.reels.video_url`.
+Profile photos are uploaded to the `avatars` bucket; Posts and Stories use their Supabase Storage buckets.
 SupabaseConfig is intentionally unchanged.
 Android Studio can import the project and sync Gradle normally.

@@ -56,7 +56,7 @@ public class MyProfileActivity extends AppCompatActivity {
     private ImageButton reelsTab;
     private ImageButton savedTab;
 
-    private String profileImageFileName = "";
+    private String profileImageUrl = "";
 
     private boolean profilePhotoLoaded = false;
     private boolean loadingProfile = false;
@@ -462,7 +462,7 @@ public class MyProfileActivity extends AppCompatActivity {
                             ""
                     );
 
-            profileImageFileName =
+            profileImageUrl =
                     profile.optString(
                             "profile_image_url",
                             ""
@@ -503,11 +503,11 @@ public class MyProfileActivity extends AppCompatActivity {
             }
 
             if (!TextUtils.isEmpty(
-                    profileImageFileName
+                    profileImageUrl
             )) {
 
-                fetchAndDisplayB2Image(
-                        profileImageFileName
+                fetchAndDisplayProfileImage(
+                        profileImageUrl
                 );
 
             } else {
@@ -535,281 +535,36 @@ public class MyProfileActivity extends AppCompatActivity {
         }
     }
 
-    private void fetchAndDisplayB2Image(
-            String photoFileName
-    ) {
-
-        if (TextUtils.isEmpty(photoFileName)) {
-            return;
-        }
-
-        final String accessToken =
-                SupabaseAuthManager.getAccessToken(this);
-
-        if (TextUtils.isEmpty(accessToken)) {
+    private void fetchAndDisplayProfileImage(String photoUrl) {
+        if (TextUtils.isEmpty(photoUrl)
+                || !(photoUrl.startsWith("https://") || photoUrl.startsWith("http://"))) {
+            showDefaultProfileImage();
             return;
         }
 
         new Thread(() -> {
-
             HttpURLConnection connection = null;
-            HttpURLConnection imageConnection = null;
-
             try {
-
-                String endpoint =
-                        SupabaseConfig.PROJECT_URL
-                                + "/functions/v1/bright-action";
-
-                JSONObject request =
-                        new JSONObject();
-
-                request.put(
-                        "action",
-                        "get_profile_photo"
-                );
-
-                request.put(
-                        "fileName",
-                        photoFileName
-                );
-
-                URL url =
-                        new URL(endpoint);
-
-                connection =
-                        (HttpURLConnection)
-                                url.openConnection();
-
-                connection.setRequestMethod("POST");
-
-                connection.setDoOutput(true);
-                connection.setUseCaches(false);
-
-                connection.setConnectTimeout(30000);
-                connection.setReadTimeout(60000);
-
-                connection.setRequestProperty(
-                        "Content-Type",
-                        "application/json; charset=UTF-8"
-                );
-
-                connection.setRequestProperty(
-                        "Accept",
-                        "application/json, image/*"
-                );
-
-                connection.setRequestProperty(
-                        "apikey",
-                        SupabaseConfig.PUBLISHABLE_KEY
-                );
-
-                connection.setRequestProperty(
-                        "Authorization",
-                        "Bearer " + accessToken
-                );
-
-                byte[] requestBytes =
-                        request.toString()
-                                .getBytes(
-                                        StandardCharsets.UTF_8
-                                );
-
-                connection.setFixedLengthStreamingMode(
-                        requestBytes.length
-                );
-
-                OutputStream output =
-                        connection.getOutputStream();
-
-                output.write(requestBytes);
-                output.flush();
-                output.close();
-
-                int responseCode =
-                        connection.getResponseCode();
-
-                String contentType =
-                        connection.getHeaderField(
-                                "Content-Type"
-                        );
-
-                if (responseCode < 200
-                        || responseCode >= 300) {
-
-                    String error =
-                            readResponse(
-                                    connection,
-                                    responseCode
-                            );
-
-                    throw new Exception(
-                            "Photo load failed HTTP "
-                                    + responseCode
-                                    + " "
-                                    + error
-                    );
+                connection = (HttpURLConnection) new URL(photoUrl).openConnection();
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(20000);
+                connection.setReadTimeout(30000);
+                int code = connection.getResponseCode();
+                if (code < 200 || code >= 300) {
+                    throw new Exception("Profile image load failed: HTTP " + code);
                 }
-
-                /*
-                 * Direct image response.
-                 */
-                if (contentType != null
-                        && contentType
-                        .toLowerCase()
-                        .startsWith("image/")) {
-
-                    InputStream input =
-                            connection.getInputStream();
-
-                    Bitmap bitmap =
-                            BitmapFactory.decodeStream(
-                                    input
-                            );
-
-                    input.close();
-
-                    if (bitmap == null) {
-
-                        throw new Exception(
-                                "Image decode failed"
-                        );
-                    }
-
-                    final Bitmap finalBitmap =
-                            bitmap;
-
-                    runOnUiThread(() ->
-                            setProfileBitmap(finalBitmap)
-                    );
-
-                    return;
+                Bitmap bitmap;
+                try (InputStream input = connection.getInputStream()) {
+                    bitmap = BitmapFactory.decodeStream(input);
                 }
-
-                /*
-                 * JSON response.
-                 */
-                String jsonResponse =
-                        readResponse(
-                                connection,
-                                responseCode
-                        );
-
-                JSONObject result =
-                        new JSONObject(jsonResponse);
-
-                if (!result.optBoolean(
-                        "success",
-                        false
-                )) {
-
-                    throw new Exception(
-                            "Photo authorization failed"
-                    );
-                }
-
-                String downloadUrl =
-                        result.optString(
-                                "downloadUrl",
-                                ""
-                        );
-
-                String authorizationToken =
-                        result.optString(
-                                "authorizationToken",
-                                ""
-                        );
-
-                if (TextUtils.isEmpty(downloadUrl)
-                        || TextUtils.isEmpty(
-                        authorizationToken
-                )) {
-
-                    throw new Exception(
-                            "Photo URL/token missing"
-                    );
-                }
-
-                URL imageUrl =
-                        new URL(downloadUrl);
-
-                imageConnection =
-                        (HttpURLConnection)
-                                imageUrl.openConnection();
-
-                imageConnection.setRequestMethod(
-                        "GET"
-                );
-
-                imageConnection.setUseCaches(false);
-
-                imageConnection.setConnectTimeout(
-                        30000
-                );
-
-                imageConnection.setReadTimeout(
-                        60000
-                );
-
-                imageConnection.setRequestProperty(
-                        "Authorization",
-                        authorizationToken
-                );
-
-                int imageResponseCode =
-                        imageConnection.getResponseCode();
-
-                if (imageResponseCode < 200
-                        || imageResponseCode >= 300) {
-
-                    throw new Exception(
-                            "B2 image download failed HTTP "
-                                    + imageResponseCode
-                    );
-                }
-
-                InputStream imageInput =
-                        imageConnection.getInputStream();
-
-                Bitmap bitmap =
-                        BitmapFactory.decodeStream(
-                                imageInput
-                        );
-
-                imageInput.close();
-
-                if (bitmap == null) {
-
-                    throw new Exception(
-                            "B2 image decode failed"
-                    );
-                }
-
-                final Bitmap finalBitmap =
-                        bitmap;
-
-                runOnUiThread(() ->
-                        setProfileBitmap(finalBitmap)
-                );
-
+                if (bitmap == null) throw new Exception("Profile image decode failed");
+                final Bitmap loadedBitmap = bitmap;
+                runOnUiThread(() -> setProfileBitmap(loadedBitmap));
             } catch (Exception e) {
-
-                runOnUiThread(() -> {
-
-                    profilePhotoLoaded = false;
-                });
-
+                runOnUiThread(this::showDefaultProfileImage);
             } finally {
-
-                if (imageConnection != null) {
-                    imageConnection.disconnect();
-                }
-
-                if (connection != null) {
-                    connection.disconnect();
-                }
+                if (connection != null) connection.disconnect();
             }
-
         }).start();
     }
 

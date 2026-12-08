@@ -29,13 +29,12 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.Base64;
 
 public class ProfileActivity extends AppCompatActivity {
 
     private static final int PICK_PROFILE_PHOTO = 1001;
 
-    // Maximum compressed image size sent to Edge Function
+    // Maximum compressed image size sent to Supabase Storage
     private static final int MAX_IMAGE_BYTES = 600 * 1024;
 
     private EditText nameInput;
@@ -54,8 +53,8 @@ public class ProfileActivity extends AppCompatActivity {
     private boolean loadingProfile = false;
     private boolean uploadingPhoto = false;
 
-    // This stores the B2 file name, NOT a public URL.
-    private String profileImageFileName = "";
+    // Public URL of the image stored in Supabase Storage.
+    private String profileImageUrl = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -186,719 +185,180 @@ public class ProfileActivity extends AppCompatActivity {
 
         /*
          * Important:
-         * Don't permanently replace the current B2 photo before
-         * upload + DB save succeeds.
+         * Don't replace the current photo until Storage upload and DB save succeed.
          */
         uploadProfilePhoto(imageUri);
     }
 
     // ---------------------------------------------------------
-    // B2 UPLOAD
+    // SUPABASE STORAGE UPLOAD
     // ---------------------------------------------------------
 
     private void uploadProfilePhoto(Uri imageUri) {
 
-        if (uploadingPhoto) {
-            return;
-        }
+        if (uploadingPhoto) return;
 
-        String userId =
-                SupabaseAuthManager.getUserId(this);
-
-        String accessToken =
-                SupabaseAuthManager.getAccessToken(this);
-
-        if (TextUtils.isEmpty(userId)
-                || TextUtils.isEmpty(accessToken)) {
-
-            Toast.makeText(
-                    this,
-                    "Login session nahi mili",
-                    Toast.LENGTH_SHORT
-            ).show();
-
+        String userId = SupabaseAuthManager.getUserId(this);
+        String accessToken = SupabaseAuthManager.getAccessToken(this);
+        if (TextUtils.isEmpty(userId) || TextUtils.isEmpty(accessToken)) {
+            Toast.makeText(this, "Login session nahi mili", Toast.LENGTH_SHORT).show();
             return;
         }
 
         uploadingPhoto = true;
-
-        if (changePhotoButton != null) {
-            changePhotoButton.setEnabled(false);
-        }
-
-        Toast.makeText(
-                this,
-                "Photo upload ho rahi hai...",
-                Toast.LENGTH_SHORT
-        ).show();
+        if (changePhotoButton != null) changePhotoButton.setEnabled(false);
+        Toast.makeText(this, "Photo upload ho rahi hai...", Toast.LENGTH_SHORT).show();
 
         new Thread(() -> {
-
-            HttpURLConnection connection = null;
-
+            HttpURLConnection uploadConnection = null;
+            HttpURLConnection profileConnection = null;
+            String storagePath = null;
             try {
+                byte[] imageBytes = compressProfileImage(imageUri);
+                String fileName = "profile_" + java.util.UUID.randomUUID() + ".jpg";
+                storagePath = userId + "/" + fileName;
+                String encodedPath = URLEncoder.encode(userId, "UTF-8")
+                        + "/" + URLEncoder.encode(fileName, "UTF-8");
 
-                // 1. Compress image <= 600 KB
-                byte[] imageBytes =
-                        compressProfileImage(imageUri);
+                String uploadEndpoint = SupabaseConfig.PROJECT_URL
+                        + "/storage/v1/object/avatars/" + encodedPath;
+                uploadConnection = (HttpURLConnection) new URL(uploadEndpoint).openConnection();
+                uploadConnection.setRequestMethod("POST");
+                uploadConnection.setDoOutput(true);
+                uploadConnection.setConnectTimeout(30000);
+                uploadConnection.setReadTimeout(90000);
+                uploadConnection.setFixedLengthStreamingMode(imageBytes.length);
+                uploadConnection.setRequestProperty("apikey", SupabaseConfig.PUBLISHABLE_KEY);
+                uploadConnection.setRequestProperty("Authorization", "Bearer " + accessToken);
+                uploadConnection.setRequestProperty("Content-Type", "image/jpeg");
+                uploadConnection.setRequestProperty("x-upsert", "false");
 
-                // 2. Convert to Base64
-                String base64 =
-                        Base64.getEncoder()
-                                .encodeToString(imageBytes);
-
-                // 3. Unique B2 filename
-                String fileName =
-                        "profile_"
-                                + userId
-                                + "_"
-                                + System.currentTimeMillis()
-                                + ".jpg";
-
-                JSONObject body =
-                        new JSONObject();
-
-                body.put(
-                        "fileName",
-                        fileName
-                );
-
-                body.put(
-                        "fileBase64",
-                        base64
-                );
-
-                body.put(
-                        "folder",
-                        "photos"
-                );
-
-                body.put(
-                        "contentType",
-                        "image/jpeg"
-                );
-
-                // 4. Supabase Edge Function
-                URL url = new URL(
-                        SupabaseConfig.PROJECT_URL
-                                + "/functions/v1/bright-action"
-                );
-
-                connection =
-                        (HttpURLConnection)
-                                url.openConnection();
-
-                connection.setRequestMethod("POST");
-                connection.setDoOutput(true);
-                connection.setUseCaches(false);
-
-                connection.setConnectTimeout(30000);
-                connection.setReadTimeout(90000);
-
-                connection.setRequestProperty(
-                        "Content-Type",
-                        "application/json; charset=UTF-8"
-                );
-
-                connection.setRequestProperty(
-                        "Accept",
-                        "application/json"
-                );
-
-                connection.setRequestProperty(
-                        "Cache-Control",
-                        "no-cache"
-                );
-
-                connection.setRequestProperty(
-                        "apikey",
-                        SupabaseConfig.PUBLISHABLE_KEY
-                );
-
-                connection.setRequestProperty(
-                        "Authorization",
-                        "Bearer " + accessToken
-                );
-
-                byte[] bodyBytes =
-                        body.toString()
-                                .getBytes(
-                                        StandardCharsets.UTF_8
-                                );
-
-                connection.setFixedLengthStreamingMode(
-                        bodyBytes.length
-                );
-
-                OutputStream output =
-                        connection.getOutputStream();
-
-                output.write(bodyBytes);
-                output.flush();
-                output.close();
-
-                int responseCode =
-                        connection.getResponseCode();
-
-                String response =
-                        readResponse(
-                                connection,
-                                responseCode
-                        );
-
-                if (responseCode < 200
-                        || responseCode >= 300) {
-
-                    throw new Exception(
-                            formatHttpError(
-                                    responseCode,
-                                    response
-                            )
-                    );
+                try (OutputStream output = uploadConnection.getOutputStream()) {
+                    output.write(imageBytes);
+                    output.flush();
                 }
 
-                JSONObject result;
-
-                try {
-                    result = new JSONObject(response);
-                } catch (Exception e) {
-
-                    throw new Exception(
-                            "B2 response JSON invalid.\n"
-                                    + limitForToast(response)
-                    );
+                int uploadCode = uploadConnection.getResponseCode();
+                String uploadResponse = readResponse(uploadConnection, uploadCode);
+                if (uploadCode < 200 || uploadCode >= 300) {
+                    throw new Exception("Supabase Storage upload failed: HTTP "
+                            + uploadCode + " " + limitForToast(uploadResponse));
                 }
 
-                boolean success =
-                        result.optBoolean(
-                                "success",
-                                false
-                        );
+                String publicUrl = SupabaseConfig.PROJECT_URL
+                        + "/storage/v1/object/public/avatars/" + encodedPath;
+                JSONObject body = new JSONObject();
+                body.put("profile_image_url", publicUrl);
 
-                if (!success) {
+                String profileEndpoint = SupabaseConfig.PROJECT_URL
+                        + "/rest/v1/profiles?id=eq."
+                        + URLEncoder.encode(userId, "UTF-8");
+                profileConnection = (HttpURLConnection) new URL(profileEndpoint).openConnection();
+                profileConnection.setRequestMethod("PATCH");
+                profileConnection.setDoOutput(true);
+                profileConnection.setConnectTimeout(15000);
+                profileConnection.setReadTimeout(20000);
+                profileConnection.setRequestProperty("apikey", SupabaseConfig.PUBLISHABLE_KEY);
+                profileConnection.setRequestProperty("Authorization", "Bearer " + accessToken);
+                profileConnection.setRequestProperty("Content-Type", "application/json");
+                profileConnection.setRequestProperty("Prefer", "return=minimal");
 
-                    throw new Exception(
-                            formatB2Error(
-                                    responseCode,
-                                    result,
-                                    response
-                            )
-                    );
+                try (OutputStream output = profileConnection.getOutputStream()) {
+                    output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+                    output.flush();
                 }
 
-                String fileNameFromB2 =
-                        result.optString(
-                                "fileName",
-                                ""
-                        );
-
-                if (TextUtils.isEmpty(
-                        fileNameFromB2
-                )) {
-
-                    throw new Exception(
-                            "B2 fileName missing.\n"
-                                    + limitForToast(response)
-                    );
+                int profileCode = profileConnection.getResponseCode();
+                String profileResponse = readResponse(profileConnection, profileCode);
+                if (profileCode < 200 || profileCode >= 300) {
+                    throw new Exception("Profile photo URL save failed: HTTP "
+                            + profileCode + " " + limitForToast(profileResponse));
                 }
 
-                // B2 filename received successfully
-                saveProfileImageReference(
-                        fileNameFromB2
-                );
-
-            } catch (Exception e) {
-
+                final String savedUrl = publicUrl;
                 runOnUiThread(() -> {
-
+                    profileImageUrl = savedUrl;
                     uploadingPhoto = false;
                     enablePhotoButton();
-
-                    showUploadErrorDialog(
-                            "Photo upload failed",
-                            safeMessage(e)
-                    );
+                    Toast.makeText(ProfileActivity.this,
+                            "Profile photo save ho gayi", Toast.LENGTH_SHORT).show();
+                    fetchAndDisplayProfileImage(savedUrl);
                 });
-
-            } finally {
-
-                if (connection != null) {
-                    connection.disconnect();
+            } catch (Exception e) {
+                if (!TextUtils.isEmpty(storagePath)) {
+                    deleteProfileStorageObject(storagePath, accessToken);
                 }
+                runOnUiThread(() -> {
+                    uploadingPhoto = false;
+                    enablePhotoButton();
+                    showUploadErrorDialog("Photo upload failed", safeMessage(e));
+                });
+            } finally {
+                if (uploadConnection != null) uploadConnection.disconnect();
+                if (profileConnection != null) profileConnection.disconnect();
             }
-
         }).start();
     }
 
-    // ---------------------------------------------------------
-    // SAVE B2 FILE NAME INTO SUPABASE PROFILE
-    // ---------------------------------------------------------
-
-    private void saveProfileImageReference(
-            String fileName
-    ) {
-
-        String userId =
-                SupabaseAuthManager.getUserId(this);
-
-        String accessToken =
-                SupabaseAuthManager.getAccessToken(this);
-
-        if (TextUtils.isEmpty(userId)
-                || TextUtils.isEmpty(accessToken)) {
-
-            runOnUiThread(() -> {
-
-                uploadingPhoto = false;
-                enablePhotoButton();
-
-                Toast.makeText(
-                        this,
-                        "Login session nahi mili",
-                        Toast.LENGTH_LONG
-                ).show();
-            });
-
-            return;
+    private void deleteProfileStorageObject(String storagePath, String accessToken) {
+        HttpURLConnection connection = null;
+        try {
+            String[] parts = storagePath.split("/", 2);
+            String endpoint = SupabaseConfig.PROJECT_URL
+                    + "/storage/v1/object/avatars/"
+                    + URLEncoder.encode(parts[0], "UTF-8") + "/"
+                    + URLEncoder.encode(parts[1], "UTF-8");
+            connection = (HttpURLConnection) new URL(endpoint).openConnection();
+            connection.setRequestMethod("DELETE");
+            connection.setConnectTimeout(10000);
+            connection.setReadTimeout(10000);
+            connection.setRequestProperty("apikey", SupabaseConfig.PUBLISHABLE_KEY);
+            connection.setRequestProperty("Authorization", "Bearer " + accessToken);
+            connection.getResponseCode();
+        } catch (Exception ignored) {
+        } finally {
+            if (connection != null) connection.disconnect();
         }
-
-        new Thread(() -> {
-
-            HttpURLConnection connection = null;
-
-            try {
-
-                JSONObject body =
-                        new JSONObject();
-
-                /*
-                 * Important:
-                 * profile_image_url contains the B2 filename,
-                 * not a public URL.
-                 */
-                body.put(
-                        "profile_image_url",
-                        fileName
-                );
-
-                String endpoint =
-                        SupabaseConfig.PROJECT_URL
-                                + "/rest/v1/profiles"
-                                + "?id=eq."
-                                + URLEncoder.encode(
-                                        userId,
-                                        "UTF-8"
-                                );
-
-                URL url =
-                        new URL(endpoint);
-
-                connection =
-                        (HttpURLConnection)
-                                url.openConnection();
-
-                connection.setRequestMethod("PATCH");
-                connection.setDoOutput(true);
-                connection.setUseCaches(false);
-
-                connection.setConnectTimeout(15000);
-                connection.setReadTimeout(20000);
-
-                connection.setRequestProperty(
-                        "apikey",
-                        SupabaseConfig.PUBLISHABLE_KEY
-                );
-
-                connection.setRequestProperty(
-                        "Authorization",
-                        "Bearer " + accessToken
-                );
-
-                connection.setRequestProperty(
-                        "Content-Type",
-                        "application/json"
-                );
-
-                connection.setRequestProperty(
-                        "Accept",
-                        "application/json"
-                );
-
-                connection.setRequestProperty(
-                        "Prefer",
-                        "return=representation"
-                );
-
-                byte[] bytes =
-                        body.toString()
-                                .getBytes(
-                                        StandardCharsets.UTF_8
-                                );
-
-                OutputStream output =
-                        connection.getOutputStream();
-
-                output.write(bytes);
-                output.flush();
-                output.close();
-
-                int responseCode =
-                        connection.getResponseCode();
-
-                String response =
-                        readResponse(
-                                connection,
-                                responseCode
-                        );
-
-                if (responseCode < 200
-                        || responseCode >= 300) {
-
-                    throw new Exception(
-                            "Profile photo reference save failed:\n"
-                                    + formatHttpError(
-                                    responseCode,
-                                    response
-                            )
-                    );
-                }
-
-                // Only now consider the B2 photo saved.
-                profileImageFileName = fileName;
-
-                runOnUiThread(() -> {
-
-                    uploadingPhoto = false;
-                    enablePhotoButton();
-
-                    Toast.makeText(
-                            ProfileActivity.this,
-                            "Profile photo B2 me save ho gayi ✅",
-                            Toast.LENGTH_SHORT
-                    ).show();
-
-                    // Load the actual photo from B2.
-                    fetchAndDisplayB2Image(
-                            fileName
-                    );
-                });
-
-            } catch (Exception e) {
-
-                runOnUiThread(() -> {
-
-                    uploadingPhoto = false;
-                    enablePhotoButton();
-
-                    Toast.makeText(
-                            ProfileActivity.this,
-                            "Photo reference save failed:\n"
-                                    + safeMessage(e),
-                            Toast.LENGTH_LONG
-                    ).show();
-                });
-
-            } finally {
-
-                if (connection != null) {
-                    connection.disconnect();
-                }
-            }
-
-        }).start();
     }
 
     // ---------------------------------------------------------
-    // LOAD PRIVATE B2 IMAGE
+    // Profile photo URL is saved in the Supabase profile
     // ---------------------------------------------------------
 
-    private void fetchAndDisplayB2Image(
-            String photoFileName
-    ) {
 
-        if (TextUtils.isEmpty(photoFileName)) {
-            return;
-        }
 
-        final String accessToken =
-                SupabaseAuthManager.getAccessToken(this);
+    // ---------------------------------------------------------
+    // LOAD PROFILE IMAGE FROM SUPABASE STORAGE
+    // ---------------------------------------------------------
 
-        if (TextUtils.isEmpty(accessToken)) {
+    private void fetchAndDisplayProfileImage(String photoUrl) {
+        if (TextUtils.isEmpty(photoUrl)
+                || !(photoUrl.startsWith("https://") || photoUrl.startsWith("http://"))) {
             return;
         }
 
         new Thread(() -> {
-
             HttpURLConnection connection = null;
-            HttpURLConnection imageConnection = null;
-
             try {
-
-                String endpoint =
-                        SupabaseConfig.PROJECT_URL
-                                + "/functions/v1/bright-action";
-
-                JSONObject request =
-                        new JSONObject();
-
-                request.put(
-                        "action",
-                        "get_profile_photo"
-                );
-
-                request.put(
-                        "fileName",
-                        photoFileName
-                );
-
-                URL url =
-                        new URL(endpoint);
-
-                connection =
-                        (HttpURLConnection)
-                                url.openConnection();
-
-                connection.setRequestMethod("POST");
-                connection.setDoOutput(true);
-                connection.setUseCaches(false);
-
-                connection.setConnectTimeout(30000);
-                connection.setReadTimeout(60000);
-
-                connection.setRequestProperty(
-                        "Content-Type",
-                        "application/json; charset=UTF-8"
-                );
-
-                connection.setRequestProperty(
-                        "Accept",
-                        "application/json, image/*"
-                );
-
-                connection.setRequestProperty(
-                        "apikey",
-                        SupabaseConfig.PUBLISHABLE_KEY
-                );
-
-                connection.setRequestProperty(
-                        "Authorization",
-                        "Bearer " + accessToken
-                );
-
-                byte[] requestBytes =
-                        request.toString()
-                                .getBytes(
-                                        StandardCharsets.UTF_8
-                                );
-
-                connection.setFixedLengthStreamingMode(
-                        requestBytes.length
-                );
-
-                OutputStream output =
-                        connection.getOutputStream();
-
-                output.write(requestBytes);
-                output.flush();
-                output.close();
-
-                int responseCode =
-                        connection.getResponseCode();
-
-                String contentType =
-                        connection.getHeaderField(
-                                "Content-Type"
-                        );
-
-                if (responseCode < 200
-                        || responseCode >= 300) {
-
-                    String error =
-                            readResponse(
-                                    connection,
-                                    responseCode
-                            );
-
-                    throw new Exception(
-                            "Photo load failed: HTTP "
-                                    + responseCode
-                                    + "\n"
-                                    + limitForToast(error)
-                    );
+                connection = (HttpURLConnection) new URL(photoUrl).openConnection();
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(20000);
+                connection.setReadTimeout(30000);
+                int code = connection.getResponseCode();
+                if (code < 200 || code >= 300) {
+                    throw new Exception("Profile image load failed: HTTP " + code);
                 }
-
-                // -------------------------------------------------
-                // CASE 1: Edge Function directly returns image
-                // -------------------------------------------------
-
-                if (contentType != null
-                        && contentType
-                        .toLowerCase()
-                        .startsWith("image/")) {
-
-                    InputStream input =
-                            connection.getInputStream();
-
-                    Bitmap bitmap =
-                            BitmapFactory.decodeStream(
-                                    input
-                            );
-
-                    input.close();
-
-                    if (bitmap == null) {
-                        throw new Exception(
-                                "Private B2 image decode failed"
-                        );
-                    }
-
-                    showBitmap(bitmap);
-                    return;
+                Bitmap bitmap;
+                try (InputStream input = connection.getInputStream()) {
+                    bitmap = BitmapFactory.decodeStream(input);
                 }
-
-                // -------------------------------------------------
-                // CASE 2: Edge Function returns JSON
-                // -------------------------------------------------
-
-                String jsonResponse =
-                        readResponse(
-                                connection,
-                                responseCode
-                        );
-
-                JSONObject result =
-                        new JSONObject(jsonResponse);
-
-                if (!result.optBoolean(
-                        "success",
-                        false
-                )) {
-
-                    throw new Exception(
-                            "B2 photo authorization failed:\n"
-                                    + limitForToast(
-                                    jsonResponse
-                            )
-                    );
-                }
-
-                String downloadUrl =
-                        result.optString(
-                                "downloadUrl",
-                                ""
-                        );
-
-                String authorizationToken =
-                        result.optString(
-                                "authorizationToken",
-                                ""
-                        );
-
-                if (TextUtils.isEmpty(downloadUrl)
-                        || TextUtils.isEmpty(
-                        authorizationToken
-                )) {
-
-                    throw new Exception(
-                            "B2 download URL/token missing"
-                    );
-                }
-
-                URL imageUrl =
-                        new URL(downloadUrl);
-
-                imageConnection =
-                        (HttpURLConnection)
-                                imageUrl.openConnection();
-
-                imageConnection.setRequestMethod(
-                        "GET"
-                );
-
-                imageConnection.setUseCaches(false);
-
-                imageConnection.setConnectTimeout(
-                        30000
-                );
-
-                imageConnection.setReadTimeout(
-                        60000
-                );
-
-                imageConnection.setRequestProperty(
-                        "Authorization",
-                        authorizationToken
-                );
-
-                int imageResponseCode =
-                        imageConnection.getResponseCode();
-
-                if (imageResponseCode < 200
-                        || imageResponseCode >= 300) {
-
-                    String error =
-                            readResponse(
-                                    imageConnection,
-                                    imageResponseCode
-                            );
-
-                    throw new Exception(
-                            "B2 image download failed: HTTP "
-                                    + imageResponseCode
-                                    + "\n"
-                                    + limitForToast(error)
-                    );
-                }
-
-                InputStream imageInput =
-                        imageConnection.getInputStream();
-
-                Bitmap bitmap =
-                        BitmapFactory.decodeStream(
-                                imageInput
-                        );
-
-                imageInput.close();
-
-                if (bitmap == null) {
-
-                    throw new Exception(
-                            "B2 JPEG/PNG decode failed"
-                    );
-                }
-
+                if (bitmap == null) throw new Exception("Profile image decode failed");
                 showBitmap(bitmap);
-
             } catch (Exception e) {
-
-                final String message =
-                        safeMessage(e);
-
-                runOnUiThread(() -> {
-
-                    if (!isFinishing()
-                            && !isDestroyed()) {
-
-                        Toast.makeText(
-                                ProfileActivity.this,
-                                "Photo load error:\n"
-                                        + message,
-                                Toast.LENGTH_LONG
-                        ).show();
-                    }
-                });
-
+                android.util.Log.w("ProfileActivity", "Profile image load failed", e);
             } finally {
-
-                if (imageConnection != null) {
-                    imageConnection.disconnect();
-                }
-
-                if (connection != null) {
-                    connection.disconnect();
-                }
+                if (connection != null) connection.disconnect();
             }
-
         }).start();
     }
 
@@ -1270,18 +730,18 @@ public class ProfileActivity extends AppCompatActivity {
                     )
             );
 
-            profileImageFileName =
+            profileImageUrl =
                     profile.optString(
                             "profile_image_url",
                             ""
                     );
 
             if (!TextUtils.isEmpty(
-                    profileImageFileName
+                    profileImageUrl
             )) {
 
-                fetchAndDisplayB2Image(
-                        profileImageFileName
+                fetchAndDisplayProfileImage(
+                        profileImageUrl
                 );
             }
 
@@ -1416,14 +876,14 @@ public class ProfileActivity extends AppCompatActivity {
                         bio
                 );
 
-                // Preserve B2 filename
+                // Preserve the Supabase Storage public URL
                 if (!TextUtils.isEmpty(
-                        profileImageFileName
+                        profileImageUrl
                 )) {
 
                     body.put(
                             "profile_image_url",
-                            profileImageFileName
+                            profileImageUrl
                     );
                 }
 
@@ -1676,7 +1136,7 @@ public class ProfileActivity extends AppCompatActivity {
                                 android.content.ClipData clip =
                                         android.content.ClipData
                                                 .newPlainText(
-                                                        "B2 Upload Error",
+                                                        "Supabase Storage Upload Error",
                                                         message
                                                 );
 
@@ -1699,80 +1159,7 @@ public class ProfileActivity extends AppCompatActivity {
     // ERROR HELPERS
     // ---------------------------------------------------------
 
-    private String formatB2Error(
-            int responseCode,
-            JSONObject result,
-            String rawResponse
-    ) {
 
-        StringBuilder message =
-                new StringBuilder();
-
-        String step =
-                result.optString(
-                        "step",
-                        ""
-                );
-
-        String status =
-                result.optString(
-                        "status",
-                        ""
-                );
-
-        String error =
-                result.optString(
-                        "error",
-                        ""
-                );
-
-        String details =
-                result.optString(
-                        "details",
-                        ""
-                );
-
-        message.append("HTTP ")
-                .append(responseCode);
-
-        if (!TextUtils.isEmpty(step)) {
-
-            message.append("\nStep: ")
-                    .append(step);
-        }
-
-        if (!TextUtils.isEmpty(status)) {
-
-            message.append("\nStatus: ")
-                    .append(status);
-        }
-
-        if (!TextUtils.isEmpty(error)) {
-
-            message.append("\nError: ")
-                    .append(error);
-        }
-
-        if (!TextUtils.isEmpty(details)) {
-
-            message.append("\nDetails: ")
-                    .append(details);
-        }
-
-        if (TextUtils.isEmpty(error)
-                && TextUtils.isEmpty(details)) {
-
-            message.append(
-                    "\nRaw response:\n"
-            ).append(
-                    limitForToast(
-                            rawResponse
-                    )
-            );
-        }
-
-        return message.toString();
-    }
 
     private String formatHttpError(
             int responseCode,
