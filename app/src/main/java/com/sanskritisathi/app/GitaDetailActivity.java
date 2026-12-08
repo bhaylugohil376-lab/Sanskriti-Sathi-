@@ -2,6 +2,7 @@ package com.sanskritisathi.app;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -29,14 +30,19 @@ public class GitaDetailActivity extends AppCompatActivity {
 
         chapter.setText(safe(source.getStringExtra(EXTRA_CHAPTER)));
         title.setText(safe(source.getStringExtra(EXTRA_TITLE)));
-        String introLabel = language == 2 ? "Chapter overview" : language == 3 ? "અધ્યાય પરિચય" : "अध्याय परिचय";
+        String introLabel = language == 2 ? "Chapter overview"
+                : language == 3 ? "અધ્યાય પરિચય"
+                : language == 0 ? "संस्कृत अध्याय नाम"
+                : "अध्याय परिचय";
         introduction.setText(introLabel + "\n\n" + safe(source.getStringExtra(EXTRA_INTRODUCTION)));
-        teachings.setVisibility(android.view.View.GONE);
-        explanation.setVisibility(android.view.View.GONE);
+        teachings.setVisibility(View.GONE);
+        explanation.setVisibility(View.GONE);
 
         Button readVerses = findViewById(R.id.readGitaVersesButton);
         readVerses.setText(language == 2 ? "Read chapter verses"
-                : language == 3 ? "શ્લોક વાંચો" : "इस अध्याय के श्लोक पढ़ें");
+                : language == 3 ? "આ અધ્યાયના શ્લોક વાંચો"
+                : language == 0 ? "मूल संस्कृत श्लोक पढ़ें"
+                : "इस अध्याय के श्लोक पढ़ें");
         readVerses.setOnClickListener(v -> {
             int number = source.getIntExtra(EXTRA_CHAPTER_NUMBER, 1);
             if (number < 1 || number > 18) number = 1;
