@@ -178,6 +178,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 int count;
                 while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
                 JSONArray data = new JSONArray(out.toString(StandardCharsets.UTF_8.name()));
+                String validation = GitaContentValidator.validate(data);
+                if (validation != null) throw new IllegalStateException(validation);
                 for (int i = 0; i < data.length(); i++) {
                     JSONObject item = data.getJSONObject(i);
                     if (item.optInt("chapter") == chapter) chapterVerses.add(item);
