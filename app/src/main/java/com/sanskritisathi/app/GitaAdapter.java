@@ -39,6 +39,8 @@ public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder
                 : language == 0 ? "अध्याय " + chapter.getChapterNumber()
                 : "अध्याय " + chapter.getChapterNumber();
         String verseUnit = language == 2 ? "verses" : language == 3 ? "શ્લોક" : "श्लोक";
+        holder.chapterArtwork.setImageResource(chapterArtwork(chapter.getChapterNumber()));
+        holder.chapterArtwork.setContentDescription(chapterLabel + " artwork");
         holder.chapter.setText(chapterLabel + "  •  " + chapter.getVerseCount() + " " + verseUnit);
         holder.title.setText(chapter.getDisplayName(language));
         holder.introduction.setText(chapter.getSummary(language));
@@ -56,12 +58,38 @@ public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder
         });
     }
 
+    private static int chapterArtwork(int chapterNumber) {
+        switch (chapterNumber) {
+            case 1: return R.drawable.gita_chapter_01;
+            case 2: return R.drawable.gita_chapter_02;
+            case 3: return R.drawable.gita_chapter_03;
+            case 4: return R.drawable.gita_chapter_04;
+            case 5: return R.drawable.gita_chapter_05;
+            case 6: return R.drawable.gita_chapter_06;
+            case 7: return R.drawable.gita_chapter_07;
+            case 8: return R.drawable.gita_chapter_08;
+            case 9: return R.drawable.gita_chapter_09;
+            case 10: return R.drawable.gita_chapter_10;
+            case 11: return R.drawable.gita_chapter_11;
+            case 12: return R.drawable.gita_chapter_12;
+            case 13: return R.drawable.gita_chapter_13;
+            case 14: return R.drawable.gita_chapter_14;
+            case 15: return R.drawable.gita_chapter_15;
+            case 16: return R.drawable.gita_chapter_16;
+            case 17: return R.drawable.gita_chapter_17;
+            case 18: return R.drawable.gita_chapter_18;
+            default: return R.drawable.gita;
+        }
+    }
+
     @Override public int getItemCount() { return chapters == null ? 0 : chapters.size(); }
 
     static class GitaViewHolder extends RecyclerView.ViewHolder {
+        final android.widget.ImageView chapterArtwork;
         final TextView chapter, title, introduction, teachings, explanation;
         GitaViewHolder(@NonNull View itemView) {
             super(itemView);
+            chapterArtwork = itemView.findViewById(R.id.gitaChapterArtwork);
             chapter = itemView.findViewById(R.id.gitaChapter);
             title = itemView.findViewById(R.id.gitaTitle);
             introduction = itemView.findViewById(R.id.gitaIntroduction);
