@@ -61,13 +61,18 @@ public class GitaChapterActivity extends AppCompatActivity {
         TextView title = text("अध्याय " + chapter.number + "  •  " + chapter.sanskritName, 23, true, 0xFFD96B27);
         root.addView(title);
         root.addView(text(chapter.name, 16, true, 0xFF3B2117));
-        root.addView(text(chapter.summaryHi, 15, false, 0xFF59483F));
+        int savedLanguage = getSharedPreferences("SanskritiSathiPrefs", MODE_PRIVATE)
+                .getInt("gita_language", 0);
+        String chapterSummary = savedLanguage == 1 ? chapter.summaryHi
+                : savedLanguage == 2 ? chapter.summaryEn
+                : savedLanguage == 3 ? chapter.summaryGu : "मूल संस्कृत अध्याय का पाठ";
+        root.addView(text(chapterSummary, 15, false, 0xFF59483F));
         root.addView(text(chapter.verseCount + " श्लोक", 13, true, 0xFF8A6B58));
 
         language = new Spinner(this);
         language.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
                 new String[]{"संस्कृत", "हिन्दी", "English", "ગુજરાતી"}));
-        int saved = getSharedPreferences("SanskritiSathiPrefs", MODE_PRIVATE).getInt("gita_language", 0);
+        int saved = savedLanguage;
         language.setSelection(Math.max(0, Math.min(3, saved)), false);
         root.addView(language, new LinearLayout.LayoutParams(-1, dp(48)));
         language.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
