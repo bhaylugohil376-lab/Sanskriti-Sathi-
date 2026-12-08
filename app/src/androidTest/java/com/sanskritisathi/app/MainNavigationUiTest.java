@@ -3,6 +3,7 @@ package com.sanskritisathi.app;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.widget.EditText;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -119,6 +120,12 @@ public class MainNavigationUiTest {
         device.findObject(resource("gitaNoteButton")).click();
         assertTrue("Note editor did not open",
                 device.wait(Until.hasObject(By.text("Save")), 4000));
+        UiObject2 noteEditor = device.wait(Until.findObject(By.clazz(EditText.class)), 4000);
+        assertTrue("Note input was not available", noteEditor != null);
+        noteEditor.setText("Gita UI test note");
+        device.findObject(By.text("Save")).click();
+        assertTrue("Saved note was not rendered",
+                device.wait(Until.hasObject(By.textContains("Gita UI test note")), 4000));
     }
 
     @Test
