@@ -73,6 +73,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         heading.setTextColor(0xFFE65100);
         heading.setGravity(Gravity.CENTER);
         verseNo = addText(root, "", 16, true);
+        verseNo.setId(R.id.gitaVerseNumberText);
         verseNo.setGravity(Gravity.CENTER);
         addText(root, "भाषा चुनें / Choose language", 14, true);
         language = new Spinner(this);
@@ -89,6 +90,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         stylePanel(sanskrit, 0xFFFFF3E0);
         addSectionLabel(root, "अनुवाद / Translation");
         translation = addText(root, "", 18, false);
+        translation.setId(R.id.gitaTranslationText);
         stylePanel(translation, 0xFFFFFFFF);
         addSectionLabel(root, "सरल व्याख्या / Simple explanation");
         meaning = addText(root, "", 17, false);
