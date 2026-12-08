@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - work/final-apk-functional-fixes
   pull_request:
     branches:
       - main
+      - work/final-apk-functional-fixes
   workflow_dispatch:
 
 permissions:
