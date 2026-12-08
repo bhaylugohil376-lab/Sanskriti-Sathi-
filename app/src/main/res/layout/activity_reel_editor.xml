@@ -7,7 +7,6 @@
     android:orientation="vertical"
     android:background="#000000">
 
-    <!-- TOP BAR -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/app_bar_height"
@@ -34,10 +33,8 @@
             android:textSize="15sp"
             android:textStyle="bold"
             android:background="#E4B54C"/>
-
     </LinearLayout>
 
-    <!-- VIDEO PREVIEW -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -62,28 +59,27 @@
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:visibility="gone"/>
-
     </FrameLayout>
 
-    <!-- EDIT TOOLS -->
-    <HorizontalScrollView
+    <!-- All six editing tools stay visible without a horizontal scrolling strip. -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="90dp"
-        android:scrollbars="none"
-        android:background="#111111">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#111111"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
 
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp">
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/toolAudio"
-                android:layout_width="85dp"
-                android:layout_height="65dp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:text="🎵\nAudio"
                 android:textColor="#FFFFFF"
@@ -91,8 +87,9 @@
 
             <TextView
                 android:id="@+id/toolText"
-                android:layout_width="85dp"
-                android:layout_height="65dp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:text="Aa\nText"
                 android:textColor="#FFFFFF"
@@ -100,17 +97,25 @@
 
             <TextView
                 android:id="@+id/toolVoice"
-                android:layout_width="85dp"
-                android:layout_height="65dp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:text="🎙\nVoice"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/toolCaptions"
-                android:layout_width="85dp"
-                android:layout_height="65dp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:text="CC\nCaptions"
                 android:textColor="#FFFFFF"
@@ -118,8 +123,9 @@
 
             <TextView
                 android:id="@+id/toolStickers"
-                android:layout_width="85dp"
-                android:layout_height="65dp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:text="😊\nStickers"
                 android:textColor="#FFFFFF"
@@ -127,15 +133,13 @@
 
             <TextView
                 android:id="@+id/toolEdits"
-                android:layout_width="85dp"
-                android:layout_height="65dp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:text="✂\nEdits"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"/>
-
         </LinearLayout>
-
-    </HorizontalScrollView>
-
+    </LinearLayout>
 </LinearLayout>
