@@ -3,6 +3,8 @@ package com.sanskritisathi.app;
 import android.content.Context;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -197,6 +199,15 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
         private ExoPlayer player;
         private Reel currentReel;
         private String preparedUrl;
+        private final Handler playbackHandler = new Handler(Looper.getMainLooper());
+        private final Runnable playbackTimeout = () -> {
+            if (player != null && player.getPlaybackState() == Player.STATE_BUFFERING) {
+                preparedUrl = null;
+                player.pause();
+                playbackProgress.setVisibility(View.GONE);
+                showError("Video load nahi hui. Dobara chalane ke liye video par tap karein.");
+            }
+        };
 
         public ReelViewHolder(
                 @NonNull View itemView
@@ -271,17 +282,11 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
                 return;
             }
 
-            tvUsername.setText(
-                    TextUtils.isEmpty(reel.getUsername())
-                            ? "Sanskriti User"
-                            : reel.getUsername()
-            );
+            String username = cleanText(reel.getUsername());
+            tvUsername.setText(TextUtils.isEmpty(username) ? "Sanskriti User" : username);
 
-            tvCaption.setText(
-                    reel.getCaption() == null
-                            ? ""
-                            : reel.getCaption()
-            );
+            String caption = cleanText(reel.getCaption());
+            tvCaption.setText(caption);
 
             tvLikesCount.setText(
                     String.valueOf(
@@ -359,7 +364,7 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
 
             playerView.setOnClickListener(v -> {
 
-                if (player == null) {
+                if (player == null || tvErrorText.getVisibility() == View.VISIBLE) {
 
                     playPlayer();
 
@@ -457,15 +462,14 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
                                 int state
                         ) {
 
-                            if (state ==
-                                    Player.STATE_BUFFERING) {
-
-                                playbackProgress.setVisibility(
-                                        View.VISIBLE
-                                );
+                            if (state == Player.STATE_BUFFERING) {
+                                playbackProgress.setVisibility(View.VISIBLE);
+                                playbackHandler.removeCallbacks(playbackTimeout);
+                                playbackHandler.postDelayed(playbackTimeout, 45000L);
 
                             } else if (state ==
                                     Player.STATE_READY) {
+                                playbackHandler.removeCallbacks(playbackTimeout);
 
                                 playbackProgress.setVisibility(
                                         View.GONE
@@ -500,6 +504,8 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
                         public void onPlayerError(
                                 @NonNull PlaybackException error
                         ) {
+                            playbackHandler.removeCallbacks(playbackTimeout);
+                            preparedUrl = null;
 
                             playbackProgress.setVisibility(
                                     View.GONE
@@ -682,6 +688,7 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
         }
 
         public void releasePlayer() {
+            playbackHandler.removeCallbacks(playbackTimeout);
 
             playbackProgress.setVisibility(
                     View.GONE
@@ -697,6 +704,12 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
             }
 
             preparedUrl = null;
+        }
+
+        private String cleanText(String value) {
+            if (value == null) return "";
+            String cleaned = value.trim();
+            return "null".equalsIgnoreCase(cleaned) ? "" : cleaned;
         }
 
         private void showError(
