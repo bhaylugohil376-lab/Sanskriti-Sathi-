@@ -112,6 +112,8 @@ public class GitaChapterActivity extends AppCompatActivity {
                 int n;
                 while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
                 JSONArray all = new JSONArray(out.toString(StandardCharsets.UTF_8.name()));
+                String validation = GitaContentValidator.validate(all);
+                if (validation != null) throw new IllegalStateException(validation);
                 for (int i = 0; i < all.length(); i++) {
                     JSONObject item = all.getJSONObject(i);
                     if (item.optInt("chapter") == chapterNumber) found.add(item);
