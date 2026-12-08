@@ -221,6 +221,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".GitaChapterActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".GitaDetailActivity"
             android:exported="false" />
 
