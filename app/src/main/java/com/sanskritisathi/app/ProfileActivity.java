@@ -322,13 +322,13 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     // ---------------------------------------------------------
-    // SAVE B2 FILE NAME INTO SUPABASE PROFILE
+    // Profile photo URL is saved in the Supabase profile
     // ---------------------------------------------------------
 
 
 
     // ---------------------------------------------------------
-    // LOAD PRIVATE B2 IMAGE
+    // LOAD PROFILE IMAGE FROM SUPABASE STORAGE
     // ---------------------------------------------------------
 
     private void fetchAndDisplayProfileImage(String photoUrl) {
@@ -1136,7 +1136,7 @@ public class ProfileActivity extends AppCompatActivity {
                                 android.content.ClipData clip =
                                         android.content.ClipData
                                                 .newPlainText(
-                                                        "B2 Upload Error",
+                                                        "Supabase Storage Upload Error",
                                                         message
                                                 );
 
