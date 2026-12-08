@@ -1,0 +1,14 @@
+Bhagavad Gita corpus source notice
+
+Source repository: https://github.com/gita/gita
+Source license: The Unlicense (public-domain dedication)
+Source data files: data/verse.json and data/translation.json
+
+Selected records:
+- Sanskrit text: source verse records
+- Hindi translation: Swami Tejomayananda
+- English translation: Shri Purohit Swami
+
+The app's canonical chapter counts total 700. Any additional 13.1 variant in 701-record datasets is excluded from this 700-verse edition.
+
+Gujarati translations and verse-level plain-language explanations are not included yet. Do not treat empty fields as translations or explanations.

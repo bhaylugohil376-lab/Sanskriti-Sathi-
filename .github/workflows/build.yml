@@ -1,5 +1,9 @@
 name: Sanskriti Sathi - Full Functional Regression
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -57,6 +61,9 @@ jobs:
 
       - name: Run unit tests and Android lint
         run: gradle --no-daemon testDebugUnitTest lintDebug --stacktrace
+
+      - name: Validate Bhagavad Gita offline corpus
+        run: python3 tools/validate_gita.py
 
       - name: Upload Android lint report
         if: always()

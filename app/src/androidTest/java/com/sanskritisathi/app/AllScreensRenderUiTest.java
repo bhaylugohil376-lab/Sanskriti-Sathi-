@@ -53,7 +53,9 @@ public class AllScreensRenderUiTest {
             {".AudioSelectionActivity", "backButton"},
             {".FiltersActivity", "filterNormal"},
             {".LoginActivity", "emailInput"},
-            {".RegisterActivity", "nameInput"}
+            {".RegisterActivity", "nameInput"},
+            {".GitaActivity", "gitaRecyclerView"},
+            {".GitaFavoritesActivity", "gitaFavoritesTitle"}
     };
 
     @Before
