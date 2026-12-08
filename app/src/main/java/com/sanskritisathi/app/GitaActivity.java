@@ -5,6 +5,8 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -15,6 +17,8 @@ import java.util.ArrayList;
 public class GitaActivity extends AppCompatActivity {
     private GitaAdapter adapter;
     private ArrayList<Gita> chapters;
+    private TextView headerTitle, headerSubtitle;
+    private Button favoritesButton;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,8 +36,12 @@ public class GitaActivity extends AppCompatActivity {
         languageSpinner.setAdapter(languageAdapter);
         languageSpinner.setSelection(savedLanguage, false);
 
-        findViewById(R.id.gitaFavoritesButton).setOnClickListener(v ->
+        headerTitle = findViewById(R.id.gitaHeaderTitle);
+        headerSubtitle = findViewById(R.id.gitaHeaderSubtitle);
+        favoritesButton = findViewById(R.id.gitaFavoritesButton);
+        favoritesButton.setOnClickListener(v ->
                 startActivity(new android.content.Intent(this, GitaFavoritesActivity.class)));
+        renderHeader(savedLanguage);
 
         RecyclerView recyclerView = findViewById(R.id.gitaRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -48,8 +56,30 @@ public class GitaActivity extends AppCompatActivity {
                 getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE).edit()
                         .putInt("language_position", position).apply();
                 adapter.setLanguage(position);
+                renderHeader(position);
             }
             @Override public void onNothingSelected(AdapterView<?> parent) { }
         });
+    }
+
+    private void renderHeader(int language) {
+        if (headerTitle == null || headerSubtitle == null || favoritesButton == null) return;
+        if (language == 2) {
+            headerTitle.setText("The Bhagavad Gita");
+            headerSubtitle.setText("18 chapters • 700 verses");
+            favoritesButton.setText("★ Favorites");
+        } else if (language == 3) {
+            headerTitle.setText("શ્રીમદ્ ભગવદ્ ગીતા");
+            headerSubtitle.setText("18 અધ્યાય • 700 શ્લોક");
+            favoritesButton.setText("★ મનપસંદ શ્લોક");
+        } else if (language == 0) {
+            headerTitle.setText("श्रीमद्भगवद्गीता");
+            headerSubtitle.setText("अष्टादश अध्याय • ७०० श्लोक");
+            favoritesButton.setText("★ प्रिय श्लोक");
+        } else {
+            headerTitle.setText("श्रीमद्भगवद्गीता");
+            headerSubtitle.setText("१८ अध्याय • ७०० श्लोक");
+            favoritesButton.setText("★ पसंदीदा श्लोक");
+        }
     }
 }
