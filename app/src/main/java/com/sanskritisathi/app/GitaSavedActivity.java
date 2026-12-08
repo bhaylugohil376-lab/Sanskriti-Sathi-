@@ -4,11 +4,9 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -83,7 +81,8 @@ public class GitaSavedActivity extends AppCompatActivity {
                     int number = verse.optInt("verse");
                     String key = "verse_" + chapter + "_" + number;
                     boolean favorite = Boolean.TRUE.equals(favorites.get(key));
-                    String note = String.valueOf(notes.getOrDefault("note_" + chapter + "_" + number, "")).trim();
+                    Object noteValue = notes.get("note_" + chapter + "_" + number);
+                    String note = noteValue == null ? "" : String.valueOf(noteValue).trim();
                     if (!favorite && note.isEmpty()) continue;
                     addCard(verse, favorite, note);
                     count++;
