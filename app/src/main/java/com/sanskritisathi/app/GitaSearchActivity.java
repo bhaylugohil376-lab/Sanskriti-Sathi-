@@ -50,6 +50,7 @@ public class GitaSearchActivity extends AppCompatActivity {
                 : language == 3 ? "ભગવદ્ ગીતા શોધો" : "भगवद्गीता खोजें", 24, true);
         root.addView(title);
         query = new EditText(this);
+        query.setId(R.id.gitaSearchInput);
         query.setSingleLine(true);
         query.setHint(language == 2 ? "Search verse, word or chapter"
                 : language == 3 ? "શ્લોક, શબ્દ અથવા અધ્યાય શોધો" : "श्लोक, शब्द या अध्याय खोजें");
