@@ -33,6 +33,7 @@
             android:paddingTop="10dp"
             android:paddingEnd="12dp"
             android:paddingBottom="6dp"
+            android:id="@+id/gitaHeaderTitle"
             android:text="श्रीमद्भगवद्गीता"
             android:textColor="#E87516"
             android:textSize="28sp"
@@ -43,6 +44,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:padding="4dp"
+            android:id="@+id/gitaHeaderSubtitle"
             android:text="१८ अध्याय • ७०० श्लोक"
             android:textColor="#78665A"
             android:textSize="15sp" />
