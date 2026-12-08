@@ -50,11 +50,15 @@ public class AudioSelectionActivity extends AppCompatActivity {
             return;
         }
 
-        int takeFlags = data.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-        try {
-            getContentResolver().takePersistableUriPermission(audioUri, takeFlags);
-        } catch (SecurityException ignored) {
-            // Some document providers grant a temporary read permission only.
+        int takeFlags = data.getFlags()
+                & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        if ((takeFlags & Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0
+                || (takeFlags & Intent.FLAG_GRANT_WRITE_URI_PERMISSION) != 0) {
+            try {
+                getContentResolver().takePersistableUriPermission(audioUri, takeFlags);
+            } catch (SecurityException ignored) {
+                // A provider may grant only temporary access; the URI is still returned to the caller.
+            }
         }
 
         Intent result = new Intent();
