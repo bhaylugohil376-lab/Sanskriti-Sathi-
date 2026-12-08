@@ -80,31 +80,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupStories() {
-        setOnClick(
-                R.id.yourStoryButton,
-                StoryUploadActivity.class
-        );
-
-
-        setOnClick(
-                R.id.templeStoryButton,
-                TempleActivity.class
-        );
-
-        setOnClick(
-                R.id.rajaStoryButton,
-                RajaActivity.class
-        );
-
-        setOnClick(
-                R.id.deviStoryButton,
-                DeviDevtaActivity.class
-        );
-
-        setOnClick(
-                R.id.gitaStoryButton,
-                GitaActivity.class
-        );
+        // Keep only the user's own story entry on the Home screen.
+        setOnClick(R.id.yourStoryButton, StoryUploadActivity.class);
     }
 
     private void setupCreateButton() {
