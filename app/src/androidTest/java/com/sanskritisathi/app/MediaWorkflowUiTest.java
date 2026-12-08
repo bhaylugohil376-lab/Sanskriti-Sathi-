@@ -2,6 +2,7 @@ package com.sanskritisathi.app;
 
 import android.content.ComponentName;
 import android.content.Intent;
+import android.provider.MediaStore;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -15,6 +16,7 @@ import org.junit.runner.RunWith;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assume.assumeNotNull;
 
 /** Verifies Android media-picker handoff and editor navigation, not cloud upload. */
 @RunWith(AndroidJUnit4.class)
@@ -40,7 +42,7 @@ public class MediaWorkflowUiTest {
                 device.wait(Until.hasObject(By.res(PACKAGE, controlId)), 8000));
         device.findObject(By.res(PACKAGE, controlId)).click();
         boolean leftApp = device.wait(Until.gone(By.pkg(PACKAGE)), 10000);
-        assertTrue("Android picker/camera did not take foreground for " + controlId
+        assertTrue("Android picker did not take foreground for " + controlId
                         + "; current package=" + device.getCurrentPackageName(), leftApp);
         assertNotNull("No foreground package after " + controlId,
                 device.getCurrentPackageName());
@@ -54,7 +56,11 @@ public class MediaWorkflowUiTest {
     }
 
     @Test
-    public void storyCameraOpensCameraIntent() throws Exception {
+    public void storyCameraOpensCameraIntentWhenAvailable() throws Exception {
+        Intent camera = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        assumeNotNull("This emulator image has no camera app to handle ACTION_IMAGE_CAPTURE",
+                InstrumentationRegistry.getInstrumentation().getTargetContext()
+                        .getPackageManager().resolveActivity(camera, 0));
         launch(".StoryUploadActivity");
         assertSystemPickerOpened("cameraButton");
     }
@@ -87,7 +93,11 @@ public class MediaWorkflowUiTest {
 
     @Test
     public void reelEditorAudioAndFilterRoutesOpen() throws Exception {
-        launch(".ReelEditorActivity");
+        Intent intent = new Intent();
+        intent.setComponent(new ComponentName(PACKAGE, PACKAGE + ".ReelEditorActivity"));
+        intent.putExtra("video_uri", "content://com.sanskritisathi.test/video");
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        InstrumentationRegistry.getInstrumentation().startActivitySync(intent);
         assertTrue("Reel editor audio tool missing",
                 device.wait(Until.hasObject(By.res(PACKAGE, "toolAudio")), 8000));
         assertTrue("Reel editor edit tool missing",
