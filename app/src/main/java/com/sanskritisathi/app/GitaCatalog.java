@@ -20,7 +20,7 @@ public final class GitaCatalog {
         new GitaChapter(10, "Vibhuti Yoga", "विभूतियोग", 42, "ईश्वर की दिव्य विभूतियाँ", "The divine manifestations", "ઈશ્વરની દિવ્ય વિભૂતિઓ"),
         new GitaChapter(11, "Vishvarupa Darshana Yoga", "विश्वरूपदर्शनयोग", 55, "भगवान का विराट विश्वरूप", "The universal form of the Lord", "ભગવાનનું વિરાટ વિશ્વરૂપ"),
         new GitaChapter(12, "Bhakti Yoga", "भक्तियोग", 20, "भक्ति और प्रिय भक्त के गुण", "Devotion and the qualities of a dear devotee", "ભક્તિ અને પ્રિય ભક્તના ગુણો"),
-        new GitaChapter(13, "Kshetra Kshetrajna Vibhaga Yoga", "क्षेत्रक्षेत्रज्ञविभागयोग", 35, "क्षेत्र और क्षेत्रज्ञ का विवेचन", "The field and its knower", "ક્ષેત્ર અને ક્ષેત્રજ્ઞનું વિવેચન"),
+        new GitaChapter(13, "Kshetra Kshetrajna Vibhaga Yoga", "क्षेत्रक्षेत्रज्ञविभागयोग", 34, "क्षेत्र और क्षेत्रज्ञ का विवेचन", "The field and its knower", "ક્ષેત્ર અને ક્ષેત્રજ્ઞનું વિવેચન"),
         new GitaChapter(14, "Gunatraya Vibhaga Yoga", "गुणत्रयविभागयोग", 27, "तीन गुणों का विवेचन", "The three modes of material nature", "ત્રણ ગુણોનું વિવેચન"),
         new GitaChapter(15, "Purushottama Yoga", "पुरुषोत्तमयोग", 20, "पुरुषोत्तम और संसार वृक्ष", "The Supreme Person and the cosmic tree", "પુરુષોત્તમ અને સંસારવૃક્ષ"),
         new GitaChapter(16, "Daivasura Sampad Vibhaga Yoga", "दैवासुरसम्पद्विभागयोग", 24, "दैवी और आसुरी स्वभाव", "Divine and demoniac qualities", "દૈવી અને આસુરી સ્વભાવ"),
