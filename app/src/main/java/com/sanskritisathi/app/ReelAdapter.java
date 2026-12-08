@@ -9,6 +9,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+
+import com.bumptech.glide.Glide;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -181,6 +184,8 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
             extends RecyclerView.ViewHolder {
 
         private final PlayerView playerView;
+        private final ImageView reelThumbnail;
+        private final TextView reelAvatar;
         private final TextView tvCaption;
         private final TextView tvLikesCount;
         private final TextView tvCommentsCount;
@@ -206,6 +211,8 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
 
             playerView =
                     itemView.findViewById(R.id.playerView);
+            reelThumbnail = itemView.findViewById(R.id.reelThumbnail);
+            reelAvatar = itemView.findViewById(R.id.reelAvatar);
 
             tvCaption =
                     itemView.findViewById(R.id.tvCaption);
@@ -271,11 +278,24 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
                 return;
             }
 
-            tvUsername.setText(
-                    TextUtils.isEmpty(reel.getUsername())
-                            ? "Sanskriti User"
-                            : reel.getUsername()
-            );
+            String username = TextUtils.isEmpty(reel.getUsername())
+                    ? "Sanskriti User" : reel.getUsername().trim();
+            tvUsername.setText(username);
+            reelAvatar.setText(username.isEmpty() ? "S" : username.substring(0, 1).toUpperCase(java.util.Locale.ROOT));
+
+            String thumbnailUrl = reel.getThumbnailUrl();
+            if (!TextUtils.isEmpty(thumbnailUrl) && !"null".equalsIgnoreCase(thumbnailUrl.trim())) {
+                Glide.with(reelThumbnail)
+                        .load(thumbnailUrl.trim())
+                        .centerCrop()
+                        .placeholder(R.drawable.bg_reel_preview)
+                        .error(R.drawable.bg_reel_preview)
+                        .into(reelThumbnail);
+            } else {
+                Glide.with(reelThumbnail).clear(reelThumbnail);
+                reelThumbnail.setImageResource(R.drawable.bg_reel_preview);
+            }
+            reelThumbnail.setVisibility(View.VISIBLE);
 
             tvCaption.setText(
                     reel.getCaption() == null
@@ -491,6 +511,7 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
                                     View.GONE
                             );
 
+                            reelThumbnail.setVisibility(View.GONE);
                             tvErrorText.setVisibility(
                                     View.GONE
                             );
@@ -500,6 +521,7 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
                         public void onPlayerError(
                                 @NonNull PlaybackException error
                         ) {
+                            reelThumbnail.setVisibility(View.VISIBLE);
 
                             playbackProgress.setVisibility(
                                     View.GONE
@@ -697,6 +719,7 @@ public class ReelAdapter extends RecyclerView.Adapter<ReelAdapter.ReelViewHolder
             }
 
             preparedUrl = null;
+            if (reelThumbnail != null) reelThumbnail.setVisibility(View.VISIBLE);
         }
 
         private void showError(
