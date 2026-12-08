@@ -117,7 +117,7 @@ public class GitaSearchActivity extends AppCompatActivity {
                     + " " + verse.optString("gu", "") + " " + selected)
                     .toLowerCase(Locale.ROOT);
             if (!haystack.contains(q)) continue;
-            TextView card = text("अध्याय " + chapter + " • श्लोक " + number
+            TextView card = text((language == 2 ? "Chapter " : language == 3 ? "અધ્યાય " : "अध्याय ") + chapter + " • " + (language == 2 ? "Verse " : language == 3 ? "શ્લોક " : "श्लोक ") + number
                     + "\n\n" + verse.optString("sa", "")
                     + "\n\n" + (selected.isEmpty() ? "इस भाषा का अनुवाद उपलब्ध नहीं है।" : selected), 15, false);
             card.setPadding(dp(14), dp(13), dp(14), dp(13));
