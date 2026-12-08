@@ -25,7 +25,7 @@ public class GitaActivity extends AppCompatActivity {
         setContentView(R.layout.activity_gita);
 
         int savedLanguage = getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE)
-                .getInt("language_position", 0);
+                .getInt("language_position", 2);
         savedLanguage = Math.max(0, Math.min(3, savedLanguage));
 
         Spinner languageSpinner = findViewById(R.id.gitaLanguageSpinner);
