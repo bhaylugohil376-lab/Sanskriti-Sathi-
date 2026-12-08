@@ -106,21 +106,21 @@ public class ReelSupabaseHelper {
                 for (int i = 0; i < array.length(); i++) {
                     JSONObject json = array.getJSONObject(i);
 
-                    String id = json.optString("id", "");
-                    String user = json.optString("user_id", "");
-                    String videoUrl = json.optString("video_url", "");
+                    String id = readText(json, "id", "");
+                    String user = readText(json, "user_id", "");
+                    String videoUrl = readText(json, "video_url", "");
 
                     if (TextUtils.isEmpty(videoUrl)) {
                         Log.w(TAG, "Skipping reel with empty video_url: " + id);
                         continue;
                     }
 
-                    String username = json.optString("username", "Sanskriti User");
+                    String username = readText(json, "username", "Sanskriti User");
                     if (TextUtils.isEmpty(username)) username = "Sanskriti User";
 
-                    String thumbnail = json.optString("thumbnail_url", "");
-                    String caption = json.optString("caption", "");
-                    String visibility = json.optString("visibility", "Public");
+                    String thumbnail = readText(json, "thumbnail_url", "");
+                    String caption = readText(json, "caption", "");
+                    String visibility = readText(json, "visibility", "Public");
                     long createdAt = parseCreatedAt(json.optString("created_at", ""));
 
                     Reel reel = new Reel(
@@ -519,6 +519,13 @@ public class ReelSupabaseHelper {
             if (cursor != null) cursor.close();
         }
         return -1L;
+    }
+
+    private static String readText(JSONObject json, String key, String fallback) {
+        if (json == null || json.isNull(key)) return fallback;
+        String value = json.optString(key, fallback);
+        if (value == null || "null".equalsIgnoreCase(value.trim())) return fallback;
+        return value.trim();
     }
 
     private static long parseCreatedAt(String value) {
