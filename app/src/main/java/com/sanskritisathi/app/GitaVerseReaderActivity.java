@@ -131,10 +131,12 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         actions.addView(actionRowTwo);
         root.addView(actions);
         noteButton = new Button(this);
+        noteButton.setId(R.id.gitaNoteButton);
         noteButton.setAllCaps(false);
         noteButton.setText("Add / edit personal note");
         root.addView(noteButton, new LinearLayout.LayoutParams(-1, dp(48)));
         notePreview = addText(root, "No personal note saved for this verse.", 14, false);
+        notePreview.setId(R.id.gitaNotePreview);
         stylePanel(notePreview, 0xFFFFF8E8);
         noteButton.setOnClickListener(v -> editCurrentNote());
         favoriteButton.setOnClickListener(v -> toggleFavorite());
