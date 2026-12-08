@@ -216,6 +216,7 @@
         <activity android:name=".GitaDetailActivity" android:exported="false" />
         <activity android:name=".GitaVerseReaderActivity" android:exported="false" />
         <activity android:name=".GitaFavoritesActivity" android:exported="false" />
+        <activity android:name=".GitaSearchActivity" android:exported="false" />
 <activity
             android:name=".DeviDevtaActivity"
             android:exported="false" />
