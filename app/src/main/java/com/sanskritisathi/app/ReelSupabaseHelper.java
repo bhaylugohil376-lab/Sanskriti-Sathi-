@@ -170,31 +170,124 @@ public class ReelSupabaseHelper {
             return;
         }
 
-        // New reels are B2-backed. The Supabase table stores a b2:// file reference.
-        B2MediaHelper.uploadVideo(context, videoUri, "reels", new B2MediaHelper.UploadCallback() {
-            @Override public void onProgress(int progress) {
-                postProgress(callback, progress);
-            }
+        final Context appContext = context.getApplicationContext();
+        EXECUTOR.execute(() -> {
+            String userId = null;
+            String token = null;
+            String storagePath = null;
+            try {
+                userId = SupabaseAuthManager.getUserId(appContext);
+                token = SupabaseAuthManager.getAccessToken(appContext);
+                if (TextUtils.isEmpty(userId) || TextUtils.isEmpty(token)) {
+                    throw new Exception("Login session nahi mili.");
+                }
 
-            @Override public void onSuccess(String fileName) {
-                EXECUTOR.execute(() -> {
-                    try {
-                        String userId = SupabaseAuthManager.getUserId(context);
-                        String token = SupabaseAuthManager.getAccessToken(context);
-                        if (TextUtils.isEmpty(userId) || TextUtils.isEmpty(token)) throw new Exception("Login session nahi mili.");
-                        String mediaRef = "b2://" + fileName;
-                        insertReel(context, userId, mediaRef, caption, visibility, token);
-                        MAIN.post(() -> callback.onSuccess(mediaRef));
-                    } catch (Exception e) {
-                        MAIN.post(() -> callback.onError(e.getMessage() == null ? "Reel database save failed." : e.getMessage()));
-                    }
-                });
-            }
+                String mimeType = getMimeType(appContext, videoUri).toLowerCase();
+                if (!"video/mp4".equals(mimeType) && !"video/webm".equals(mimeType)) {
+                    throw new Exception("Reel ke liye MP4 ya WebM video select karein.");
+                }
 
-            @Override public void onError(String message) {
-                MAIN.post(() -> callback.onError(message));
+                long fileSize = getFileSize(appContext, videoUri);
+                if (fileSize > 200L * 1024L * 1024L) {
+                    throw new Exception("Video 200 MB se chhoti honi chahiye.");
+                }
+
+                String extension = "video/webm".equals(mimeType) ? "webm" : "mp4";
+                String fileName = "reel_" + UUID.randomUUID() + "." + extension;
+                storagePath = userId + "/" + fileName;
+
+                String videoUrl = uploadToSupabaseStorage(
+                        appContext, videoUri, storagePath, mimeType, fileSize, token, callback
+                );
+
+                insertReel(appContext, userId, videoUrl, caption, visibility, token);
+                postProgress(callback, 100);
+                if (callback != null) MAIN.post(() -> callback.onSuccess(videoUrl));
+            } catch (Exception e) {
+                if (!TextUtils.isEmpty(storagePath) && !TextUtils.isEmpty(token)) {
+                    deleteStorageObject(storagePath, token);
+                }
+                String message = e.getMessage() == null
+                        ? "Reel upload failed." : e.getMessage();
+                if (callback != null) MAIN.post(() -> callback.onError(message));
             }
         });
+    }
+
+    private static String uploadToSupabaseStorage(
+            Context context,
+            Uri videoUri,
+            String storagePath,
+            String mimeType,
+            long fileSize,
+            String token,
+            UploadCallback callback) throws Exception {
+
+        String encodedPath = encodePath(storagePath);
+        String endpoint = SupabaseConfig.PROJECT_URL
+                + "/storage/v1/object/" + BUCKET + "/" + encodedPath;
+        HttpURLConnection connection = null;
+
+        try (InputStream input = context.getContentResolver().openInputStream(videoUri)) {
+            if (input == null) throw new Exception("Selected video read nahi ho saki.");
+
+            connection = (HttpURLConnection) new URL(endpoint).openConnection();
+            connection.setRequestMethod("POST");
+            connection.setDoOutput(true);
+            connection.setConnectTimeout(30000);
+            connection.setReadTimeout(300000);
+            connection.setRequestProperty("apikey", SupabaseConfig.PUBLISHABLE_KEY);
+            connection.setRequestProperty("Authorization", "Bearer " + token);
+            connection.setRequestProperty("Content-Type", mimeType);
+            connection.setRequestProperty("x-upsert", "false");
+            connection.setRequestProperty("cache-control", "3600");
+
+            if (fileSize > 0) {
+                connection.setFixedLengthStreamingMode(fileSize);
+            } else {
+                connection.setChunkedStreamingMode(64 * 1024);
+            }
+
+            long total = 0;
+            byte[] buffer = new byte[64 * 1024];
+            try (OutputStream output = connection.getOutputStream()) {
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, count);
+                    total += count;
+                    if (fileSize > 0) {
+                        int progress = 5 + (int) Math.min(90, total * 90L / fileSize);
+                        postProgress(callback, progress);
+                    }
+                }
+                output.flush();
+            }
+
+            int code = connection.getResponseCode();
+            String response = readResponse(connection, code);
+            if (code < 200 || code >= 300) {
+                throw new Exception("Supabase Storage upload failed: HTTP " + code + " " + response);
+            }
+
+            return SupabaseConfig.PROJECT_URL
+                    + "/storage/v1/object/public/" + BUCKET + "/" + encodedPath;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    private static void deleteStorageObject(String storagePath, String token) {
+        HttpURLConnection connection = null;
+        try {
+            String endpoint = SupabaseConfig.PROJECT_URL + "/storage/v1/object/"
+                    + BUCKET + "/" + encodePath(storagePath);
+            connection = openConnection(endpoint, "DELETE", token);
+            connection.getResponseCode();
+        } catch (Exception e) {
+            Log.w(TAG, "Could not clean up orphaned Reel object", e);
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
     }
 
     private static void insertReel(
