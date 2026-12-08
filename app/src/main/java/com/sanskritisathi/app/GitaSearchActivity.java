@@ -46,6 +46,11 @@ public class GitaSearchActivity extends AppCompatActivity {
         root.setBackgroundColor(0xFFFFFDF7);
         scroll.addView(root);
 
+        TextView back = text("‹  Back", 16, false);
+        back.setId(R.id.gitaSearchBackButton);
+        back.setPadding(0, 0, 0, dp(12));
+        back.setOnClickListener(v -> finish());
+        root.addView(back);
         TextView title = text(language == 2 ? "Search Bhagavad Gita"
                 : language == 3 ? "ભગવદ્ ગીતા શોધો" : "भगवद्गीता खोजें", 24, true);
         root.addView(title);
