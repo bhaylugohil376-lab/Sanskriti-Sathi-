@@ -25,15 +25,13 @@ public class AudioSelectionActivity extends AppCompatActivity {
                     if (result.getResultCode() != RESULT_OK || result.getData() == null) return;
                     Uri uri = result.getData().getData();
                     if (uri == null) return;
-                    int flags = result.getData().getFlags()
-                            & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-                    try {
-                        getContentResolver().takePersistableUriPermission(uri, flags);
-                    } catch (SecurityException ignored) {
-                        // Some document providers grant only a temporary read permission.
-                    }
+                    Intent selection = new Intent();
+                    selection.setDataAndType(uri, "audio/*");
+                    selection.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    setResult(RESULT_OK, selection);
                     selectedAudioText.setText("Selected: " + displayName(uri));
                     Toast.makeText(this, "Audio selected", Toast.LENGTH_SHORT).show();
+                    finish();
                 });
         setContentView(R.layout.activity_audio_selection);
         selectedAudioText = findViewById(R.id.selectedAudioText);
@@ -43,8 +41,7 @@ public class AudioSelectionActivity extends AppCompatActivity {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             intent.setType("audio/*");
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             audioPicker.launch(intent);
         });
     }
