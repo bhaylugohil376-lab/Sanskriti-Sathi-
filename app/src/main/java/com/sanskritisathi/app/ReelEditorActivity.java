@@ -12,437 +12,141 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class ReelEditorActivity extends AppCompatActivity {
-
-    // =========================================================
-    // VIEWS
-    // =========================================================
-
     private VideoView editorVideoPreview;
-
     private TextView editorVideoError;
-
     private TextView editorNextButton;
-
     private TextView toolAudio;
     private TextView toolText;
     private TextView toolVoice;
     private TextView toolCaptions;
     private TextView toolStickers;
     private TextView toolEdits;
-
-    // =========================================================
-    // DATA
-    // =========================================================
-
     private Uri selectedVideoUri;
-
     private boolean videoReady = false;
 
-    // =========================================================
-    // ON CREATE
-    // =========================================================
-
-    @Override
-    protected void onCreate(
-            @Nullable Bundle savedInstanceState) {
-
+    @Override protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        setContentView(
-                R.layout.activity_reel_editor
-        );
-
+        setContentView(R.layout.activity_reel_editor);
         bindViews();
-
         getVideoUri();
-
         setupVideoPreview();
-
         setupTools();
-
         setupNextButton();
     }
 
-    // =========================================================
-    // BIND VIEWS
-    // =========================================================
-
     private void bindViews() {
-
-        editorVideoPreview =
-                findViewById(
-                        R.id.editorVideoPreview
-                );
-
-        editorVideoError =
-                findViewById(
-                        R.id.editorVideoError
-                );
-
-        editorNextButton =
-                findViewById(
-                        R.id.editorNextButton
-                );
-
-        toolAudio =
-                findViewById(
-                        R.id.toolAudio
-                );
-
-        toolText =
-                findViewById(
-                        R.id.toolText
-                );
-
-        toolVoice =
-                findViewById(
-                        R.id.toolVoice
-                );
-
-        toolCaptions =
-                findViewById(
-                        R.id.toolCaptions
-                );
-
-        toolStickers =
-                findViewById(
-                        R.id.toolStickers
-                );
-
-        toolEdits =
-                findViewById(
-                        R.id.toolEdits
-                );
+        editorVideoPreview = findViewById(R.id.editorVideoPreview);
+        editorVideoError = findViewById(R.id.editorVideoError);
+        editorNextButton = findViewById(R.id.editorNextButton);
+        toolAudio = findViewById(R.id.toolAudio);
+        toolText = findViewById(R.id.toolText);
+        toolVoice = findViewById(R.id.toolVoice);
+        toolCaptions = findViewById(R.id.toolCaptions);
+        toolStickers = findViewById(R.id.toolStickers);
+        toolEdits = findViewById(R.id.toolEdits);
     }
-
-    // =========================================================
-    // GET VIDEO URI
-    // =========================================================
 
     private void getVideoUri() {
-
-        String uriString =
-                getIntent().getStringExtra(
-                        "video_uri"
-                );
-
-        if (uriString == null
-                || uriString.trim().isEmpty()) {
-
-            Toast.makeText(
-                    this,
-                    "Video nahi mili.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            finish();
-
+        String uriString = getIntent().getStringExtra("video_uri");
+        if (uriString == null || uriString.trim().isEmpty()) {
+            showVideoError("Select a video to start editing");
             return;
         }
-
         try {
-
-            selectedVideoUri =
-                    Uri.parse(uriString);
-
+            selectedVideoUri = Uri.parse(uriString);
+            if (selectedVideoUri == null) showVideoError("Invalid video. Select another file.");
         } catch (Exception e) {
-
-            Toast.makeText(
-                    this,
-                    "Invalid video.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            finish();
+            showVideoError("Invalid video. Select another file.");
         }
     }
-
-    // =========================================================
-    // VIDEO PREVIEW
-    // =========================================================
 
     private void setupVideoPreview() {
-
-        if (editorVideoPreview == null
-                || selectedVideoUri == null) {
-
-            return;
-        }
-
-        editorVideoError.setVisibility(
-                View.GONE
-        );
-
+        if (editorVideoPreview == null || selectedVideoUri == null) return;
+        editorVideoError.setVisibility(View.GONE);
+        editorVideoPreview.setVisibility(View.VISIBLE);
         try {
-
-            editorVideoPreview.setVideoURI(
-                    selectedVideoUri
-            );
-
-            editorVideoPreview.setOnPreparedListener(
-                    mediaPlayer -> {
-
-                        videoReady = true;
-
-                        mediaPlayer.setLooping(
-                                true
-                        );
-
-                        editorVideoPreview.start();
-                    }
-            );
-
-            editorVideoPreview.setOnErrorListener(
-                    (mp, what, extra) -> {
-
-                        videoReady = false;
-
-                        showVideoError();
-
-                        return true;
-                    }
-            );
-
-            editorVideoPreview.setOnCompletionListener(
-                    mp -> {
-
-                        if (videoReady) {
-
-                            editorVideoPreview.start();
-                        }
-                    }
-            );
-
-            editorVideoPreview.setOnClickListener(
-                    v -> toggleVideo()
-            );
-
+            editorVideoPreview.setVideoURI(selectedVideoUri);
+            editorVideoPreview.setOnPreparedListener(mediaPlayer -> {
+                videoReady = true;
+                mediaPlayer.setLooping(true);
+                editorVideoPreview.start();
+            });
+            editorVideoPreview.setOnErrorListener((mp, what, extra) -> {
+                videoReady = false;
+                showVideoError("Video preview unavailable. Choose another video.");
+                return true;
+            });
+            editorVideoPreview.setOnCompletionListener(mp -> {
+                if (videoReady) editorVideoPreview.start();
+            });
+            editorVideoPreview.setOnClickListener(v -> toggleVideo());
         } catch (Exception e) {
-
-            showVideoError();
+            showVideoError("Video preview unavailable. Choose another video.");
         }
     }
-
-    // =========================================================
-    // TOGGLE VIDEO
-    // =========================================================
 
     private void toggleVideo() {
-
-        if (!videoReady
-                || editorVideoPreview == null) {
-
-            return;
-        }
-
-        if (editorVideoPreview.isPlaying()) {
-
-            editorVideoPreview.pause();
-
-        } else {
-
-            editorVideoPreview.start();
-        }
+        if (!videoReady || editorVideoPreview == null) return;
+        if (editorVideoPreview.isPlaying()) editorVideoPreview.pause();
+        else editorVideoPreview.start();
     }
-
-    // =========================================================
-    // TOOLS
-    // =========================================================
 
     private void setupTools() {
-
-        if (toolAudio != null) {
-
-            toolAudio.setOnClickListener(
-                    v -> startActivity(new Intent(this, AudioSelectionActivity.class))
-            );
-        }
-
-        if (toolText != null) {
-
-            toolText.setOnClickListener(
-                    v -> Toast.makeText(this, "Text tool selected", Toast.LENGTH_SHORT).show()
-            );
-        }
-
-        if (toolVoice != null) {
-
-            toolVoice.setOnClickListener(
-                    v -> Toast.makeText(this, "Voice tool selected", Toast.LENGTH_SHORT).show()
-            );
-        }
-
-        if (toolCaptions != null) {
-
-            toolCaptions.setOnClickListener(
-                    v -> Toast.makeText(this, "Captions tool selected", Toast.LENGTH_SHORT).show()
-            );
-        }
-
-        if (toolStickers != null) {
-
-            toolStickers.setOnClickListener(
-                    v -> Toast.makeText(this, "Stickers tool selected", Toast.LENGTH_SHORT).show()
-            );
-        }
-
-        if (toolEdits != null) {
-
-            toolEdits.setOnClickListener(
-                    v -> startActivity(new Intent(this, FiltersActivity.class))
-            );
-        }
+        if (toolAudio != null) toolAudio.setOnClickListener(
+                v -> startActivity(new Intent(this, AudioSelectionActivity.class)));
+        if (toolText != null) toolText.setOnClickListener(
+                v -> Toast.makeText(this, "Text tool selected", Toast.LENGTH_SHORT).show());
+        if (toolVoice != null) toolVoice.setOnClickListener(
+                v -> Toast.makeText(this, "Voice tool selected", Toast.LENGTH_SHORT).show());
+        if (toolCaptions != null) toolCaptions.setOnClickListener(
+                v -> Toast.makeText(this, "Captions tool selected", Toast.LENGTH_SHORT).show());
+        if (toolStickers != null) toolStickers.setOnClickListener(
+                v -> Toast.makeText(this, "Stickers tool selected", Toast.LENGTH_SHORT).show());
+        if (toolEdits != null) toolEdits.setOnClickListener(
+                v -> startActivity(new Intent(this, FiltersActivity.class)));
     }
-
-    // =========================================================
-    // COMING SOON
-    // =========================================================
-
-    private void showComingSoon(
-            String feature) {
-
-        Toast.makeText(
-                this,
-                feature + " editor next step mein add hoga.",
-                Toast.LENGTH_SHORT
-        ).show();
-    }
-
-    // =========================================================
-    // NEXT BUTTON
-    // =========================================================
 
     private void setupNextButton() {
-
-        if (editorNextButton == null) {
-            return;
-        }
-
-        editorNextButton.setOnClickListener(
-                v -> openNewReel()
-        );
+        if (editorNextButton != null) editorNextButton.setOnClickListener(v -> openNewReel());
     }
-
-    // =========================================================
-    // OPEN NEW REEL
-    // =========================================================
 
     private void openNewReel() {
-
         if (selectedVideoUri == null) {
-
-            Toast.makeText(
-                    this,
-                    "Video select nahi hui.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
+            Toast.makeText(this, "पहले वीडियो चुनें।", Toast.LENGTH_SHORT).show();
             return;
         }
-
-        Intent intent =
-                new Intent(
-                        this,
-                        NewReelActivity.class
-                );
-
-        /*
-         * Selected video New Reel screen
-         * ko pass kar rahe hain.
-         */
-        intent.putExtra(
-                "video_uri",
-                selectedVideoUri.toString()
-        );
-
-        startActivity(
-                intent
-        );
+        Intent intent = new Intent(this, NewReelActivity.class);
+        intent.putExtra("video_uri", selectedVideoUri.toString());
+        startActivity(intent);
     }
 
-    // =========================================================
-    // VIDEO ERROR
-    // =========================================================
-
-    private void showVideoError() {
-
+    private void showVideoError(String message) {
         if (editorVideoError != null) {
-
-            editorVideoError.setText(
-                    "Video preview unavailable"
-            );
-
-            editorVideoError.setVisibility(
-                    View.VISIBLE
-            );
+            editorVideoError.setText(message);
+            editorVideoError.setVisibility(View.VISIBLE);
         }
-
-        Toast.makeText(
-                this,
-                "Video preview open nahi ho saka.",
-                Toast.LENGTH_SHORT
-        ).show();
+        if (editorVideoPreview != null) editorVideoPreview.setVisibility(View.GONE);
     }
 
-    // =========================================================
-    // PAUSE
-    // =========================================================
-
-    @Override
-    protected void onPause() {
-
-        if (editorVideoPreview != null
-                && editorVideoPreview.isPlaying()) {
-
+    @Override protected void onPause() {
+        if (editorVideoPreview != null && editorVideoPreview.isPlaying()) {
             editorVideoPreview.pause();
         }
-
         super.onPause();
     }
 
-    // =========================================================
-    // RESUME
-    // =========================================================
-
-    @Override
-    protected void onResume() {
-
+    @Override protected void onResume() {
         super.onResume();
-
-        if (editorVideoPreview != null
-                && videoReady) {
-
-            editorVideoPreview.start();
-        }
+        if (editorVideoPreview != null && videoReady) editorVideoPreview.start();
     }
 
-    // =========================================================
-    // DESTROY
-    // =========================================================
-
-    @Override
-    protected void onDestroy() {
-
-        if (editorVideoPreview != null) {
-
-            editorVideoPreview.stopPlayback();
-        }
-
+    @Override protected void onDestroy() {
+        if (editorVideoPreview != null) editorVideoPreview.stopPlayback();
         super.onDestroy();
     }
 
-    // =========================================================
-    // BACK
-    // =========================================================
-
-    @Override
-    public void onBackPressed() {
-
-        if (editorVideoPreview != null) {
-
-            editorVideoPreview.pause();
-        }
-
+    @Override public void onBackPressed() {
+        if (editorVideoPreview != null) editorVideoPreview.pause();
         super.onBackPressed();
     }
 }
