@@ -59,6 +59,14 @@ def main():
     if coverage != EXPECTED_COVERAGE:
         fail(f"coverage changed; expected {EXPECTED_COVERAGE}, found {coverage}")
 
+    chapter_one = [item for item in verses if item.get("chapter") == 1]
+    if len(chapter_one) != 47:
+        fail(f"chapter 1 must contain 47 verses, found {len(chapter_one)}")
+    short_explanations = [item.get("verse") for item in chapter_one
+                          if len((item.get("meaning_hi") or "").strip()) < 700]
+    if short_explanations:
+        fail(f"chapter 1 has short Hindi explanations for verses: {short_explanations}")
+
     print("PASS: 18 chapters and all 700 canonical verse keys validated.")
     print("Verified populated fields:", coverage)
     print("Missing translations/explanations remain blank and are rendered as unavailable.")
