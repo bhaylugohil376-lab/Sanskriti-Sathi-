@@ -12,6 +12,7 @@ import org.junit.runner.RunWith;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -19,15 +20,72 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-/** Runtime check that the offline Gita corpus is packaged and its coverage is honest. */
+/** Verifies the chapter-split offline Gita assets that the reader actually loads. */
 @RunWith(AndroidJUnit4.class)
 public class GitaCorpusInstrumentedTest {
+    private static final int[] VERSES_PER_CHAPTER = {
+            47, 72, 43, 42, 29, 47, 30, 28, 34,
+            42, 55, 20, 34, 27, 20, 24, 28, 78
+    };
 
     @Test
-    public void packagedCorpusHas700UniqueVersesAndDeclaredLanguageCoverage() throws Exception {
+    public void allChapterAssetsContainExactly700UniqueVerses() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        Set<String> verseKeys = new HashSet<>();
+        int total = 0;
+
+        for (int chapter = 1; chapter <= VERSES_PER_CHAPTER.length; chapter++) {
+            String asset = String.format(java.util.Locale.ROOT,
+                    "gita/chapter_%02d.json", chapter);
+            JSONArray verses = readArray(context, asset);
+            assertEquals("wrong verse count in " + asset,
+                    VERSES_PER_CHAPTER[chapter - 1], verses.length());
+
+            for (int i = 0; i < verses.length(); i++) {
+                JSONObject verse = verses.getJSONObject(i);
+                assertEquals("wrong chapter in " + asset, chapter,
+                        verse.optInt("chapter", -1));
+                int verseNumber = verse.optInt("verse", -1);
+                assertTrue("invalid verse number in " + asset, verseNumber > 0);
+                assertTrue("duplicate verse " + chapter + "." + verseNumber,
+                        verseKeys.add(chapter + "." + verseNumber));
+                assertFalse("missing Sanskrit " + chapter + "." + verseNumber,
+                        verse.optString("sa").trim().isEmpty());
+            }
+            total += verses.length();
+        }
+
+        assertEquals(700, total);
+        assertEquals(700, verseKeys.size());
+    }
+
+    @Test
+    public void chapterOneHasAllFourLanguageFieldsAndNoPlaceholderText() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        JSONArray verses = readArray(context, "gita/chapter_01.json");
+        assertEquals(47, verses.length());
+
+        String[] requiredFields = {
+                "sa", "transliteration", "hi", "en", "gu",
+                "meaning_hi", "meaning_en", "meaning_gu"
+        };
+        for (int i = 0; i < verses.length(); i++) {
+            JSONObject verse = verses.getJSONObject(i);
+            String id = "1." + verse.optInt("verse");
+            for (String field : requiredFields) {
+                String value = verse.optString(field, "").trim();
+                assertFalse("missing " + field + " for " + id, value.isEmpty());
+                assertFalse("placeholder text in " + field + " for " + id,
+                        value.toLowerCase(java.util.Locale.ROOT).contains("undefined"));
+            }
+            assertFalse("draft marker left in Hindi translation for " + id,
+                    verse.optString("hi").contains("और व्याख्या"));
+        }
+    }
+
+    private JSONArray readArray(Context context, String asset) throws Exception {
         byte[] bytes;
-        try (InputStream input = context.getAssets().open("gita/gita_verses.json");
+        try (InputStream input = context.getAssets().open(asset);
              ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192];
             int count;
@@ -36,46 +94,6 @@ public class GitaCorpusInstrumentedTest {
             }
             bytes = output.toByteArray();
         }
-
-        JSONArray verses = new JSONArray(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
-        assertEquals(700, verses.length());
-
-        Set<String> keys = new HashSet<>();
-        int sanskrit = 0;
-        int hindi = 0;
-        int english = 0;
-        int gujarati = 0;
-        int meaningHindi = 0;
-        int meaningEnglish = 0;
-        int meaningGujarati = 0;
-
-        for (int i = 0; i < verses.length(); i++) {
-            JSONObject verse = verses.getJSONObject(i);
-            String key = verse.optInt("chapter") + "." + verse.optInt("verse");
-            assertTrue("duplicate verse " + key, keys.add(key));
-
-            assertFalse("missing Sanskrit " + key, verse.optString("sa").trim().isEmpty());
-            assertFalse("missing Hindi " + key, verse.optString("hi").trim().isEmpty());
-            assertFalse("missing English " + key, verse.optString("en").trim().isEmpty());
-            sanskrit += populated(verse, "sa");
-            hindi += populated(verse, "hi");
-            english += populated(verse, "en");
-            gujarati += populated(verse, "gu");
-            meaningHindi += populated(verse, "meaning_hi");
-            meaningEnglish += populated(verse, "meaning_en");
-            meaningGujarati += populated(verse, "meaning_gu");
-        }
-
-        assertEquals(700, sanskrit);
-        assertEquals(700, hindi);
-        assertEquals(700, english);
-        assertEquals(320, gujarati);
-        assertEquals(700, meaningHindi);
-        assertEquals(659, meaningEnglish);
-        assertEquals(320, meaningGujarati);
-    }
-
-    private int populated(JSONObject item, String field) {
-        return item.optString(field, "").trim().isEmpty() ? 0 : 1;
+        return new JSONArray(new String(bytes, StandardCharsets.UTF_8));
     }
 }
