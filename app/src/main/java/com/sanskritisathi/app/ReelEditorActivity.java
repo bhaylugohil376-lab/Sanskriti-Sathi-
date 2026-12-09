@@ -8,6 +8,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.VideoView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -22,10 +24,22 @@ public class ReelEditorActivity extends AppCompatActivity {
     private TextView toolStickers;
     private TextView toolEdits;
     private Uri selectedVideoUri;
+    private Uri selectedAudioUri;
     private boolean videoReady = false;
+    private ActivityResultLauncher<Intent> audioSelectionLauncher;
 
     @Override protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        audioSelectionLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() != RESULT_OK || result.getData() == null) return;
+                    selectedAudioUri = result.getData().getData();
+                    if (selectedAudioUri != null) {
+                        toolAudio.setText("🎵\nAudio ✓");
+                        Toast.makeText(this, "Audio track selected", Toast.LENGTH_SHORT).show();
+                    }
+                });
         setContentView(R.layout.activity_reel_editor);
         bindViews();
         getVideoUri();
@@ -92,18 +106,18 @@ public class ReelEditorActivity extends AppCompatActivity {
     }
 
     private void setupTools() {
-        if (toolAudio != null) toolAudio.setOnClickListener(
-                v -> startActivity(new Intent(this, AudioSelectionActivity.class)));
-        if (toolText != null) toolText.setOnClickListener(
-                v -> Toast.makeText(this, "Text tool selected", Toast.LENGTH_SHORT).show());
-        if (toolVoice != null) toolVoice.setOnClickListener(
-                v -> Toast.makeText(this, "Voice tool selected", Toast.LENGTH_SHORT).show());
-        if (toolCaptions != null) toolCaptions.setOnClickListener(
-                v -> Toast.makeText(this, "Captions tool selected", Toast.LENGTH_SHORT).show());
-        if (toolStickers != null) toolStickers.setOnClickListener(
-                v -> Toast.makeText(this, "Stickers tool selected", Toast.LENGTH_SHORT).show());
-        if (toolEdits != null) toolEdits.setOnClickListener(
-                v -> startActivity(new Intent(this, FiltersActivity.class)));
+        if (toolAudio != null) toolAudio.setOnClickListener(v ->
+                audioSelectionLauncher.launch(new Intent(this, AudioSelectionActivity.class)));
+        if (toolText != null) toolText.setOnClickListener(v ->
+                Toast.makeText(this, "Text tool selected", Toast.LENGTH_SHORT).show());
+        if (toolVoice != null) toolVoice.setOnClickListener(v ->
+                Toast.makeText(this, "Voice tool selected", Toast.LENGTH_SHORT).show());
+        if (toolCaptions != null) toolCaptions.setOnClickListener(v ->
+                Toast.makeText(this, "Captions tool selected", Toast.LENGTH_SHORT).show());
+        if (toolStickers != null) toolStickers.setOnClickListener(v ->
+                Toast.makeText(this, "Stickers tool selected", Toast.LENGTH_SHORT).show());
+        if (toolEdits != null) toolEdits.setOnClickListener(v ->
+                startActivity(new Intent(this, FiltersActivity.class)));
     }
 
     private void setupNextButton() {
@@ -117,6 +131,7 @@ public class ReelEditorActivity extends AppCompatActivity {
         }
         Intent intent = new Intent(this, NewReelActivity.class);
         intent.putExtra("video_uri", selectedVideoUri.toString());
+        if (selectedAudioUri != null) intent.putExtra("audio_uri", selectedAudioUri.toString());
         startActivity(intent);
     }
 
@@ -129,9 +144,7 @@ public class ReelEditorActivity extends AppCompatActivity {
     }
 
     @Override protected void onPause() {
-        if (editorVideoPreview != null && editorVideoPreview.isPlaying()) {
-            editorVideoPreview.pause();
-        }
+        if (editorVideoPreview != null && editorVideoPreview.isPlaying()) editorVideoPreview.pause();
         super.onPause();
     }
 
