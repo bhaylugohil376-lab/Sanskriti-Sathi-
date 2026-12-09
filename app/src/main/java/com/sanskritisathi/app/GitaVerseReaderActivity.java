@@ -181,7 +181,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         dataLoader.execute(() -> {
             ArrayList<JSONObject> chapterVerses = new ArrayList<>();
             String loadError = null;
-            try (InputStream in = getAssets().open(chapter == 1 ? "gita/chapter_01.json" : "gita/gita_verses.json");
+            try (InputStream in = getAssets().open(String.format(java.util.Locale.ROOT, "gita/chapter_%02d.json", chapter));
                  ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                 byte[] buffer = new byte[8192];
                 int count;
