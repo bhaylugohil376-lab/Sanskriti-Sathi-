@@ -37,7 +37,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     private final List<JSONObject> verses = new ArrayList<>();
     private int index = 0;
     private Spinner language;
-    private TextView heading, verseNo, sanskrit, translation, meaning, status;
+    private TextView heading, verseNo, sanskrit, translation, wordMeanings, meaning, status;
     private TextView originalLabel, translationLabel, meaningLabel;
     private Button favoriteButton, previousButton, nextButton, shareButton, listenButton, pdfButton;
     private TextToSpeech textToSpeech;
@@ -95,6 +95,11 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         translation = addText(root, "", 18, false);
         translation.setId(R.id.gitaTranslationText);
         stylePanel(translation, 0xFFFFFFFF);
+        TextView wordMeaningLabel = addText(root, "शब्दार्थ / Word meanings", 15, true);
+        wordMeaningLabel.setTextColor(0xFFE65100);
+        wordMeanings = addText(root, "", 16, false);
+        stylePanel(wordMeanings, 0xFFFFFDF2);
+        wordMeanings.setTextIsSelectable(true);
         meaningLabel = addText(root, "सरल व्याख्या / Simple explanation", 15, true);
         meaningLabel.setTextColor(0xFFE65100);
         meaning = addText(root, "", 18, false);
@@ -242,6 +247,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         int lang = language.getSelectedItemPosition();
         String key = lang == 0 ? "sa" : lang == 1 ? "hi" : lang == 2 ? "en" : "gu";
         String meaningKey = lang == 0 ? "" : lang == 1 ? "meaning_hi" : lang == 2 ? "meaning_en" : "meaning_gu";
+        String wordMeaningKey = lang == 2 ? "word_meanings_en" : lang == 3 ? "word_meanings_gu" : "word_meanings_hi";
         String chapterHeading = lang == 2 ? "Chapter " : lang == 3 ? "અધ્યાય " : "अध्याय ";
         heading.setText(lang == 2 ? "The Bhagavad Gita" : lang == 3 ? "શ્રીમદ્ ભગવદ્ ગીતા" : "श्रीमद्भगवद्गीता");
         verseNo.setText(chapterHeading + v.optInt("chapter") + "  •  "
@@ -261,6 +267,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         sanskrit.setText(v.optString("sa", ""));
         String translatedText = v.optString(key, "").trim();
         String explanationText = v.optString(meaningKey, "").trim();
+        String wordMeaningText = v.optString(wordMeaningKey, "").trim();
+        if (lang == 0 && wordMeaningText.isEmpty()) wordMeaningText = v.optString("word_meanings_hi", "").trim();
         String languageName = lang == 0 ? "संस्कृत" : lang == 1 ? "हिन्दी" : lang == 2 ? "English" : "ગુજરાતી";
         String missingTranslation = lang == 0
                 ? "संस्कृत मूल पाठ उपलब्ध नहीं है।"
@@ -277,6 +285,10 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 ? "A simple explanation for this verse is not available yet."
                 : "આ શ્લોકની સરળ ગુજરાતી સમજૂતી હજી ઉપલબ્ધ નથી.";
         translation.setText(translatedText.isEmpty() ? missingTranslation : translatedText);
+        wordMeanings.setText(wordMeaningText.isEmpty()
+                ? (lang == 2 ? "Word meanings are not available for this verse yet."
+                : lang == 3 ? "આ શ્લોકના શબ્દાર્થ હજી ઉપલબ્ધ નથી."
+                : "इस श्लोक के शब्दार्थ अभी उपलब्ध नहीं हैं।") : wordMeaningText);
         meaning.setText(explanationText.isEmpty() ? missingExplanation : explanationText);
         boolean contentComplete = !translatedText.isEmpty() && !explanationText.isEmpty();
         status.setText("मूल संस्कृत • " + languageName
@@ -379,7 +391,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
             String content = "श्रीमद्भगवद्गीता\nअध्याय-श्लोक: " + chapterVerse
                     + "\n\nमूल संस्कृत श्लोक\n" + verse.optString("sa", "")
                     + "\n\nचयनित भाषा का अनुवाद\n" + selectedText
-                    + "\n\nसरल व्याख्या\n" + explanationText;
+                    + "\n\nशब्दार्थ\n" + wordMeanings.getText()
+                    + "\n\nविस्तृत व्याख्या\n" + explanationText;
             TextPaint bodyPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
             bodyPaint.setColor(Color.BLACK);
             bodyPaint.setTextSize(15f);
