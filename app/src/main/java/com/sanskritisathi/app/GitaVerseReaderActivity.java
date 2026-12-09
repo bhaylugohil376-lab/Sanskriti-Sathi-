@@ -97,7 +97,15 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         stylePanel(translation, 0xFFFFFFFF);
         meaningLabel = addText(root, "सरल व्याख्या / Simple explanation", 15, true);
         meaningLabel.setTextColor(0xFFE65100);
-        meaning = addText(root, "", 17, false);
+        meaning = addText(root, "", 18, false);
+        meaning.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+        meaning.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        meaning.setLineSpacing(dp(9), 1.08f);
+        meaning.setIncludeFontPadding(true);
+        meaning.setTextIsSelectable(true);
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            meaning.setJustificationMode(android.text.Layout.JUSTIFICATION_MODE_INTER_WORD);
+        }
         stylePanel(meaning, 0xFFFFF8E8);
         status = addText(root, "", 13, false);
         LinearLayout controls = new LinearLayout(this);
@@ -169,9 +177,11 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         android.graphics.drawable.GradientDrawable panel =
                 new android.graphics.drawable.GradientDrawable();
         panel.setColor(color);
-        panel.setCornerRadius(dp(14));
+        panel.setCornerRadius(dp(18));
         panel.setStroke(dp(1), 0xFFEADCCB);
         view.setBackground(panel);
+        view.setPadding(dp(20), dp(22), dp(20), dp(24));
+        view.setElevation(dp(2));
     }
 
     private void load(int chapter, int requestedVerse) {
@@ -241,8 +251,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 ? "મૂળ સંસ્કૃત શ્લોક" : "मूल संस्कृत श्लोक");
         translationLabel.setText(lang == 2 ? "Translation" : lang == 3 ? "અનુવાદ" : lang == 0
                 ? "संस्कृत मूल पाठ" : "अनुवाद");
-        meaningLabel.setText(lang == 2 ? "Simple explanation" : lang == 3
-                ? "સરળ સમજૂતી" : lang == 0 ? "मूल पाठ" : "सरल व्याख्या");
+        meaningLabel.setText(lang == 2 ? "Detailed explanation" : lang == 3
+                ? "વિસ્તૃત સમજૂતી અને વ્યાખ્યા" : lang == 0 ? "मूल पाठ" : "विस्तृत समझ और व्याख्या");
         previousButton.setText(lang == 2 ? "Previous" : lang == 3 ? "પાછળ" : "पिछला");
         nextButton.setText(lang == 2 ? "Next" : lang == 3 ? "આગળ" : "अगला");
         shareButton.setText(lang == 2 ? "Share" : lang == 3 ? "શેર" : "साझा करें");
