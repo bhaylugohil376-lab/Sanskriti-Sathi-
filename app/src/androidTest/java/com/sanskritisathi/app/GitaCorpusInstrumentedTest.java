@@ -48,10 +48,16 @@ public class GitaCorpusInstrumentedTest {
         int meaningHindi = 0;
         int meaningEnglish = 0;
         int meaningGujarati = 0;
+        int chapterOneVerses = 0;
 
         for (int i = 0; i < verses.length(); i++) {
             JSONObject verse = verses.getJSONObject(i);
             String key = verse.optInt("chapter") + "." + verse.optInt("verse");
+            if (verse.optInt("chapter") == 1) {
+                chapterOneVerses++;
+                assertTrue("chapter 1 Hindi explanation too short at " + key,
+                        verse.optString("meaning_hi", "").trim().length() >= 700);
+            }
             assertTrue("duplicate verse " + key, keys.add(key));
 
             assertFalse("missing Sanskrit " + key, verse.optString("sa").trim().isEmpty());
@@ -66,6 +72,7 @@ public class GitaCorpusInstrumentedTest {
             meaningGujarati += populated(verse, "meaning_gu");
         }
 
+        assertEquals(47, chapterOneVerses);
         assertEquals(700, sanskrit);
         assertEquals(700, hindi);
         assertEquals(700, english);
