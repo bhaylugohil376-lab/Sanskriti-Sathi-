@@ -30,7 +30,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Offline verse reader backed by assets/gita/gita_verses.json. */
+/** Offline verse reader; Chapter 1 uses its dedicated dataset, other chapters use the shared corpus. */
 public class GitaVerseReaderActivity extends AppCompatActivity {
     public static final String EXTRA_CHAPTER_NUMBER = "gita_chapter_number";
     public static final String EXTRA_VERSE_NUMBER = "gita_verse_number";
@@ -181,7 +181,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         dataLoader.execute(() -> {
             ArrayList<JSONObject> chapterVerses = new ArrayList<>();
             String loadError = null;
-            try (InputStream in = getAssets().open("gita/gita_verses.json");
+            try (InputStream in = getAssets().open(chapter == 1 ? "gita/chapter_01.json" : "gita/gita_verses.json");
                  ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                 byte[] buffer = new byte[8192];
                 int count;
