@@ -2,6 +2,7 @@ package com.sanskritisathi.app;
 
 import android.content.ComponentName;
 import android.content.Intent;
+import android.provider.MediaStore;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -12,6 +13,7 @@ import androidx.test.uiautomator.Until;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.junit.Assume;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -55,6 +57,11 @@ public class MediaWorkflowUiTest {
 
     @Test
     public void storyCameraOpensCameraIntent() throws Exception {
+        Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        boolean cameraAvailable = cameraIntent.resolveActivity(
+                InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageManager()) != null;
+        Assume.assumeTrue("This emulator image has no camera application to receive the camera intent",
+                cameraAvailable);
         launch(".StoryUploadActivity");
         assertSystemPickerOpened("cameraButton");
     }
