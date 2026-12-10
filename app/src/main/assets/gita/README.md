@@ -6,7 +6,7 @@ Canonical content file: `gita_verses.json`
 - `sa`: Sanskrit Devanagari original (700/700).
 - `hi`: Hindi translation (700/700).
 - `en`: English translation (700/700).
-- `gu`: Gujarati translation (523/700).
+- `gu`: Gujarati translation (700/700).
 - `meaning_hi`: Hindi plain-language explanations (700/700).
 - `meaning_en`: English plain-language explanations (697/700).
 - `meaning_gu`: Gujarati plain-language explanations (414/700).
@@ -19,12 +19,12 @@ Canonical content file: `gita_verses.json`
 | Sanskrit | 700 / 700 |
 | Hindi | 700 / 700 |
 | English | 700 / 700 |
-| Gujarati | 523 / 700 |
+| Gujarati | 700 / 700 |
 | Hindi explanation | 700 / 700 |
 | English explanation | 697 / 700 |
 | Gujarati explanation | 414 / 700 |
 
-This is not yet a complete four-language edition. Missing fields remain explicitly blank and must not be treated as complete. The Android reader shows an unavailable message for missing fields rather than inventing content.
+The verse translations are populated in all four languages; however, Gujarati explanations remain incomplete, and the newly drafted Gujarati translations for Chapters 11–18 require independent review before release. Missing fields remain explicitly blank and must not be treated as complete. The Android reader shows an unavailable message for missing fields rather than inventing content.
 
 ## Attribution and source
 
@@ -33,7 +33,7 @@ https://github.com/gita/gita
 
 The English records use Shri Purohit Swami's translation; the Hindi records use Swami Tejomayananda's translation. The upstream repository is distributed under The Unlicense. Retain attribution and verify individual translator rights/edition details before commercial distribution.
 
-Gujarati translations for Chapters 11–13 (109 verses) were newly drafted from the existing English verse text for this branch and have not yet received independent scholarly review. Gujarati translations for Chapters 14–18 (177 verses) remain blank. Gujarati explanations for Chapters 11–18 (286 verses) remain blank.\n\nThe chapter/verse selection uses the 700-verse chapter counts in the app catalog; the extra 13.1 variant found in some 701-record datasets is excluded to preserve the requested 700-verse numbering.
+Gujarati translations for Chapters 11–18 (286 verses) were newly drafted from the existing English verse text for this branch and have not yet received independent scholarly review. Gujarati explanations for Chapters 11–18 (286 verses) remain blank.\n\nThe chapter/verse selection uses the 700-verse chapter counts in the app catalog; the extra 13.1 variant found in some 701-record datasets is excluded to preserve the requested 700-verse numbering.
 
 ## Provenance and commercial-release gate
 
