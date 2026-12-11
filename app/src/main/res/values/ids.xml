@@ -3,4 +3,8 @@
     <item name="gitaFavoritesTitle" type="id" />
     <item name="gitaVerseNumberText" type="id" />
     <item name="gitaTranslationText" type="id" />
+    <item type="id" name="gitaSearchInput" />
+    <item type="id" name="gitaNoteButton" />
+    <item type="id" name="gitaNotePreview" />
+    <item type="id" name="gitaSearchBackButton" />
 </resources>

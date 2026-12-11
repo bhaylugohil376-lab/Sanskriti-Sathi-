@@ -19,6 +19,15 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <ImageView
+            android:id="@+id/gitaChapterImage"
+            android:layout_width="match_parent"
+            android:layout_height="104dp"
+            android:layout_marginBottom="10dp"
+            android:background="#FFF8ED"
+            android:contentDescription="Gita chapter illustration"
+            android:scaleType="fitCenter" />
+
         <TextView
             android:id="@+id/gitaChapter"
             android:layout_width="match_parent"

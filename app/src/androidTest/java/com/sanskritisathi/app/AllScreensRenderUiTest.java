@@ -55,7 +55,8 @@ public class AllScreensRenderUiTest {
             {".LoginActivity", "emailInput"},
             {".RegisterActivity", "nameInput"},
             {".GitaActivity", "gitaRecyclerView"},
-            {".GitaFavoritesActivity", "gitaFavoritesTitle"}
+            {".GitaFavoritesActivity", "gitaFavoritesTitle"},
+            {".GitaSearchActivity", "gitaSearchInput"}
     };
 
     @Before

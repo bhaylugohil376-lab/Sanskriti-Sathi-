@@ -4,6 +4,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Gita {
+    private static final String[] GUJARATI_NAMES = {
+            "અર્જુન વિષાદ યોગ", "સાંખ્ય યોગ", "કર્મ યોગ", "જ્ઞાન કર્મ સંન્યાસ યોગ",
+            "કર્મ સંન્યાસ યોગ", "ધ્યાન યોગ", "જ્ઞાન વિજ્ઞાન યોગ", "અક્ષર બ્રહ્મ યોગ",
+            "રાજવિદ્યા રાજગુહ્ય યોગ", "વિભૂતિ વિસ્તાર યોગ", "વિશ્વરૂપ દર્શન યોગ",
+            "ભક્તિ યોગ", "ક્ષેત્ર ક્ષેત્રજ્ઞ વિભાગ યોગ", "ગુણત્રય વિભાગ યોગ",
+            "પુરુષોત્તમ યોગ", "દૈવાસુર સંપદ વિભાગ યોગ", "શ્રદ્ધાત્રય વિભાગ યોગ",
+            "મોક્ષ સંન્યાસ યોગ"
+    };
     private final int chapterNumber;
     private final String chapter;
     private final String title;
@@ -78,7 +86,11 @@ public class Gita {
         return summaryGu;
     }
     public String getDisplayName(int language) {
-        return language == 2 ? englishName : sanskritName;
+        if (language == 2) return englishName;
+        if (language == 3 && chapterNumber >= 1 && chapterNumber <= GUJARATI_NAMES.length) {
+            return GUJARATI_NAMES[chapterNumber - 1];
+        }
+        return sanskritName;
     }
     public void setVerseCount(int ignored) { /* Catalog verse counts are immutable. */ }
 }

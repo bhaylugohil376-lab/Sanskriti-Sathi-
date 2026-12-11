@@ -3,6 +3,8 @@ package com.sanskritisathi.app;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.provider.MediaStore;
+import android.widget.EditText;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -62,7 +64,6 @@ public class MainNavigationUiTest {
         assertTrue("Did not return to Home after " + sourceId, isHomeVisible(10000));
     }
 
-
     @Test
     public void gitaLanguageSelectionReaderAndFavoritesWork() throws Exception {
         device.findObject(resource("exploreNavButton")).click();
@@ -85,7 +86,7 @@ public class MainNavigationUiTest {
         assertTrue("Gita chapter list was not restored",
                 device.wait(Until.hasObject(resource("gitaChapter")), 8000));
         device.findObject(resource("gitaChapter")).click();
-        assertTrue("Gita chapter details did not open",
+        assertTrue("Gita chapter detail did not open",
                 device.wait(Until.hasObject(resource("readGitaVersesButton")), 8000));
         device.findObject(resource("readGitaVersesButton")).click();
 
@@ -93,6 +94,42 @@ public class MainNavigationUiTest {
                 device.wait(Until.hasObject(resource("gitaVerseNumberText")), 10000));
         assertTrue("Selected Gujarati language was not preserved in reader",
                 device.wait(Until.hasObject(By.text("ગુજરાતી")), 5000));
+    }
+
+    @Test
+    public void gitaSearchAndVerseNotesOpen() throws Exception {
+        device.findObject(resource("exploreNavButton")).click();
+        assertTrue("Explore did not open",
+                device.wait(Until.hasObject(resource("categoryKnowledge")), 8000));
+        device.findObject(resource("categoryKnowledge")).click();
+        assertTrue("Gita home did not open",
+                device.wait(Until.hasObject(resource("gitaSearchButton")), 8000));
+        device.findObject(resource("gitaSearchButton")).click();
+        assertTrue("Gita search screen did not open",
+                device.wait(Until.hasObject(resource("gitaSearchInput")), 8000));
+        device.findObject(resource("gitaSearchInput")).setText("47");
+        assertTrue("Search result was not rendered",
+                device.wait(Until.hasObject(By.textContains("कर्मण्येवाधिकारस्ते")), 8000));
+        device.findObject(resource("gitaSearchBackButton")).click();
+        assertTrue("Gita home was not restored",
+                device.wait(Until.hasObject(resource("gitaRecyclerView")), 8000));
+        device.findObject(resource("gitaChapter")).click();
+        assertTrue("Chapter detail did not open after search",
+                device.wait(Until.hasObject(resource("readGitaVersesButton")), 8000));
+        device.findObject(resource("readGitaVersesButton")).click();
+        assertTrue("Reader did not open",
+                device.wait(Until.hasObject(resource("gitaNoteButton")), 8000));
+        new UiScrollable(new UiSelector().scrollable(true))
+                .scrollIntoView(new UiSelector().resourceId(PACKAGE + ":id/gitaNoteButton"));
+        device.findObject(resource("gitaNoteButton")).click();
+        assertTrue("Note editor did not open",
+                device.wait(Until.hasObject(By.text("Save")), 4000));
+        UiObject2 noteEditor = device.wait(Until.findObject(By.clazz(EditText.class)), 4000);
+        assertTrue("Note input was not available", noteEditor != null);
+        noteEditor.setText("Gita UI test note");
+        device.findObject(By.text("Save")).click();
+        assertTrue("Saved note was not rendered",
+                device.wait(Until.hasObject(By.textContains("Gita UI test note")), 4000));
     }
 
     @Test
