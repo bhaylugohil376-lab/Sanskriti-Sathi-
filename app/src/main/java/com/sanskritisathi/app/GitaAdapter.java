@@ -2,6 +2,7 @@ package com.sanskritisathi.app;
 
 import android.content.Context;
 import android.content.Intent;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,34 +12,66 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder> {
     private final Context context;
-    private final ArrayList<Gita> chapters;
+    private final ArrayList<Gita> allChapters;
+    private final ArrayList<Gita> visibleChapters;
     private int language = 0;
+    private String currentQuery = "";
 
     public GitaAdapter(Context context, ArrayList<Gita> chapters) {
         this.context = context;
-        this.chapters = chapters;
+        this.allChapters = new ArrayList<>(chapters);
+        this.visibleChapters = new ArrayList<>(chapters);
     }
 
     public void setLanguage(int selectedLanguage) {
         language = Math.max(0, Math.min(3, selectedLanguage));
+        applyFilter();
+    }
+
+    public void filter(CharSequence query) {
+        currentQuery = query == null ? "" : query.toString().trim();
+        applyFilter();
+    }
+
+    private void applyFilter() {
+        visibleChapters.clear();
+        if (TextUtils.isEmpty(currentQuery)) {
+            visibleChapters.addAll(allChapters);
+        } else {
+            String needle = currentQuery.toLowerCase(Locale.ROOT);
+            for (Gita chapter : allChapters) {
+                String chapterLabel = language == 2
+                        ? "chapter " + chapter.getChapterNumber()
+                        : language == 3 ? "અધ્યાય " + chapter.getChapterNumber()
+                        : "अध्याय " + chapter.getChapterNumber();
+                String searchable = chapterLabel + " "
+                        + chapter.getDisplayName(language) + " "
+                        + chapter.getSummary(language);
+                if (searchable.toLowerCase(Locale.ROOT).contains(needle)) {
+                    visibleChapters.add(chapter);
+                }
+            }
+        }
         notifyDataSetChanged();
     }
 
     @NonNull @Override
     public GitaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new GitaViewHolder(LayoutInflater.from(context).inflate(R.layout.item_gita, parent, false));
+        return new GitaViewHolder(LayoutInflater.from(context)
+                .inflate(R.layout.item_gita, parent, false));
     }
 
     @Override public void onBindViewHolder(@NonNull GitaViewHolder holder, int position) {
-        Gita chapter = chapters.get(position);
+        Gita chapter = visibleChapters.get(position);
         String chapterLabel = language == 2 ? "Chapter " + chapter.getChapterNumber()
                 : language == 3 ? "અધ્યાય " + chapter.getChapterNumber()
                 : "अध्याय " + chapter.getChapterNumber();
         holder.chapter.setText(chapterLabel + "  •  " + chapter.getVerseCount()
-                + (language == 2 ? " verses" : " श्लोक"));
+                + (language == 2 ? " verses" : language == 3 ? " શ્લોક" : " श्लोक"));
         holder.title.setText(chapter.getDisplayName(language));
         holder.introduction.setText(chapter.getSummary(language));
         holder.teachings.setVisibility(View.GONE);
@@ -55,7 +88,7 @@ public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder
         });
     }
 
-    @Override public int getItemCount() { return chapters == null ? 0 : chapters.size(); }
+    @Override public int getItemCount() { return visibleChapters.size(); }
 
     static class GitaViewHolder extends RecyclerView.ViewHolder {
         final TextView chapter, title, introduction, teachings, explanation;

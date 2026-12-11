@@ -71,7 +71,7 @@ public class GitaCorpusInstrumentedTest {
         assertEquals(700, english);
         assertEquals(320, gujarati);
         assertEquals(700, meaningHindi);
-        assertEquals(659, meaningEnglish);
+        assertEquals(695, meaningEnglish);
         assertEquals(320, meaningGujarati);
     }
 

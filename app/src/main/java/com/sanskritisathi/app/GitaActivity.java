@@ -1,12 +1,15 @@
 package com.sanskritisathi.app;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -45,11 +48,23 @@ public class GitaActivity extends AppCompatActivity {
 
         RecyclerView recyclerView = findViewById(R.id.gitaRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setNestedScrollingEnabled(false);
         chapters = new ArrayList<>();
         for (GitaChapter chapter : GitaCatalog.CHAPTERS) chapters.add(new Gita(chapter));
         adapter = new GitaAdapter(this, chapters);
         adapter.setLanguage(savedLanguage);
         recyclerView.setAdapter(adapter);
+
+        EditText search = findViewById(R.id.gitaSearchInput);
+        search.setHint(savedLanguage == 2 ? "Search chapters"
+                : savedLanguage == 3 ? "અધ્યાય શોધો" : "अध्याय खोजें");
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                adapter.filter(s);
+            }
+            @Override public void afterTextChanged(Editable s) { }
+        });
 
         languageSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -57,6 +72,9 @@ public class GitaActivity extends AppCompatActivity {
                         .putInt("language_position", position).apply();
                 adapter.setLanguage(position);
                 renderHeader(position);
+                search.setHint(position == 2 ? "Search chapters"
+                        : position == 3 ? "અધ્યાય શોધો" : "अध्याय खोजें");
+                adapter.filter(search.getText());
             }
             @Override public void onNothingSelected(AdapterView<?> parent) { }
         });
@@ -71,7 +89,7 @@ public class GitaActivity extends AppCompatActivity {
         } else if (language == 3) {
             headerTitle.setText("શ્રીમદ્ ભગવદ્ ગીતા");
             headerSubtitle.setText("18 અધ્યાય • 700 શ્લોક");
-            favoritesButton.setText("★ મનપસંદ શ્લોક");
+            favoritesButton.setText("★ મનપસંદ");
         } else if (language == 0) {
             headerTitle.setText("श्रीमद्भगवद्गीता");
             headerSubtitle.setText("अष्टादश अध्याय • ७०० श्लोक");
@@ -79,7 +97,7 @@ public class GitaActivity extends AppCompatActivity {
         } else {
             headerTitle.setText("श्रीमद्भगवद्गीता");
             headerSubtitle.setText("१८ अध्याय • ७०० श्लोक");
-            favoritesButton.setText("★ पसंदीदा श्लोक");
+            favoritesButton.setText("★ पसंदीदा");
         }
     }
 }
