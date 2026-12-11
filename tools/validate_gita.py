@@ -12,7 +12,7 @@ EXPECTED_COVERAGE = {
     "en": 700,
     "gu": 320,
     "meaning_hi": 700,
-    "meaning_en": 659,
+    "meaning_en": 700,
     "meaning_gu": 320,
 }
 
