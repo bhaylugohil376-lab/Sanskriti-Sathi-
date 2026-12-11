@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="18dp"
-    app:cardElevation="2dp"
-    android:background="#FFFFFF"
-
-    app:cardUseCompatPadding="true"
->
+    android:layout_marginBottom="10dp"
+    app:cardBackgroundColor="#211C19"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:cardUseCompatPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -23,49 +19,42 @@
             android:id="@+id/gitaChapter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Chapter 1"
-            android:textSize="18sp"
-            android:textColor="#E65100"
+            android:text="अध्याय 1 • 47 श्लोक"
+            android:textColor="#FF922E"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/gitaTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Arjuna Vishada Yoga"
-            android:textSize="22sp"
-            android:textColor="#3B2117"
-            android:textStyle="bold" />
+            android:layout_marginTop="5dp"
+            android:text="अर्जुनविषादयोग"
+            android:textColor="#FFF8F2"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:lineSpacingExtra="2dp" />
 
         <TextView
             android:id="@+id/gitaIntroduction"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="परिचय"
-            android:textSize="16sp"
-            android:lineSpacingExtra="5dp"
-            android:textColor="#4E342E" />
+            android:layout_marginTop="8dp"
+            android:text="अध्याय का परिचय"
+            android:textColor="#C9BEB5"
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp" />
 
         <TextView
             android:id="@+id/gitaTeachings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="मुख्य शिक्षाएँ"
-            android:textSize="16sp"
-            android:lineSpacingExtra="4dp" />
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/gitaExplanation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="सरल व्याख्या"
-            android:textSize="16sp"
-            android:lineSpacingExtra="4dp" />
-
+            android:visibility="gone" />
     </LinearLayout>
-
 </androidx.cardview.widget.CardView>
