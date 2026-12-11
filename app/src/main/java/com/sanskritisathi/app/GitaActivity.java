@@ -24,8 +24,9 @@ public class GitaActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gita);
 
+        // English is the first-launch default. A user's saved language is retained.
         int savedLanguage = getSharedPreferences("GitaReaderPrefs", MODE_PRIVATE)
-                .getInt("language_position", 0);
+                .getInt("language_position", 2);
         savedLanguage = Math.max(0, Math.min(3, savedLanguage));
 
         Spinner languageSpinner = findViewById(R.id.gitaLanguageSpinner);
@@ -66,7 +67,7 @@ public class GitaActivity extends AppCompatActivity {
         if (headerTitle == null || headerSubtitle == null || favoritesButton == null) return;
         if (language == 2) {
             headerTitle.setText("The Bhagavad Gita");
-            headerSubtitle.setText("18 chapters • 700 verses");
+            headerSubtitle.setText("18 Chapters • 700 Verses");
             favoritesButton.setText("★ Favorites");
         } else if (language == 3) {
             headerTitle.setText("શ્રીમદ્ ભગવદ્ ગીતા");
