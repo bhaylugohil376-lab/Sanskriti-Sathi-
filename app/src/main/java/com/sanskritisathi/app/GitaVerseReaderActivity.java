@@ -268,11 +268,15 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 : "આ શ્લોકની સરળ ગુજરાતી સમજૂતી હજી ઉપલબ્ધ નથી.";
         translation.setText(translatedText.isEmpty() ? missingTranslation : translatedText);
         meaning.setText(explanationText.isEmpty() ? missingExplanation : explanationText);
-        boolean contentComplete = !translatedText.isEmpty() && !explanationText.isEmpty();
-        status.setText("मूल संस्कृत • " + languageName
-                + (contentComplete
-                ? " • Translation and explanation available"
-                : " • Content incomplete"));
+        boolean contentComplete = lang == 0
+                ? !translatedText.isEmpty()
+                : !translatedText.isEmpty() && !explanationText.isEmpty();
+        String availability = lang == 0
+                ? (contentComplete ? " • मूल संस्कृत पाठ उपलब्ध" : " • संस्कृत पाठ अनुपलब्ध")
+                : (contentComplete
+                    ? " • Translation and explanation available"
+                    : " • Content incomplete");
+        status.setText("मूल संस्कृत • " + languageName + availability);
         updateFavoriteButton();
     }
     private String favoriteKey() {
