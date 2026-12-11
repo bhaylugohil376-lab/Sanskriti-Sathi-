@@ -10,6 +10,8 @@ Canonical content file: `gita_verses.json`
 - `meaning_hi`: Hindi plain-language explanations (700/700).
 - `meaning_en`: English plain-language explanations (700/700).
 - `meaning_gu`: Gujarati plain-language explanations (320/700).
+- `sa_gu`: Sanskrit original rendered in Gujarati script for Chapter 1 (47/47).
+- Chapter 1 Gujarati translation and expanded explanation: 47/47 records populated.
 - `transliteration`: IAST transliteration.
 
 ## Current verified coverage
