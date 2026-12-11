@@ -248,7 +248,7 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         shareButton.setText(lang == 2 ? "Share" : lang == 3 ? "શેર" : "साझा करें");
         listenButton.setText(lang == 2 ? "Listen" : lang == 3 ? "સાંભળો" : "सुनें");
         pdfButton.setText("PDF");
-        sanskrit.setText(v.optString("sa", ""));
+        sanskrit.setText(lang == 3 ? v.optString("sa_gu", v.optString("sa", "")) : v.optString("sa", ""));
         String translatedText = v.optString(key, "").trim();
         String explanationText = v.optString(meaningKey, "").trim();
         String languageName = lang == 0 ? "संस्कृत" : lang == 1 ? "हिन्दी" : lang == 2 ? "English" : "ગુજરાતી";
