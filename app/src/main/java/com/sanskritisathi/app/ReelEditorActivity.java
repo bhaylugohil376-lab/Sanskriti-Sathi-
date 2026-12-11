@@ -126,17 +126,12 @@ public class ReelEditorActivity extends AppCompatActivity {
                         "video_uri"
                 );
 
-        if (uriString == null
-                || uriString.trim().isEmpty()) {
-
-            Toast.makeText(
-                    this,
-                    "Video nahi mili.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            finish();
-
+        if (uriString == null || uriString.trim().isEmpty()) {
+            // Keep the editor usable: audio and filter tools do not require a preview URI.
+            if (editorVideoError != null) {
+                editorVideoError.setText("Select a video to preview and edit it.");
+                editorVideoError.setVisibility(View.VISIBLE);
+            }
             return;
         }
 
@@ -147,13 +142,10 @@ public class ReelEditorActivity extends AppCompatActivity {
 
         } catch (Exception e) {
 
-            Toast.makeText(
-                    this,
-                    "Invalid video.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            finish();
+            if (editorVideoError != null) {
+                editorVideoError.setText("The selected video URI is invalid.");
+                editorVideoError.setVisibility(View.VISIBLE);
+            }
         }
     }
 
@@ -330,13 +322,7 @@ public class ReelEditorActivity extends AppCompatActivity {
     private void openNewReel() {
 
         if (selectedVideoUri == null) {
-
-            Toast.makeText(
-                    this,
-                    "Video select nahi hui.",
-                    Toast.LENGTH_SHORT
-            ).show();
-
+            Toast.makeText(this, "Pehle video select karein.", Toast.LENGTH_SHORT).show();
             return;
         }
 

@@ -4,6 +4,21 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Gita {
+    private static final String[] CHAPTER_NAMES_HI = {
+            "अर्जुन विषाद योग", "सांख्य योग", "कर्म योग", "ज्ञान कर्म संन्यास योग",
+            "कर्म संन्यास योग", "ध्यान योग", "ज्ञान विज्ञान योग", "अक्षर ब्रह्म योग",
+            "राजविद्या राजगुह्य योग", "विभूति योग", "विश्वरूप दर्शन योग", "भक्ति योग",
+            "क्षेत्र क्षेत्रज्ञ विभाग योग", "गुणत्रय विभाग योग", "पुरुषोत्तम योग",
+            "दैवासुर संपद विभाग योग", "श्रद्धात्रय विभाग योग", "मोक्ष संन्यास योग"
+    };
+    private static final String[] CHAPTER_NAMES_GU = {
+            "અર્જુન વિષાદ યોગ", "સાંખ્ય યોગ", "કર્મ યોગ", "જ્ઞાન કર્મ સંન્યાસ યોગ",
+            "કર્મ સંન્યાસ યોગ", "ધ્યાન યોગ", "જ્ઞાન વિજ્ઞાન યોગ", "અક્ષર બ્રહ્મ યોગ",
+            "રાજવિદ્યા રાજગુહ્ય યોગ", "વિભૂતિ યોગ", "વિશ્વરૂપ દર્શન યોગ", "ભક્તિ યોગ",
+            "ક્ષેત્ર ક્ષેત્રજ્ઞ વિભાગ યોગ", "ગુણત્રય વિભાગ યોગ", "પુરુષોત્તમ યોગ",
+            "દૈવાસુર સંપદ વિભાગ યોગ", "શ્રદ્ધાત્રય વિભાગ યોગ", "મોક્ષ સંન્યાસ યોગ"
+    };
+
     private final int chapterNumber;
     private final String chapter;
     private final String title;
@@ -71,14 +86,23 @@ public class Gita {
     public int getVerseCount() { return verseCount; }
     public String getSanskritName() { return sanskritName; }
     public String getEnglishName() { return englishName; }
+
     public String getSummary(int language) {
-        if (language == 0) return "मूल संस्कृत श्लोक इस अध्याय के पाठ में उपलब्ध हैं।";
+        if (language == 0) return sanskritName;
         if (language == 1) return summaryHi;
         if (language == 2) return summaryEn;
         return summaryGu;
     }
+
     public String getDisplayName(int language) {
-        return language == 2 ? englishName : sanskritName;
+        int index = chapterNumber - 1;
+        if (language == 2) return englishName;
+        if (language == 1 && index >= 0 && index < CHAPTER_NAMES_HI.length)
+            return CHAPTER_NAMES_HI[index];
+        if (language == 3 && index >= 0 && index < CHAPTER_NAMES_GU.length)
+            return CHAPTER_NAMES_GU[index];
+        return sanskritName;
     }
+
     public void setVerseCount(int ignored) { /* Catalog verse counts are immutable. */ }
 }

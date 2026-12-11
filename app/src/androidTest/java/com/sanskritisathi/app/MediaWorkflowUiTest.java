@@ -11,6 +11,7 @@ import androidx.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.Assume;
 import org.junit.runner.RunWith;
 
 import static org.junit.Assert.assertNotNull;
@@ -55,6 +56,10 @@ public class MediaWorkflowUiTest {
 
     @Test
     public void storyCameraOpensCameraIntent() throws Exception {
+        Intent cameraIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+        Assume.assumeNotNull(InstrumentationRegistry.getInstrumentation()
+                .getTargetContext().getPackageManager().resolveActivity(
+                        cameraIntent, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY));
         launch(".StoryUploadActivity");
         assertSystemPickerOpened("cameraButton");
     }

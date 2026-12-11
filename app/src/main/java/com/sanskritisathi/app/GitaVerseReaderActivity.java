@@ -39,7 +39,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     private Spinner language;
     private TextView heading, verseNo, sanskrit, translation, meaning, status;
     private TextView originalLabel, translationLabel, meaningLabel;
-    private Button favoriteButton, previousButton, nextButton, shareButton, listenButton, pdfButton;
+    private Button favoriteButton, previousButton, nextButton, shareButton, listenButton, pdfButton, practiceButton, learnedButton;
+    private boolean practiceMode;
     private TextToSpeech textToSpeech;
     private boolean textToSpeechReady;
     private ActivityResultLauncher<Intent> pdfCreator;
@@ -100,6 +101,12 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         meaning = addText(root, "", 17, false);
         stylePanel(meaning, 0xFFFFF8E8);
         status = addText(root, "", 13, false);
+        practiceButton = new Button(this);
+        practiceButton.setAllCaps(false);
+        learnedButton = new Button(this);
+        learnedButton.setAllCaps(false);
+        root.addView(practiceButton, new LinearLayout.LayoutParams(-1, dp(48)));
+        root.addView(learnedButton, new LinearLayout.LayoutParams(-1, dp(48)));
         LinearLayout controls = new LinearLayout(this);
         controls.setOrientation(LinearLayout.HORIZONTAL);
         previousButton = new Button(this);
@@ -133,6 +140,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         shareButton.setOnClickListener(v -> shareCurrentVerse());
         listenButton.setOnClickListener(v -> speakCurrentVerse());
         pdfButton.setOnClickListener(v -> requestPdfExport());
+        practiceButton.setOnClickListener(v -> { practiceMode = !practiceMode; render(); });
+        learnedButton.setOnClickListener(v -> markLearned());
 
         previousButton.setOnClickListener(v -> step(-1));
         nextButton.setOnClickListener(v -> step(1));
@@ -248,7 +257,14 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         shareButton.setText(lang == 2 ? "Share" : lang == 3 ? "શેર" : "साझा करें");
         listenButton.setText(lang == 2 ? "Listen" : lang == 3 ? "સાંભળો" : "सुनें");
         pdfButton.setText("PDF");
-        sanskrit.setText(v.optString("sa", ""));
+        boolean learned = isLearned();
+        practiceButton.setText(lang == 2 ? (practiceMode ? "Show verse" : "Practice from memory")
+                : lang == 3 ? (practiceMode ? "શ્લોક બતાવો" : "યાદ અભ્યાસ કરો")
+                : (practiceMode ? "श्लोक दिखाएँ" : "याद अभ्यास करें"));
+        learnedButton.setText(lang == 2 ? (learned ? "✓ Learned" : "Mark as learned")
+                : lang == 3 ? (learned ? "✓ યાદ થયું" : "યાદ થઈ ગયું")
+                : (learned ? "✓ याद हो गया" : "याद हो गया चिह्नित करें"));
+        sanskrit.setText(practiceMode ? (lang == 2 ? "Recall the Sanskrit verse, then tap Show verse." : lang == 3 ? "સંસ્કૃત શ્લોક યાદ કરો, પછી બતાવો દબાવો." : "संस्कृत श्लोक मन में दोहराएँ, फिर श्लोक दिखाएँ दबाएँ।") : v.optString("sa", ""));
         String translatedText = v.optString(key, "").trim();
         String explanationText = v.optString(meaningKey, "").trim();
         String languageName = lang == 0 ? "संस्कृत" : lang == 1 ? "हिन्दी" : lang == 2 ? "English" : "ગુજરાતી";
@@ -275,6 +291,30 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
                 : " • Content incomplete"));
         updateFavoriteButton();
     }
+    private String learnedKey() {
+        if (verses.isEmpty()) return "";
+        JSONObject verse = verses.get(index);
+        return "learned_" + verse.optInt("chapter") + "_" + verse.optInt("verse");
+    }
+
+    private boolean isLearned() {
+        return getSharedPreferences("GitaMemorization", MODE_PRIVATE)
+                .getBoolean(learnedKey(), false);
+    }
+
+    private void markLearned() {
+        if (verses.isEmpty()) return;
+        boolean learned = !isLearned();
+        getSharedPreferences("GitaMemorization", MODE_PRIVATE).edit()
+                .putBoolean(learnedKey(), learned).apply();
+        render();
+        int lang = language.getSelectedItemPosition();
+        String message = lang == 2 ? (learned ? "Verse marked as learned" : "Learning mark removed")
+                : lang == 3 ? (learned ? "શ્લોક યાદ તરીકે સાચવ્યો" : "યાદનો નિશાન દૂર કર્યો")
+                : (learned ? "श्लोक याद के रूप में सहेजा" : "याद का निशान हटा दिया");
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
     private String favoriteKey() {
         if (verses.isEmpty()) return "";
         JSONObject verse = verses.get(index);
@@ -287,9 +327,14 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     }
 
     private void updateFavoriteButton() {
-        if (favoriteButton != null && !verses.isEmpty()) {
-            favoriteButton.setText(isFavorite() ? "★ Saved" : "☆ Save");
-        }
+        if (favoriteButton == null || verses.isEmpty()) return;
+        boolean saved = isFavorite();
+        int lang = language == null ? 0 : language.getSelectedItemPosition();
+        String label;
+        if (lang == 2) label = saved ? "★ Saved" : "☆ Save";
+        else if (lang == 3) label = saved ? "★ સાચવ્યું" : "☆ સાચવો";
+        else label = saved ? "★ सहेजा गया" : "☆ सहेजें";
+        favoriteButton.setText(label);
     }
 
     private void toggleFavorite() {
@@ -298,7 +343,11 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         getSharedPreferences("GitaFavorites", MODE_PRIVATE).edit()
                 .putBoolean(favoriteKey(), saved).apply();
         updateFavoriteButton();
-        Toast.makeText(this, saved ? "Favorite saved" : "Favorite removed",
+        int lang = language.getSelectedItemPosition();
+        String message = lang == 2 ? (saved ? "Favorite saved" : "Favorite removed")
+                : lang == 3 ? (saved ? "મનપસંદમાં સાચવ્યું" : "મનપસંદમાંથી દૂર કર્યું")
+                : (saved ? "पसंदीदा में सहेजा गया" : "पसंदीदा से हटाया गया");
+        Toast.makeText(this, message,
                 Toast.LENGTH_SHORT).show();
     }
 
@@ -314,7 +363,9 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, shareText);
-        startActivity(Intent.createChooser(intent, "Share Gita verse"));
+        String chooserTitle = lang == 2 ? "Share Gita verse"
+                : lang == 3 ? "ગીતા શ્લોક શેર કરો" : "गीता श्लोक साझा करें";
+        startActivity(Intent.createChooser(intent, chooserTitle));
     }
 
     private void speakCurrentVerse() {
