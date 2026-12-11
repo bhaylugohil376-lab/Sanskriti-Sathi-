@@ -13,6 +13,7 @@ public class Gita {
     private final int verseCount;
     private final String sanskritName;
     private final String englishName;
+    private final String gujaratiName;
     private final String summaryHi;
     private final String summaryEn;
     private final String summaryGu;
@@ -32,6 +33,7 @@ public class Gita {
         this.verseCount = Math.max(0, verseCount);
         this.sanskritName = "";
         this.englishName = this.title;
+        this.gujaratiName = "";
         this.summaryHi = this.introduction;
         this.summaryEn = "";
         this.summaryGu = "";
@@ -47,6 +49,7 @@ public class Gita {
         this.verseCount = chapter.verseCount;
         this.sanskritName = chapter.sanskritName;
         this.englishName = chapter.name;
+        this.gujaratiName = chapter.gujaratiName;
         this.summaryHi = chapter.summaryHi;
         this.summaryEn = chapter.summaryEn;
         this.summaryGu = chapter.summaryGu;
@@ -71,14 +74,20 @@ public class Gita {
     public int getVerseCount() { return verseCount; }
     public String getSanskritName() { return sanskritName; }
     public String getEnglishName() { return englishName; }
+    public String getGujaratiName() { return gujaratiName; }
+
     public String getSummary(int language) {
-        if (language == 0) return "मूल संस्कृत श्लोक इस अध्याय के पाठ में उपलब्ध हैं।";
+        if (language == 0) return "";
         if (language == 1) return summaryHi;
         if (language == 2) return summaryEn;
         return summaryGu;
     }
+
     public String getDisplayName(int language) {
-        return language == 2 ? englishName : sanskritName;
+        if (language == 2) return englishName;
+        if (language == 3) return gujaratiName.isEmpty() ? sanskritName : gujaratiName;
+        return sanskritName;
     }
+
     public void setVerseCount(int ignored) { /* Catalog verse counts are immutable. */ }
 }

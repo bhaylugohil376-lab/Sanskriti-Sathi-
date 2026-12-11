@@ -36,11 +36,15 @@ public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder
         Gita chapter = chapters.get(position);
         String chapterLabel = language == 2 ? "Chapter " + chapter.getChapterNumber()
                 : language == 3 ? "અધ્યાય " + chapter.getChapterNumber()
+                : language == 0 ? "अध्याय " + chapter.getChapterNumber()
                 : "अध्याय " + chapter.getChapterNumber();
-        holder.chapter.setText(chapterLabel + "  •  " + chapter.getVerseCount()
-                + (language == 2 ? " verses" : " श्लोक"));
+        String verseSuffix = language == 2 ? " verses" : language == 3 ? " શ્લોક"
+                : language == 0 ? " श्लोक" : " श्लोक";
+        holder.chapter.setText(chapterLabel + "  •  " + chapter.getVerseCount() + verseSuffix);
         holder.title.setText(chapter.getDisplayName(language));
-        holder.introduction.setText(chapter.getSummary(language));
+        String summary = chapter.getSummary(language);
+        holder.introduction.setText(summary);
+        holder.introduction.setVisibility(summary.trim().isEmpty() ? View.GONE : View.VISIBLE);
         holder.teachings.setVisibility(View.GONE);
         holder.explanation.setVisibility(View.GONE);
 
@@ -49,7 +53,7 @@ public class GitaAdapter extends RecyclerView.Adapter<GitaAdapter.GitaViewHolder
             intent.putExtra(GitaDetailActivity.EXTRA_CHAPTER_NUMBER, chapter.getChapterNumber());
             intent.putExtra(GitaDetailActivity.EXTRA_CHAPTER, chapterLabel);
             intent.putExtra(GitaDetailActivity.EXTRA_TITLE, chapter.getDisplayName(language));
-            intent.putExtra(GitaDetailActivity.EXTRA_INTRODUCTION, chapter.getSummary(language));
+            intent.putExtra(GitaDetailActivity.EXTRA_INTRODUCTION, summary);
             intent.putExtra(GitaDetailActivity.EXTRA_LANGUAGE, language);
             context.startActivity(intent);
         });
