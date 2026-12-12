@@ -43,3 +43,8 @@ The chapter/verse selection uses the 700-verse chapter counts in the app catalog
 The repository records the upstream source for the Sanskrit text and the selected Hindi/English translation fields, but it does **not** currently record a verifiable source and redistribution license for the 320 populated Gujarati translations, the verse-level explanation fields, or all translator-specific text. The upstream repository's Unlicense must not be assumed to grant rights to third-party translations or commentary.
 
 Keep the populated Gujarati and explanation fields marked as provenance-unverified until their exact source, translator/publisher, and redistribution permission are documented. Do not represent this corpus as a complete four-language edition, and do not include unverified text in a commercial release until rights are cleared. Missing fields are intentionally blank.
+
+
+## Separate chapter assets
+
+The offline reader loads one JSON asset per chapter: `chapter_01.json` through `chapter_18.json`. Chapter 1 uses its dedicated verse dataset; Chapters 2–18 are split from the existing 700-verse corpus. The shared `gita_verses.json` is retained as the original consolidated source corpus. Empty language fields remain empty and the reader shows the existing unavailable-content message; no missing translations or explanations are fabricated.
