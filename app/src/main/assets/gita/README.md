@@ -6,10 +6,10 @@ Canonical content file: `gita_verses.json`
 - `sa`: Sanskrit Devanagari original (700/700).
 - `hi`: Hindi translation (700/700).
 - `en`: English translation (700/700).
-- `gu`: Gujarati translation (320/700).
+- `gu`: Gujarati translation (348/700).
 - `meaning_hi`: Hindi plain-language explanations (700/700).
 - `meaning_en`: English plain-language explanations (659/700).
-- `meaning_gu`: Gujarati plain-language explanations (320/700).
+- `meaning_gu`: Gujarati plain-language explanations (348/700).
 - `transliteration`: IAST transliteration.
 
 ## Current verified coverage
