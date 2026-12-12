@@ -6,15 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ASSET_DIR = ROOT / "app/src/main/assets/gita"
 EXPECTED_CHAPTER_COUNTS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]
-EXPECTED_COVERAGE = {
-    "sa": 700,
-    "hi": 700,
-    "en": 700,
-    "gu": 320,
-    "meaning_hi": 700,
-    "meaning_en": 700,
-    "meaning_gu": 320,
-}
+EXPECTED_COVERAGE = {"sa": 700}
 
 def fail(message):
     raise SystemExit("FAIL: " + message)
@@ -61,7 +53,7 @@ def main():
 
     print("PASS: 18 chapters and all 700 canonical verse keys validated.")
     print("Verified populated fields:", coverage)
-    print("Missing translations/explanations remain blank and are rendered as unavailable.")
+    print("Only the original Sanskrit shloka field is retained.")
 
 if __name__ == "__main__":
     main()
