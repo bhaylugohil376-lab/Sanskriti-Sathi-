@@ -10,10 +10,10 @@ EXPECTED_COVERAGE = {
     "sa": 700,
     "hi": 700,
     "en": 700,
-    "gu": 338,
+    "gu": 348,
     "meaning_hi": 700,
     "meaning_en": 659,
-    "meaning_gu": 338,
+    "meaning_gu": 348,
 }
 
 def fail(message):
