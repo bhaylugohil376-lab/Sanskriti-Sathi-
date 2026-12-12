@@ -69,10 +69,10 @@ public class GitaCorpusInstrumentedTest {
         assertEquals(700, sanskrit);
         assertEquals(700, hindi);
         assertEquals(700, english);
-        assertEquals(338, gujarati);
+        assertEquals(348, gujarati);
         assertEquals(700, meaningHindi);
         assertEquals(659, meaningEnglish);
-        assertEquals(338, meaningGujarati);
+        assertEquals(348, meaningGujarati);
     }
 
     private int populated(JSONObject item, String field) {
