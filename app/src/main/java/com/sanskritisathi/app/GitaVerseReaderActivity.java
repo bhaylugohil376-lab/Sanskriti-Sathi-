@@ -251,6 +251,18 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         sanskrit.setText(lang == 3 ? v.optString("sa_gu", v.optString("sa", "")) : v.optString("sa", ""));
         String translatedText = v.optString(key, "").trim();
         String explanationText = v.optString(meaningKey, "").trim();
+        if (lang == 3) {
+            StringBuilder study = new StringBuilder();
+            appendGujaratiSection(study, "1. શબ્દાર્થ", v.optString("word_meaning_gu", ""));
+            appendGujaratiSection(study, "2. વિસ્તૃત ભાવાર્થ અને સમજુતી", v.optString("explanation_gu", ""));
+            appendGujaratiSection(study, "3. તત્ત્વજ્ઞાન", v.optString("philosophy_gu", ""));
+            appendGujaratiSection(study, "4. પંક્તિ પ્રમાણે સમજુતી", v.optString("line_by_line_gu", ""));
+            appendGujaratiSection(study, "5. જીવનનાં ઉદાહરણો", v.optString("life_examples_gu", ""));
+            appendGujaratiSection(study, "6. વ્યવહારિક જીવનમાં ઉપયોગ", v.optString("practical_application_gu", ""));
+            appendGujaratiSection(study, "7. જીવનમાં મળતી શીખ", v.optString("life_lesson_gu", ""));
+            appendGujaratiSection(study, "8. સંપૂર્ણ સારાંશ", v.optString("summary_gu", ""));
+            if (study.length() > 0) explanationText = study.toString();
+        }
         String languageName = lang == 0 ? "संस्कृत" : lang == 1 ? "हिन्दी" : lang == 2 ? "English" : "ગુજરાતી";
         String missingTranslation = lang == 0
                 ? "संस्कृत मूल पाठ उपलब्ध नहीं है।"
@@ -279,6 +291,12 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
         status.setText("मूल संस्कृत • " + languageName + availability);
         updateFavoriteButton();
     }
+    private void appendGujaratiSection(StringBuilder target, String title, String body) {
+        if (body == null || body.trim().isEmpty()) return;
+        if (target.length() > 0) target.append("\\n\\n");
+        target.append(title).append("\\n").append(body.trim());
+    }
+
     private String favoriteKey() {
         if (verses.isEmpty()) return "";
         JSONObject verse = verses.get(index);
