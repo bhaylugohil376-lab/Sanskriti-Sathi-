@@ -10,8 +10,9 @@ Canonical content file: `gita_verses.json`
 - `meaning_hi`: Hindi plain-language explanations (700/700).
 - `meaning_en`: English plain-language explanations (700/700).
 - `meaning_gu`: Gujarati plain-language explanations (320/700).
-- `sa_gu`: Sanskrit original rendered in Gujarati script for Chapter 1 (47/47).
+- `sa_gu`: Sanskrit original rendered in Gujarati script for Chapter 1 (47/47) and Chapter 2 verses 1–7 (7/7), total 54 records.
 - Chapter 1 Gujarati translation and expanded explanation: 47/47 records populated.
+- Chapter 2 Gujarati translation, expanded explanation, and Gujarati-script Sanskrit: verses 1–7 (7/7) populated.
 - `transliteration`: IAST transliteration.
 
 ## Current verified coverage
