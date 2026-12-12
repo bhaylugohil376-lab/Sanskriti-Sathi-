@@ -293,8 +293,8 @@ public class GitaVerseReaderActivity extends AppCompatActivity {
     }
     private void appendGujaratiSection(StringBuilder target, String title, String body) {
         if (body == null || body.trim().isEmpty()) return;
-        if (target.length() > 0) target.append("\\n\\n");
-        target.append(title).append("\\n").append(body.trim());
+        if (target.length() > 0) target.append("\n\n");
+        target.append(title).append("\n").append(body.trim());
     }
 
     private String favoriteKey() {
