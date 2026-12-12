@@ -24,7 +24,7 @@ import static org.junit.Assert.assertTrue;
 public class GitaCorpusInstrumentedTest {
 
     @Test
-    public void packagedCorpusHas700UniqueVersesAndDeclaredLanguageCoverage() throws Exception {
+    public void packagedCorpusHas700UniqueSanskritVerses() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         byte[] bytes;
         try (InputStream input = context.getAssets().open("gita/gita_verses.json");
@@ -49,13 +49,11 @@ public class GitaCorpusInstrumentedTest {
             assertTrue("duplicate verse " + key, keys.add(key));
 
             assertFalse("missing Sanskrit " + key, verse.optString("sa").trim().isEmpty());
-            assertFalse("missing Sanskrit " + key, verse.optString("sa").trim().isEmpty());
             assertEquals("only chapter, verse, sa keys are retained", 3, verse.length());
             sanskrit += populated(verse, "sa");
         }
 
         assertEquals(700, sanskrit);
-
     }
 
     private int populated(JSONObject item, String field) {
