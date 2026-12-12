@@ -42,12 +42,6 @@ public class GitaCorpusInstrumentedTest {
 
         Set<String> keys = new HashSet<>();
         int sanskrit = 0;
-        int hindi = 0;
-        int english = 0;
-        int gujarati = 0;
-        int meaningHindi = 0;
-        int meaningEnglish = 0;
-        int meaningGujarati = 0;
 
         for (int i = 0; i < verses.length(); i++) {
             JSONObject verse = verses.getJSONObject(i);
@@ -55,24 +49,13 @@ public class GitaCorpusInstrumentedTest {
             assertTrue("duplicate verse " + key, keys.add(key));
 
             assertFalse("missing Sanskrit " + key, verse.optString("sa").trim().isEmpty());
-            assertFalse("missing Hindi " + key, verse.optString("hi").trim().isEmpty());
-            assertFalse("missing English " + key, verse.optString("en").trim().isEmpty());
+            assertFalse("missing Sanskrit " + key, verse.optString("sa").trim().isEmpty());
+            assertEquals("only chapter, verse, sa keys are retained", 3, verse.length());
             sanskrit += populated(verse, "sa");
-            hindi += populated(verse, "hi");
-            english += populated(verse, "en");
-            gujarati += populated(verse, "gu");
-            meaningHindi += populated(verse, "meaning_hi");
-            meaningEnglish += populated(verse, "meaning_en");
-            meaningGujarati += populated(verse, "meaning_gu");
         }
 
         assertEquals(700, sanskrit);
-        assertEquals(700, hindi);
-        assertEquals(700, english);
-        assertEquals(320, gujarati);
-        assertEquals(700, meaningHindi);
-        assertEquals(659, meaningEnglish);
-        assertEquals(320, meaningGujarati);
+
     }
 
     private int populated(JSONObject item, String field) {
