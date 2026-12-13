@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Validate the Bhagavad Gita corpus and Chapter 3 Gujarati study coverage."""
+"""Validate the Bhagavad Gita corpus and Gujarati study coverage for chapters 3 and 4."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET_DIR = ROOT / "app/src/main/assets/gita"
 EXPECTED_CHAPTER_COUNTS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]
-CHAPTER_3_REQUIRED_FIELDS = [
+GUJARATI_REQUIRED_FIELDS = [
     "sa", "sa_gu", "gu", "word_meaning_gu", "explanation_gu",
     "philosophy_gu", "line_by_line_gu", "life_examples_gu",
     "practical_application_gu", "life_lesson_gu", "summary_gu", "meaning_gu",
 ]
+COVERED_CHAPTERS = {3: 43, 4: 42}
 
 def fail(message):
     raise SystemExit("FAIL: " + message)
@@ -48,18 +49,19 @@ def main():
     if actual_pairs != expected_pairs:
         fail(f"missing verse keys: {len(expected_pairs - actual_pairs)}")
 
-    chapter_3 = [item for item in verses if item.get("chapter") == 3]
-    if len(chapter_3) != 43 or {item.get("verse") for item in chapter_3} != set(range(1, 44)):
-        fail("Chapter 3 must contain all 43 canonical verses")
-    for item in chapter_3:
-        pair = (item["chapter"], item["verse"])
-        for field in CHAPTER_3_REQUIRED_FIELDS:
-            value = item.get(field)
-            if not isinstance(value, str) or not value.strip():
-                fail(f"missing Chapter 3 field {field} at verse {pair}")
+    for chapter_number, expected_count in COVERED_CHAPTERS.items():
+        chapter = [item for item in verses if item.get("chapter") == chapter_number]
+        if len(chapter) != expected_count or {item.get("verse") for item in chapter} != set(range(1, expected_count + 1)):
+            fail(f"Chapter {chapter_number} is missing canonical verses")
+        for item in chapter:
+            pair = (item["chapter"], item["verse"])
+            for field in GUJARATI_REQUIRED_FIELDS:
+                value = item.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    fail(f"missing Chapter {chapter_number} field {field} at verse {pair}")
 
     print("PASS: 18 chapters and all 700 canonical verse keys validated.")
-    print("PASS: Chapter 3 has all 43 verses with complete Gujarati study fields.")
+    print("PASS: Chapter 3 (43 verses) and Chapter 4 (42 verses) have all required Gujarati study fields.")
 
 if __name__ == "__main__":
     main()
