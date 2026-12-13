@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Validate the bundled Bhagavad Gita corpus and its explicitly declared coverage."""
+"""Validate the Bhagavad Gita corpus and Chapter 3 Gujarati study coverage."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET_DIR = ROOT / "app/src/main/assets/gita"
 EXPECTED_CHAPTER_COUNTS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]
-EXPECTED_COVERAGE = {"sa": 700}
+CHAPTER_3_REQUIRED_FIELDS = [
+    "sa", "sa_gu", "gu", "word_meaning_gu", "explanation_gu",
+    "philosophy_gu", "line_by_line_gu", "life_examples_gu",
+    "practical_application_gu", "life_lesson_gu", "summary_gu", "meaning_gu",
+]
 
 def fail(message):
     raise SystemExit("FAIL: " + message)
@@ -31,7 +35,6 @@ def main():
     expected_pairs = {(chapter, verse) for chapter, count in enumerate(counts, 1)
                       for verse in range(1, count + 1)}
     actual_pairs = set()
-    coverage = {field: 0 for field in EXPECTED_COVERAGE}
     for item in verses:
         pair = (item.get("chapter"), item.get("verse"))
         if pair in actual_pairs:
@@ -39,21 +42,24 @@ def main():
         actual_pairs.add(pair)
         if pair not in expected_pairs:
             fail(f"unexpected verse key {pair}")
-        for field in coverage:
-            value = item.get(field)
-            if value is not None and not isinstance(value, str):
-                fail(f"{field} must be a string at verse {pair}")
-            if isinstance(value, str) and value.strip():
-                coverage[field] += 1
+        if not isinstance(item.get("sa"), str) or not item["sa"].strip():
+            fail(f"missing original Sanskrit shloka at verse {pair}")
 
     if actual_pairs != expected_pairs:
         fail(f"missing verse keys: {len(expected_pairs - actual_pairs)}")
-    if coverage != EXPECTED_COVERAGE:
-        fail(f"coverage changed; expected {EXPECTED_COVERAGE}, found {coverage}")
+
+    chapter_3 = [item for item in verses if item.get("chapter") == 3]
+    if len(chapter_3) != 43 or {item.get("verse") for item in chapter_3} != set(range(1, 44)):
+        fail("Chapter 3 must contain all 43 canonical verses")
+    for item in chapter_3:
+        pair = (item["chapter"], item["verse"])
+        for field in CHAPTER_3_REQUIRED_FIELDS:
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                fail(f"missing Chapter 3 field {field} at verse {pair}")
 
     print("PASS: 18 chapters and all 700 canonical verse keys validated.")
-    print("Verified populated fields:", coverage)
-    print("Only the original Sanskrit shloka field is retained.")
+    print("PASS: Chapter 3 has all 43 verses with complete Gujarati study fields.")
 
 if __name__ == "__main__":
     main()
